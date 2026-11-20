@@ -1,1 +1,102 @@
-# fantasy-baseball
+# Peacockery Fantasy Baseball
+
+A small Next.js app for the first slice of a fantasy baseball site: sync a league from ESPN Fantasy Baseball, then review standings, rosters, and the head-to-head scoreboard.
+
+This version **only reads** from ESPN. Lineup changes and trade proposals are not sent. The ESPN client keeps that write path separate so it can be added later.
+
+Peacockery is not affiliated with ESPN and does not use ESPN logos or other trademarked assets.
+
+## Stack
+
+- Next.js (App Router) and TypeScript
+- Postgres with Prisma
+
+## Setup
+
+1. Start Postgres. With Docker:
+
+   ```bash
+   docker compose up -d
+   ```
+
+   Or create a database yourself and point `DATABASE_URL` at it. A local default that matches this repo is:
+
+   ```text
+   postgresql://fantasy:fantasy@localhost:5432/fantasy_baseball
+   ```
+
+2. Copy the environment file and set the values:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   | Variable | Purpose |
+   | --- | --- |
+   | `DATABASE_URL` | Postgres connection string Prisma uses. |
+   | `CREDENTIALS_ENCRYPTION_KEY` | 32-byte key, base64 (or 64 hex characters). Generate with `openssl rand -base64 32`. Required only when you store `espn_s2` and `SWID` for a private league. |
+
+3. Install, migrate, and optionally load the sample leagues:
+
+   ```bash
+   npm install
+   npx prisma migrate dev
+   npm run db:seed
+   ```
+
+   `npm run db:seed` loads two fictional leagues, Harbor League (head-to-head categories) and Pier Points (head-to-head points). The pages label them as sample data. They are not from ESPN.
+
+4. Start the app:
+
+   ```bash
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000).
+
+## Sync a league
+
+ESPN does not offer a third-party sign-in. On the home page, **Sync Your League** asks for:
+
+- **League ID** — the `leagueId` number in the ESPN URL (`fantasy.espn.com/baseball/league?leagueId=123456`).
+- **Season** — the baseball year, such as `2026`.
+- **`espn_s2` and `SWID`** — only for a private league. On a computer where you are signed in at espn.com, open the browser developer tools, then Application → Cookies (Chrome) or Storage → Cookies (Firefox), and copy those two cookie values. `SWID` includes curly braces. Do not enter your ESPN password.
+
+Those cookies are a live ESPN session for the whole account, not a token scoped to one league. The app encrypts them with AES-256-GCM before saving them on the league row. They are not rendered back to the browser and they are not written to the application log. Do not commit real cookie values. Re-sync on the league page reuses the stored cookies and does not ask for them again.
+
+Public leagues sync with the league ID and season only.
+
+The reader calls `https://lm-api-reads.fantasy.espn.com/apis/v3/games/flb/seasons/{season}/segments/0/leagues/{leagueId}` with views `mSettings`, `mTeam`, `mRoster`, `mStandings`, `mMatchupScore`, and `mBoxscore`. On the public leagues checked for this app, `mBoxscore` is what fills `scoreByStat` for every matchup; `mMatchupScore` alone returns winners and point totals without the category lines. If the combined response has no category lines, the client makes one follow-up `mBoxscore` read and merges it. Points leagues use `totalPoints` and `pointsByScoringPeriod`.
+
+All of that HTTP access lives in `src/lib/espn/`. Parsing is separate from fetching. `src/lib/espn/writes.ts` only describes lineup and trade bodies and refuses to send them.
+
+## Checks
+
+```bash
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+Parser tests use the JSON files in `src/lib/espn/fixtures/`. Those files are test fixtures shaped like the read API. The names and stats in them are synthetic, and each file says so in `_fixture`.
+
+To parse one public league from the live API and print counts only (no cookies):
+
+```bash
+npx tsx scripts/probe-espn.ts 101 2026
+```
+
+## What is stored
+
+For each synced league: name, season, scoring type, scoring categories, divisions, teams and owners, roster players (slot, position, pro team, season stat line), and matchups (winner, category wins or point totals, per-category scores, and daily points when ESPN sends them).
+
+## Limits of the unofficial API
+
+- There is no documented contract and no OAuth. ESPN can change fields, require different cookies, or return HTML instead of JSON without notice.
+- `espn_s2` expires when the ESPN session ends. A private sync then fails until someone pastes a fresh pair. The cookies authorize the ESPN account, not one league.
+- `scoreByStat` (the per-category matchup line) showed up on `mBoxscore`, not on `mMatchupScore` alone. Passing `scoringPeriodId` also dropped those lines in checks against a public 2026 league, so this app does not send that parameter.
+- A follow-up read is one `mBoxscore` call for the league, not one call per matchup period. That was true for league 101 in 2026; another season could start returning only the requested period.
+- Writes are a different host, `lm-api-writes.fantasy.espn.com`. Community captures describe `POST .../transactions/` for lineup moves (`ROSTER` / `FUTURE_ROSTER`), free agents, waivers, and trade proposals. This app does not call that host. The exact baseball body has not been verified here, and ESPN rejects unknown fields.
+- Player news, waivers, the draft room, and live in-game updates are not part of this slice.
+- Team images from ESPN are not shown.

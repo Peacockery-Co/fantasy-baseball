@@ -1,0 +1,122 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it, vi } from "vitest";
+import { createEspnReadClient } from "./client";
+import { parseLeagueResponse } from "./parse";
+import { leagueBoxscoreUrl, leagueMatchupReadUrl, leagueReadUrl, leagueWriteUrl } from "./urls";
+
+const fixtureDir = path.join(import.meta.dirname, "fixtures");
+
+function load(name: string): unknown {
+  return JSON.parse(readFileSync(path.join(fixtureDir, name), "utf8"));
+}
+
+describe("ESPN urls", () => {
+  it("reads baseball from lm-api-reads and never the write host", () => {
+    const url = new URL(leagueReadUrl(2026, 4242));
+    expect(url.host).toBe("lm-api-reads.fantasy.espn.com");
+    expect(url.pathname).toBe("/apis/v3/games/flb/seasons/2026/segments/0/leagues/4242");
+    expect(url.searchParams.getAll("view")).toEqual([
+      "mSettings",
+      "mTeam",
+      "mRoster",
+      "mStandings",
+      "mMatchupScore",
+      "mBoxscore",
+    ]);
+    expect(url.searchParams.has("scoringPeriodId")).toBe(false);
+    expect(url.host).not.toContain("lm-api-writes");
+  });
+
+  it("can request the boxscore view that carries category lines", () => {
+    const url = new URL(leagueBoxscoreUrl(2026, 4242));
+    expect(url.host).toBe("lm-api-reads.fantasy.espn.com");
+    expect(url.searchParams.get("view")).toBe("mBoxscore");
+    expect(url.searchParams.has("scoringPeriodId")).toBe(false);
+  });
+
+  it("can still address one matchup period", () => {
+    const url = new URL(leagueMatchupReadUrl(2026, 4242, 12));
+    expect(url.searchParams.get("view")).toBe("mMatchupScore");
+    expect(url.searchParams.get("matchupPeriodId")).toBe("12");
+  });
+
+  it("points write urls at the write host", () => {
+    const url = new URL(leagueWriteUrl(2026, 4242));
+    expect(url.host).toBe("lm-api-writes.fantasy.espn.com");
+    expect(url.pathname).toMatch(/\/transactions\/$/);
+    expect(url.pathname).toContain("/games/flb/seasons/2026/");
+  });
+});
+
+describe("createEspnReadClient", () => {
+  it("sends cookies only on the request and keeps them out of errors", async () => {
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      void init;
+      return new Response("nope", { status: 500 });
+    });
+    const client = createEspnReadClient(fetchMock as unknown as typeof fetch);
+
+    await expect(
+      client.fetchLeague({
+        leagueId: 4242,
+        season: 2026,
+        credentials: { espnS2: "super-secret-s2", swid: "{SWID-1}" },
+      }),
+    ).rejects.toThrow(/500/);
+
+    const headers = new Headers(fetchMock.mock.calls[0][1]?.headers);
+    expect(headers.get("cookie")).toContain("espn_s2=super-secret-s2");
+    expect(headers.get("cookie")).toContain("SWID={SWID-1}");
+    try {
+      await client.fetchLeague({
+        leagueId: 4242,
+        season: 2026,
+        credentials: { espnS2: "super-secret-s2", swid: "{SWID-1}" },
+      });
+    } catch (error) {
+      expect(String(error)).not.toContain("super-secret-s2");
+      expect(String(error)).not.toContain("{SWID-1}");
+    }
+  });
+
+  it("loads mBoxscore when the main payload has no category lines", async () => {
+    const base = load("h2h-category.json") as {
+      schedule: { home: { cumulativeScore: Record<string, unknown> } }[];
+    };
+    delete base.schedule[0].home.cumulativeScore.scoreByStat;
+    const boxscore = load("h2h-category.json");
+    const fetchMock = vi.fn(async (url: string) => {
+      const payload = String(url).includes("view=mBoxscore") && !String(url).includes("mRoster") ? boxscore : base;
+      return new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    });
+
+    const client = createEspnReadClient(fetchMock as unknown as typeof fetch);
+    const raw = await client.fetchLeague({
+      leagueId: 4242,
+      season: 2026,
+      credentials: null,
+    });
+    const league = parseLeagueResponse(raw);
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(String(fetchMock.mock.calls[1][0])).toContain("view=mBoxscore");
+    expect(league.matchups[0].homeScoreByStat["20"].score).toBe(32);
+  });
+
+  it("does not fan out period requests for points leagues", async () => {
+    const points = load("h2h-points.json");
+    const fetchMock = vi.fn(async () => {
+      return new Response(JSON.stringify(points), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    });
+    const client = createEspnReadClient(fetchMock as unknown as typeof fetch);
+    await client.fetchLeague({ leagueId: 777, season: 2026, credentials: null });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});

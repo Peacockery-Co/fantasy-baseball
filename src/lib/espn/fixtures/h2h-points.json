@@ -1,0 +1,85 @@
+{
+  "_fixture": "TEST FIXTURE — not a live ESPN response. Shape follows lm-api-reads v3 flb mMatchupScore for an H2H points league. Names and stats are synthetic.",
+  "id": 777,
+  "seasonId": 2026,
+  "scoringPeriodId": 61,
+  "settings": {
+    "name": "Points Fixture",
+    "isPublic": true,
+    "size": 2,
+    "scoringSettings": {
+      "scoringType": "H2H_POINTS",
+      "scoringItems": [{ "statId": 5, "points": 4, "isReverseItem": false }]
+    },
+    "scheduleSettings": { "matchupPeriodCount": 22, "divisions": [] }
+  },
+  "status": { "currentMatchupPeriod": 8, "latestScoringPeriod": 61 },
+  "members": [],
+  "teams": [
+    {
+      "id": 3,
+      "name": "Red Buoys",
+      "abbrev": "RDB",
+      "primaryOwner": "{ABCDEFAB-CDEF-ABCD-EFAB-CDEFABCDEFAB}",
+      "record": {
+        "overall": {
+          "wins": 7,
+          "losses": 5,
+          "ties": 0,
+          "pointsFor": 4100.5,
+          "pointsAgainst": 3900,
+          "percentage": 0.583,
+          "gamesBack": 1,
+          "streakType": "WIN",
+          "streakLength": 1
+        }
+      },
+      "roster": { "entries": [] }
+    },
+    {
+      "id": 4,
+      "name": "Keel Haulers",
+      "abbrev": "KEEL",
+      "record": {
+        "overall": {
+          "wins": 4,
+          "losses": 8,
+          "ties": 0,
+          "pointsFor": 3600,
+          "pointsAgainst": 4001,
+          "percentage": 0.333,
+          "gamesBack": 4,
+          "streakType": "NONE",
+          "streakLength": 0
+        }
+      },
+      "roster": { "entries": [] }
+    }
+  ],
+  "schedule": [
+    {
+      "id": 80,
+      "matchupPeriodId": 8,
+      "winner": "HOME",
+      "playoffTierType": "WINNERS_BRACKET",
+      "home": {
+        "teamId": 3,
+        "totalPoints": 322,
+        "pointsByScoringPeriod": { "55": 52.5, "56": 32.5 }
+      },
+      "away": {
+        "teamId": 4,
+        "totalPoints": 304,
+        "pointsByScoringPeriod": { "55": 40, "56": 44 }
+      }
+    },
+    {
+      "id": 81,
+      "matchupPeriodId": 9,
+      "winner": "UNDECIDED",
+      "playoffTierType": "NONE",
+      "home": { "teamId": 3, "totalPoints": 0 },
+      "away": {}
+    }
+  ]
+}
