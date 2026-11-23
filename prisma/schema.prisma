@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model League {
+  id                   String     @id @default(cuid())
+  espnLeagueId         Int
+  season               Int
+  name                 String
+  scoringType          String
+  isPublic             Boolean
+  size                 Int
+  dataSource           String     @default("espn")
+  currentMatchupPeriod Int
+  latestScoringPeriod  Int
+  scoringPeriodId      Int
+  matchupPeriodCount   Int
+  scoringItems         Json
+  divisions            Json
+  credentialPayload    String?
+  syncedAt             DateTime   @default(now())
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+  teams                Team[]
+  matchups             Matchup[]
+
+  @@unique([espnLeagueId, season])
+}
+
+model Team {
+  id                  String        @id @default(cuid())
+  leagueId            String
+  espnTeamId          Int
+  name                String
+  abbrev              String
+  ownerName           String
+  divisionId          Int?
+  divisionName        String?
+  wins                Int
+  losses              Int
+  ties                Int
+  pointsFor           Float
+  pointsAgainst       Float
+  percentage          Float
+  gamesBack           Float
+  streak              String
+  playoffSeed         Int?
+  waiverRank          Int?
+  rankCalculatedFinal Int?
+  seasonPoints        Float
+  valuesByStat        Json
+  league              League        @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  rosterEntries       RosterEntry[]
+
+  @@unique([leagueId, espnTeamId])
+  @@index([leagueId])
+}
+
+model RosterEntry {
+  id              String  @id @default(cuid())
+  teamId          String
+  espnPlayerId    Int
+  fullName        String
+  lineupSlotId    Int
+  slotLabel       String
+  positionLabel   String
+  proTeamId       Int
+  proTeamAbbrev   String
+  eligibleSlots   Json
+  injuryStatus    String
+  acquisitionType String?
+  seasonStats     Json
+  sortOrder       Int
+  team            Team    @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, espnPlayerId])
+  @@index([teamId])
+}
+
+model Matchup {
+  id                 String  @id @default(cuid())
+  leagueId           String
+  espnMatchupId      Int
+  matchupPeriodId    Int
+  winner             String
+  playoffTierType    String?
+  homeTeamEspnId     Int
+  awayTeamEspnId     Int?
+  homeTotalPoints    Float
+  awayTotalPoints    Float
+  homeCategoryWins   Int
+  homeCategoryLosses Int
+  homeCategoryTies   Int
+  awayCategoryWins   Int
+  awayCategoryLosses Int
+  awayCategoryTies   Int
+  homeScoreByStat    Json
+  awayScoreByStat    Json
+  homePointsByPeriod Json
+  awayPointsByPeriod Json
+  league             League  @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+
+  @@unique([leagueId, espnMatchupId])
+  @@index([leagueId, matchupPeriodId])
+}

@@ -1,0 +1,53 @@
+{
+  "_fixture": "TEST FIXTURE — not a live ESPN response. Shape follows a rotisserie flb league payload. Names and stats are synthetic.",
+  "id": 88,
+  "seasonId": 2026,
+  "scoringPeriodId": 100,
+  "settings": {
+    "name": "Roto Fixture",
+    "isPublic": true,
+    "size": 2,
+    "scoringSettings": {
+      "scoringType": "ROTO",
+      "scoringItems": [
+        { "statId": 20, "points": 1, "isReverseItem": false },
+        { "statId": 47, "points": 1, "isReverseItem": true }
+      ]
+    },
+    "scheduleSettings": { "matchupPeriodCount": 0, "divisions": [] }
+  },
+  "status": { "currentMatchupPeriod": 1, "latestScoringPeriod": 100 },
+  "teams": [
+    {
+      "id": 1,
+      "name": "Fog Bank",
+      "abbrev": "FOG",
+      "points": 72.5,
+      "rankCalculatedFinal": 1,
+      "record": {
+        "overall": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "pointsFor": 0,
+          "pointsAgainst": 0,
+          "percentage": 0,
+          "gamesBack": 0,
+          "streakType": "NONE",
+          "streakLength": 0
+        }
+      },
+      "valuesByStat": { "20": 110, "47": 3.21 },
+      "roster": { "entries": [] }
+    },
+    {
+      "id": 2,
+      "name": "Tide Charts",
+      "abbrev": "TIDE",
+      "points": 40,
+      "rankCalculatedFinal": 2,
+      "valuesByStat": { "20": 80, "47": 4.8 },
+      "roster": { "entries": [] }
+    }
+  ]
+}

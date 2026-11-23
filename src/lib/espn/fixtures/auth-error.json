@@ -1,0 +1,11 @@
+{
+  "_fixture": "TEST FIXTURE — not a captured live error. Public notes describe a 401 body with type AUTH_LEAGUE_NOT_VISIBLE when espn_s2 and SWID are missing or stale. This file only freezes that shape for the error parser.",
+  "messages": ["Private league"],
+  "details": [
+    {
+      "message": "This league is not visible",
+      "shortMessage": "Not visible",
+      "type": "AUTH_LEAGUE_NOT_VISIBLE"
+    }
+  ]
+}
