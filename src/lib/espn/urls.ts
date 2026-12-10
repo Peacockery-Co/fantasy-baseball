@@ -19,6 +19,14 @@ export function leagueBoxscoreUrl(season: number, leagueId: number): string {
   return url.toString();
 }
 
+/** Seasons ESPN no longer serves on the current league path, typically before 2018. */
+export function leagueHistoryUrl(season: number, leagueId: number): string {
+  const url = new URL(`/apis/v3/games/flb/leagueHistory/${leagueId}`, READ_ORIGIN);
+  url.searchParams.set("seasonId", String(season));
+  for (const view of LEAGUE_VIEWS) url.searchParams.append("view", view);
+  return url.toString();
+}
+
 export function leagueMatchupReadUrl(
   season: number,
   leagueId: number,

@@ -1,59 +1,45 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { SyncForm } from "@/components/sync-form";
-import { scoringTypeLabel } from "@/lib/espn/format";
-import { prisma } from "@/lib/db";
-import { formatSynced } from "@/lib/present";
+import { TeamDirectory } from "@/components/team-directory";
+import { loadDirectory } from "@/lib/load-directory";
+
+export const metadata: Metadata = {
+  title: "Teams",
+  description: "Owners, career records, and season history for the league.",
+};
 
 export default async function HomePage() {
-  const leagues = await prisma.league.findMany({
-    orderBy: { syncedAt: "desc" },
-    select: {
-      id: true,
-      name: true,
-      season: true,
-      scoringType: true,
-      espnLeagueId: true,
-      dataSource: true,
-      syncedAt: true,
-      size: true,
-    },
-  });
+  const directory = await loadDirectory();
+
+  if (!directory) {
+    return (
+      <main className="teams-home">
+        <div className="teams-home-inner">
+          <h1>Teams</h1>
+          <p className="teams-lede">No teams are stored yet.</p>
+          <p className="teams-links">
+            <Link href="/sync">Sync a league</Link>
+          </p>
+        </div>
+      </main>
+    );
+  }
 
   return (
-    <main className="home">
-      <section className="hero">
-        <p className="kicker">League setup</p>
-        <h1>Sync Your League</h1>
-        <p className="lede">
-          Bring an ESPN Fantasy Baseball league into Peacockery: teams, owners, rosters, and the
-          head-to-head scoreboard. This slice only reads from ESPN.
+    <main className="teams-home">
+      <div className="teams-home-inner">
+        <h1 className="sr-only">Teams</h1>
+        {directory.sample ? (
+          <p className="teams-note">
+            Sample data for {directory.name}. These records are stored in the app.
+          </p>
+        ) : null}
+        <p className="teams-links">
+          <Link href={`/leagues/${directory.currentId}`}>Standings</Link>
+          <Link href={`/leagues/${directory.currentId}/scoreboard`}>Scoreboard</Link>
         </p>
-        <SyncForm />
-      </section>
-      <section className="league-list">
-        <h2>Leagues on this server</h2>
-        {leagues.length === 0 ? (
-          <p className="field-help">No leagues yet. Sync one above, or seed the sample Harbor League.</p>
-        ) : (
-          <ul>
-            {leagues.map((league) => (
-              <li key={league.id}>
-                <Link href={`/leagues/${league.id}`}>
-                  <span>
-                    <strong>{league.name}</strong>
-                    <small>
-                      {" "}
-                      · {league.season} · {scoringTypeLabel(league.scoringType)} · {league.size} teams
-                      {league.dataSource === "sample" ? " · Sample data" : ""}
-                    </small>
-                  </span>
-                  <small>Synced {formatSynced(league.syncedAt)}</small>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+        <TeamDirectory entries={directory.entries} />
+      </div>
     </main>
   );
 }

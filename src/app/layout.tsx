@@ -1,30 +1,46 @@
 import type { Metadata } from "next";
+import { Bebas_Neue, Manrope } from "next/font/google";
 import Link from "next/link";
+import { SiteNav } from "@/components/site-nav";
 import "./globals.css";
+
+const display = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+
+const sans = Manrope({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
 
 export const metadata: Metadata = {
   title: {
-    default: "Peacockery Fantasy Baseball",
-    template: "%s · Peacockery",
+    default: "FBA",
+    template: "%s · FBA",
   },
-  description: "Sync an ESPN fantasy baseball league and review standings, rosters, and scoreboards.",
+  description: "Team records, standings, rosters, and scoreboards for the league.",
 };
 
 export const dynamic = "force-dynamic";
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
+        <a className="skip-link" href="#content">
+          Skip to content
+        </a>
         <header className="site-header">
           <div className="site-header-inner">
-            <Link className="wordmark" href="/">
-              Peacockery
+            <Link className="logo-link" href="/" aria-label="FBA">
+              <img src="/fba-logo.png" alt="" width={299} height={93} />
             </Link>
-            <span>Fantasy baseball</span>
+            <SiteNav />
           </div>
         </header>
-        {children}
+        <div id="content">{children}</div>
         <footer className="site-footer">
           Peacockery reads public league data, or a private league you connect, from ESPN&apos;s
           unofficial fantasy API. It is not affiliated with ESPN and does not use ESPN logos.

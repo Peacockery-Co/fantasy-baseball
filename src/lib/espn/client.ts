@@ -1,7 +1,7 @@
 import { usesCategoryScores } from "./format";
 import { espnErrorMessage, mergeMatchupScores } from "./parse";
 import type { EspnLeagueCredentials } from "./types";
-import { leagueBoxscoreUrl, leagueReadUrl } from "./urls";
+import { leagueBoxscoreUrl, leagueHistoryUrl, leagueReadUrl } from "./urls";
 
 export class EspnApiError extends Error {
   readonly status: number;
@@ -84,10 +84,34 @@ function hasCategoryLines(raw: unknown): boolean {
   });
 }
 
+function unwrapHistory(raw: unknown): unknown {
+  if (!Array.isArray(raw)) return raw;
+  const league = raw.find(isRecord);
+  if (!league) {
+    throw new EspnApiError(404, "ESPN could not find that baseball league for the season you entered.");
+  }
+  return league;
+}
+
+async function readLeague(
+  fetchImpl: typeof fetch,
+  leagueId: number,
+  season: number,
+  credentials: EspnLeagueCredentials | null,
+): Promise<unknown> {
+  try {
+    return await requestJson(fetchImpl, leagueReadUrl(season, leagueId), credentials);
+  } catch (error) {
+    if (!(error instanceof EspnApiError) || error.status !== 404) throw error;
+    const history = await requestJson(fetchImpl, leagueHistoryUrl(season, leagueId), credentials);
+    return unwrapHistory(history);
+  }
+}
+
 export function createEspnReadClient(fetchImpl: typeof fetch = fetch): EspnReadClient {
   return {
     async fetchLeague({ leagueId, season, credentials }) {
-      const main = await requestJson(fetchImpl, leagueReadUrl(season, leagueId), credentials);
+      const main = await readLeague(fetchImpl, leagueId, season, credentials);
       if (!usesCategoryScores(scoringTypeOf(main)) || hasCategoryLines(main)) return main;
       try {
         const boxscore = await requestJson(

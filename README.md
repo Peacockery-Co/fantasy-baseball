@@ -56,7 +56,7 @@ Peacockery is not affiliated with ESPN and does not use ESPN logos or other trad
 
 ## Sync a league
 
-ESPN does not offer a third-party sign-in. On the home page, **Sync Your League** asks for:
+ESPN does not offer a third-party sign-in. The home page lists teams. **Sync a league** at `/sync` asks for:
 
 - **League ID** — the `leagueId` number in the ESPN URL (`fantasy.espn.com/baseball/league?leagueId=123456`).
 - **Season** — the baseball year, such as `2026`.

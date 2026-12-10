@@ -65,17 +65,17 @@ export function Standings({
               <caption className="sr-only">{group.name} standings</caption>
               <thead>
                 <tr>
-                  <th>RK</th>
+                  <th className="num">RK</th>
                   <th>Team</th>
-                  {rotoLike ? <th>PTS</th> : null}
-                  <th>W</th>
-                  <th>L</th>
-                  <th>T</th>
-                  <th>PCT</th>
-                  <th>GB</th>
-                  <th>PF</th>
-                  <th>PA</th>
-                  <th>STRK</th>
+                  {rotoLike ? <th className="num">PTS</th> : null}
+                  <th className="num">W</th>
+                  <th className="num">L</th>
+                  <th className="num">T</th>
+                  <th className="num">PCT</th>
+                  <th className="num">GB</th>
+                  <th className="num">PF</th>
+                  <th className="num">PA</th>
+                  <th className="num">STRK</th>
                 </tr>
               </thead>
               <tbody>
@@ -123,9 +123,11 @@ export function Standings({
                 <tr>
                   <th>Team</th>
                   {scoringItems.map((item) => (
-                    <th key={item.statId}>
-                      {statLabel(item.statId)}
-                      {item.isReverseItem ? <span className="reverse-mark">↓</span> : null}
+                    <th key={item.statId} className="num">
+                      <span className="stat-head">
+                        {statLabel(item.statId)}
+                        {item.isReverseItem ? <span className="reverse-mark">↓</span> : null}
+                      </span>
                     </th>
                   ))}
                 </tr>

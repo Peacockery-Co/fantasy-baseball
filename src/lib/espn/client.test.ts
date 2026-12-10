@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { createEspnReadClient } from "./client";
 import { parseLeagueResponse } from "./parse";
-import { leagueBoxscoreUrl, leagueMatchupReadUrl, leagueReadUrl, leagueWriteUrl } from "./urls";
+import { leagueBoxscoreUrl, leagueHistoryUrl, leagueMatchupReadUrl, leagueReadUrl, leagueWriteUrl } from "./urls";
 
 const fixtureDir = path.join(import.meta.dirname, "fixtures");
 
@@ -39,6 +39,21 @@ describe("ESPN urls", () => {
     const url = new URL(leagueMatchupReadUrl(2026, 4242, 12));
     expect(url.searchParams.get("view")).toBe("mMatchupScore");
     expect(url.searchParams.get("matchupPeriodId")).toBe("12");
+  });
+
+  it("reads a past season from league history when the season path is gone", () => {
+    const url = new URL(leagueHistoryUrl(2015, 4242));
+    expect(url.host).toBe("lm-api-reads.fantasy.espn.com");
+    expect(url.pathname).toBe("/apis/v3/games/flb/leagueHistory/4242");
+    expect(url.searchParams.get("seasonId")).toBe("2015");
+    expect(url.searchParams.getAll("view")).toEqual([
+      "mSettings",
+      "mTeam",
+      "mRoster",
+      "mStandings",
+      "mMatchupScore",
+      "mBoxscore",
+    ]);
   });
 
   it("points write urls at the write host", () => {
@@ -105,6 +120,34 @@ describe("createEspnReadClient", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(String(fetchMock.mock.calls[1][0])).toContain("view=mBoxscore");
     expect(league.matchups[0].homeScoreByStat["20"].score).toBe(32);
+  });
+
+  it("uses league history when the season path returns 404", async () => {
+    const league = load("h2h-category.json");
+    const fetchMock = vi.fn(async (url: string) => {
+      if (String(url).includes("/leagueHistory/")) {
+        return new Response(JSON.stringify([league]), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
+      return new Response(JSON.stringify({ details: [{ type: "GENERAL_NOT_FOUND" }] }), { status: 404 });
+    });
+    const client = createEspnReadClient(fetchMock as unknown as typeof fetch);
+    const raw = await client.fetchLeague({ leagueId: 4242, season: 2015, credentials: null });
+    const parsed = parseLeagueResponse(raw);
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(String(fetchMock.mock.calls[0][0])).toContain("/seasons/2015/");
+    expect(String(fetchMock.mock.calls[1][0])).toContain("/leagueHistory/4242");
+    expect(parsed.teams.length).toBeGreaterThan(0);
+  });
+
+  it("does not try league history after a non-404 failure", async () => {
+    const fetchMock = vi.fn(async () => new Response("nope", { status: 500 }));
+    const client = createEspnReadClient(fetchMock as unknown as typeof fetch);
+    await expect(client.fetchLeague({ leagueId: 4242, season: 2015, credentials: null })).rejects.toThrow(/500/);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("does not fan out period requests for points leagues", async () => {

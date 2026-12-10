@@ -69,7 +69,7 @@ export function RosterTable({
                   <th>MLB</th>
                   <th>Status</th>
                   {scoringItems.map((item) => (
-                    <th key={item.statId}>{statLabel(item.statId)}</th>
+                    <th key={item.statId} className="num">{statLabel(item.statId)}</th>
                   ))}
                 </tr>
               </thead>
