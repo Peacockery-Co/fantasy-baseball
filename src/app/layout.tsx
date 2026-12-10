@@ -25,6 +25,9 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+/** A full-history sync reads every season ESPN still has for this league. */
+export const maxDuration = 300;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>

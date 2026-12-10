@@ -43,7 +43,7 @@ export default async function HistoryPage() {
   return (
     <SectionFrame
       title="History"
-      lede="Each stored season, with finish, record, and awards."
+      lede="Every season saved for this league, with finish, record, and awards."
       sample={directory.sample}
       leagueName={directory.name}
     >

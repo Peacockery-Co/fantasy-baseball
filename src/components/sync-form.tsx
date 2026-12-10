@@ -16,7 +16,7 @@ export function SyncForm() {
           <input name="leagueId" inputMode="numeric" required placeholder="e.g. 12345678" />
         </label>
         <label>
-          Season
+          Current season
           <input name="season" inputMode="numeric" required defaultValue={2026} />
         </label>
       </div>
@@ -56,10 +56,11 @@ export function SyncForm() {
       ) : null}
 
       <button className="sync-button" type="submit" disabled={pending}>
-        {pending ? "Syncing from ESPN…" : "Sync Your League"}
+        {pending ? "Saving every season…" : "Sync every season"}
       </button>
       <p className="field-help">
-        The first sync reads the league, rosters, and scoreboard from ESPN.
+        This saves every season ESPN still has for this league, then keeps those seasons on later
+        syncs. A year ESPN does not return is left as it was already stored.
       </p>
     </form>
   );

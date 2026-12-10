@@ -7,6 +7,7 @@ export function LeagueFrame({
   league,
   active,
   hasCredentials,
+  missedSeasons,
   children,
 }: {
   league: {
@@ -21,6 +22,7 @@ export function LeagueFrame({
   };
   active: "league" | "scoreboard";
   hasCredentials: boolean;
+  missedSeasons?: number[];
   children: React.ReactNode;
 }) {
   const sample = league.dataSource === "sample";
@@ -31,6 +33,11 @@ export function LeagueFrame({
         <p className="sample-banner" role="status">
           Sample data. {league.name} is a fictional league stored in this app so the standings,
           roster, and scoreboard can be reviewed without a live ESPN sync.
+        </p>
+      ) : null}
+      {missedSeasons && missedSeasons.length > 0 ? (
+        <p className="sample-banner" role="status">
+          ESPN did not return {missedSeasons.join(", ")}. Seasons already saved were kept.
         </p>
       ) : null}
       <div className="league-heading">

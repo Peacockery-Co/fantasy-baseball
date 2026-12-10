@@ -143,7 +143,7 @@ export function HistoryDialog({
         aria-expanded={open}
         aria-controls={dialogId}
       >
-        See History
+        See {seasons.length} {seasons.length === 1 ? "season" : "seasons"}
         <img src="/icons/arrow-right.svg" alt="" width={16} height={16} />
       </button>
       <dialog

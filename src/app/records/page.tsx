@@ -193,7 +193,7 @@ export default async function RecordsPage() {
         </p>
       ) : (
         <p className="teams-note record-career-note">
-          Career totals below come from seasons stored in the app.
+          Career totals below add every season saved for this league.
         </p>
       )}
       {career}

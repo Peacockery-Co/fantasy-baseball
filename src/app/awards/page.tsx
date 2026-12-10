@@ -40,7 +40,7 @@ export default async function AwardsPage() {
   return (
     <SectionFrame
       title="Awards"
-      lede="Championships, regular-season titles, and playoff appearances from stored seasons."
+      lede="Championships, regular-season titles, and playoff appearances from every saved season."
       sample={directory.sample}
       leagueName={directory.name}
     >

@@ -12,8 +12,8 @@ export default function SyncPage() {
         <p className="kicker">League setup</p>
         <h1>Sync a league</h1>
         <p className="lede">
-          Bring an ESPN Fantasy Baseball league into Peacockery: teams, owners, rosters, and the
-          head-to-head scoreboard. This slice only reads from ESPN.
+          Save this ESPN league for good: every season ESPN still has, with teams, owners, rosters,
+          and scoreboards. Later syncs update those seasons and keep the older ones.
         </p>
         <SyncForm />
       </section>

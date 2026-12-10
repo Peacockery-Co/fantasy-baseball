@@ -12,7 +12,7 @@ export function ResyncButton({ leagueId }: { leagueId: string }) {
     <form action={action} className="resync-form">
       <input type="hidden" name="leagueId" value={leagueId} />
       <button type="submit" className="resync-button" disabled={pending}>
-        {pending ? "Re-syncing…" : "Re-sync"}
+        {pending ? "Saving every season…" : "Re-sync all seasons"}
       </button>
       {state.error ? (
         <p className="form-error" role="alert">

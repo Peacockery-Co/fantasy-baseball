@@ -2,10 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { createEspnReadClient, EspnApiError } from "@/lib/espn/client";
-import { EspnParseError, parseLeagueResponse } from "@/lib/espn/parse";
+import { EspnParseError } from "@/lib/espn/parse";
 import { parseSyncInput } from "@/lib/espn/sync-input";
+import type { EspnLeagueCredentials } from "@/lib/espn/types";
 import { prisma } from "@/lib/db";
 import { persistParsedLeague, readStoredCredentials } from "@/lib/league-store";
+import { syncLeagueHistory, type SyncHistoryResult } from "@/lib/sync-league-history";
 
 export type ActionState = { error: string | null };
 
@@ -17,6 +19,44 @@ function safeError(error: unknown): string {
     }
   }
   return "The league could not be synced.";
+}
+
+async function storedSeasons(espnLeagueId: number): Promise<number[]> {
+  const rows = await prisma.league.findMany({
+    where: { espnLeagueId, dataSource: "espn" },
+    select: { season: true },
+  });
+  return rows.map((row) => row.season);
+}
+
+async function credentialsForLeague(
+  espnLeagueId: number,
+  preferredId?: string,
+): Promise<EspnLeagueCredentials | null> {
+  if (preferredId) {
+    const own = await readStoredCredentials(preferredId);
+    if (own) return own;
+  }
+  const rows = await prisma.league.findMany({
+    where: { espnLeagueId, dataSource: "espn" },
+    select: { id: true },
+    orderBy: { season: "desc" },
+  });
+  for (const row of rows) {
+    if (row.id === preferredId) continue;
+    const credentials = await readStoredCredentials(row.id);
+    if (credentials) return credentials;
+  }
+  return null;
+}
+
+function redirectToNewest(result: SyncHistoryResult): never {
+  const newest = result.saved[0];
+  if (!newest) {
+    throw new Error("No seasons were saved.");
+  }
+  const missed = result.missed.map((row) => row.season).join(",");
+  redirect(missed ? `/leagues/${newest.id}?missed=${missed}` : `/leagues/${newest.id}`);
 }
 
 export async function syncLeagueAction(
@@ -31,24 +71,30 @@ export async function syncLeagueAction(
   });
   if (!parsedInput.ok) return { error: parsedInput.error };
 
-  let leagueId = "";
+  let result: SyncHistoryResult;
   try {
-    const raw = await createEspnReadClient().fetchLeague({
-      leagueId: parsedInput.leagueId,
-      season: parsedInput.season,
-      credentials: parsedInput.credentials,
+    const stored = await storedSeasons(parsedInput.leagueId);
+    const client = createEspnReadClient();
+    result = await syncLeagueHistory({
+      anchorSeason: parsedInput.season,
+      storedSeasons: stored,
+      fetchLeague: (season) =>
+        client.fetchLeague({
+          leagueId: parsedInput.leagueId,
+          season,
+          credentials: parsedInput.credentials,
+        }),
+      persist: (parsed) =>
+        persistParsedLeague(parsed, {
+          credentials: parsedInput.credentials,
+          dataSource: "espn",
+        }),
     });
-    const parsed = parseLeagueResponse(raw);
-    const saved = await persistParsedLeague(parsed, {
-      credentials: parsedInput.credentials,
-      dataSource: "espn",
-    });
-    leagueId = saved.id;
   } catch (error) {
     return { error: safeError(error) };
   }
 
-  redirect(`/leagues/${leagueId}`);
+  redirectToNewest(result);
 }
 
 export async function resyncLeagueAction(
@@ -65,18 +111,29 @@ export async function resyncLeagueAction(
     return { error: "Sample data is stored locally and is not fetched from ESPN." };
   }
 
+  let result: SyncHistoryResult;
   try {
-    const credentials = await readStoredCredentials(league.id);
-    const raw = await createEspnReadClient().fetchLeague({
-      leagueId: league.espnLeagueId,
-      season: league.season,
-      credentials,
+    const credentials = await credentialsForLeague(league.espnLeagueId, league.id);
+    const stored = await storedSeasons(league.espnLeagueId);
+    const client = createEspnReadClient();
+    result = await syncLeagueHistory({
+      anchorSeason: Math.max(league.season, ...stored),
+      storedSeasons: stored,
+      fetchLeague: (season) =>
+        client.fetchLeague({
+          leagueId: league.espnLeagueId,
+          season,
+          credentials,
+        }),
+      persist: (parsed) =>
+        persistParsedLeague(parsed, {
+          credentials,
+          dataSource: "espn",
+        }),
     });
-    const parsed = parseLeagueResponse(raw);
-    await persistParsedLeague(parsed, { credentials: null, dataSource: "espn" });
   } catch (error) {
     return { error: safeError(error) };
   }
 
-  redirect(`/leagues/${league.id}`);
+  redirectToNewest(result);
 }

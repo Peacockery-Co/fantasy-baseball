@@ -59,10 +59,10 @@ Peacockery is not affiliated with ESPN and does not use ESPN logos or other trad
 ESPN does not offer a third-party sign-in. The home page lists teams. **Sync a league** at `/sync` asks for:
 
 - **League ID** — the `leagueId` number in the ESPN URL (`fantasy.espn.com/baseball/league?leagueId=123456`).
-- **Season** — the baseball year, such as `2026`.
+- **Current season** — the baseball year open in ESPN, such as `2026`. The sync also stores every earlier season ESPN lists for that league. Seasons the current path no longer serves, typically before 2018, are read from `leagueHistory`. A later sync updates those seasons and keeps any year already saved.
 - **`espn_s2` and `SWID`** — only for a private league. On a computer where you are signed in at espn.com, open the browser developer tools, then Application → Cookies (Chrome) or Storage → Cookies (Firefox), and copy those two cookie values. `SWID` includes curly braces. Do not enter your ESPN password.
 
-Those cookies are a live ESPN session for the whole account, not a token scoped to one league. The app encrypts them with AES-256-GCM before saving them on the league row. They are not rendered back to the browser and they are not written to the application log. Do not commit real cookie values. Re-sync on the league page reuses the stored cookies and does not ask for them again.
+Those cookies are a live ESPN session for the whole account, not a token scoped to one league. The app encrypts them with AES-256-GCM before saving them on each season of the league. They are not rendered back to the browser and they are not written to the application log. Do not commit real cookie values. Re-sync all seasons on the league page reuses the stored cookies and does not ask for them again. It refreshes every saved season and does not delete a season ESPN fails to return.
 
 Public leagues sync with the league ID and season only.
 
