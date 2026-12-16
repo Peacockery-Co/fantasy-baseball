@@ -17,6 +17,7 @@ export function RosterTable({
   leagueId,
   team,
   scoringItems,
+  showHero = true,
 }: {
   leagueId: string;
   team: {
@@ -32,9 +33,11 @@ export function RosterTable({
     rosterEntries: RosterPlayerRow[];
   };
   scoringItems: ScoringItem[];
+  showHero?: boolean;
 }) {
   return (
     <div className="stack">
+      {showHero ? (
       <section className="panel team-hero">
         <span className="badge badge-lg" style={{ background: badgeColor(team.espnTeamId) }}>
           {team.abbrev}
@@ -50,6 +53,7 @@ export function RosterTable({
           Back to standings
         </Link>
       </section>
+      ) : null}
       <section className="panel">
         <header className="panel-header">
           <h2>Roster</h2>

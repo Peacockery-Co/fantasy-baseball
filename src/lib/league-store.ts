@@ -83,6 +83,7 @@ export async function persistParsedLeague(
             rankCalculatedFinal: team.rankCalculatedFinal,
             seasonPoints: team.seasonPoints,
             valuesByStat: json(team.valuesByStat),
+            ownerIds: json(team.ownerIds),
             rosterEntries: {
               create: team.roster.map((player) => ({
                 espnPlayerId: player.espnPlayerId,

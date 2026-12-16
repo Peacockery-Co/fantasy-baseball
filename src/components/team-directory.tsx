@@ -1,5 +1,4 @@
 import { HistoryDialog } from "@/components/history-dialog";
-import { formatRecord } from "@/lib/present";
 import { formatWinPercent, type DirectoryEntry } from "@/lib/team-directory";
 
 function initials(name: string): string {
@@ -12,6 +11,26 @@ function initials(name: string): string {
 
 function statText(value: number | null): string {
   return value == null ? "—" : String(value);
+}
+
+function RecordPill({
+  tone,
+  letter,
+  name,
+  value,
+}: {
+  tone: "win" | "loss" | "tie";
+  letter: string;
+  name: string;
+  value: number;
+}) {
+  return (
+    <span className={`record-pill record-pill-${tone}`}>
+      <span aria-hidden="true">{letter} </span>
+      <span className="sr-only">{name} </span>
+      {value}
+    </span>
+  );
 }
 
 function Stat({
@@ -52,14 +71,26 @@ export function TeamDirectory({ entries }: { entries: DirectoryEntry[] }) {
                 </span>
                 <div>
                   <h2 className="manager-name">{entry.ownerName}</h2>
-                  <p className="manager-wins">{formatWinPercent(entry.percentage)}% Career Wins</p>
+                  <p className="manager-wins">{formatWinPercent(entry.percentage)}% Win Rate</p>
                 </div>
+              </div>
+              <div className="career-record">
+                <span className="career-label">Career</span>
+                {games === 0 ? (
+                  <span className="career-empty">—</span>
+                ) : (
+                  <span className="record-pills">
+                    <RecordPill tone="win" letter="W" name="Wins" value={entry.wins} />
+                    <RecordPill tone="loss" letter="L" name="Losses" value={entry.losses} />
+                    <RecordPill tone="tie" letter="T" name="Ties" value={entry.ties} />
+                  </span>
+                )}
               </div>
               <dl className="stat-rows">
                 <Stat
-                  icon="/icons/boxing-glove.svg"
-                  label="Playoff Appearances"
-                  value={statText(entry.playoffAppearances)}
+                  icon="/icons/trophy.svg"
+                  label="League Championships"
+                  value={statText(entry.leagueChampionships)}
                 />
                 <Stat
                   icon="/icons/medal.svg"
@@ -67,14 +98,11 @@ export function TeamDirectory({ entries }: { entries: DirectoryEntry[] }) {
                   value={statText(entry.regularSeasonTitles)}
                 />
                 <Stat
-                  icon="/icons/trophy.svg"
-                  label="League Championships"
-                  value={statText(entry.leagueChampionships)}
+                  icon="/icons/boxing-glove.svg"
+                  label="Playoff Appearances"
+                  value={statText(entry.playoffAppearances)}
                 />
               </dl>
-              <p className="wlt-record">
-                WLT Record: {games === 0 ? "—" : formatRecord(entry.wins, entry.losses, entry.ties)}
-              </p>
               <HistoryDialog
                 id={entry.id}
                 ownerName={entry.ownerName}

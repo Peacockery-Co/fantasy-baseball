@@ -54,6 +54,7 @@ model Team {
   rankCalculatedFinal Int?
   seasonPoints        Float
   valuesByStat        Json
+  ownerIds            Json          @default("[]")
   league              League        @relation(fields: [leagueId], references: [id], onDelete: Cascade)
   rosterEntries       RosterEntry[]
 
@@ -107,4 +108,27 @@ model Matchup {
 
   @@unique([leagueId, espnMatchupId])
   @@index([leagueId, matchupPeriodId])
+}
+
+model Manager {
+  id                String   @id @default(cuid())
+  email             String   @unique
+  espnLeagueId      Int
+  espnTeamId        Int
+  credentialPayload String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model ManagerInvite {
+  id           String    @id @default(cuid())
+  email        String
+  espnLeagueId Int
+  espnTeamId   Int
+  tokenHash    String    @unique
+  expiresAt    DateTime
+  usedAt       DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([email])
 }

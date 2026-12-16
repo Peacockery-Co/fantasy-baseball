@@ -41,6 +41,7 @@ export interface ParsedTeam {
   name: string;
   abbrev: string;
   ownerName: string;
+  ownerIds: string[];
   divisionId: number | null;
   divisionName: string | null;
   wins: number;

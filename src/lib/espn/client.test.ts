@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { createEspnReadClient } from "./client";
 import { parseLeagueResponse } from "./parse";
-import { leagueBoxscoreUrl, leagueHistoryUrl, leagueMatchupReadUrl, leagueReadUrl, leagueWriteUrl } from "./urls";
+import { leagueBoxscoreUrl, leagueHistoryUrl, leagueMatchupReadUrl, leaguePendingTransactionsUrl, leagueReadUrl, leagueWriteUrl } from "./urls";
 
 const fixtureDir = path.join(import.meta.dirname, "fixtures");
 
@@ -61,6 +61,13 @@ describe("ESPN urls", () => {
     expect(url.host).toBe("lm-api-writes.fantasy.espn.com");
     expect(url.pathname).toMatch(/\/transactions\/$/);
     expect(url.pathname).toContain("/games/flb/seasons/2026/");
+  });
+
+  it("reads pending transactions from the read host", () => {
+    const url = new URL(leaguePendingTransactionsUrl(2026, 4242));
+    expect(url.host).toBe("lm-api-reads.fantasy.espn.com");
+    expect(url.searchParams.get("view")).toBe("mPendingTransactions");
+    expect(url.host).not.toContain("lm-api-writes");
   });
 });
 
@@ -161,5 +168,26 @@ describe("createEspnReadClient", () => {
     const client = createEspnReadClient(fetchMock as unknown as typeof fetch);
     await client.fetchLeague({ leagueId: 777, season: 2026, credentials: null });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads pending trades with the manager cookies and does not call the write host", async () => {
+    const fetchMock = vi.fn(async () => {
+      return new Response(JSON.stringify({ transactions: [] }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    });
+    const client = createEspnReadClient(fetchMock as unknown as typeof fetch);
+    await client.fetchPendingTransactions({
+      leagueId: 4242,
+      season: 2026,
+      credentials: { espnS2: "super-secret-s2-value", swid: "{SWID-1}" },
+    });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(String(url)).toContain("lm-api-reads.fantasy.espn.com");
+    expect(String(url)).toContain("view=mPendingTransactions");
+    expect(String(url)).not.toContain("lm-api-writes");
+    expect(String(init.headers && (init.headers as Record<string, string>).Cookie)).toContain("espn_s2=");
+    expect(String(url)).not.toContain("super-secret-s2-value");
   });
 });

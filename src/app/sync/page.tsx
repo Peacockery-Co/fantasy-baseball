@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SyncForm } from "@/components/sync-form";
 
 export const metadata: Metadata = {
@@ -14,6 +15,9 @@ export default function SyncPage() {
         <p className="lede">
           Save this ESPN league for good: every season ESPN still has, with teams, owners, rosters,
           and scoreboards. Later syncs update those seasons and keep the older ones.
+        </p>
+        <p>
+          <Link href="/commissioner">Invite a manager</Link>
         </p>
         <SyncForm />
       </section>

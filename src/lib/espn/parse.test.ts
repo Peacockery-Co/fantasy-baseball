@@ -28,6 +28,7 @@ describe("parseLeagueResponse", () => {
     const pilots = league.teams[0];
     expect(pilots.name).toBe("Harbor Pilots");
     expect(pilots.ownerName).toBe("Casey Holt");
+    expect(pilots.ownerIds).toEqual(["{AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}"]);
     expect(pilots.divisionName).toBe("North Wharf");
     expect(pilots.wins).toBe(8);
     expect(pilots.losses).toBe(3);
@@ -51,6 +52,7 @@ describe("parseLeagueResponse", () => {
     const club = league.teams[1];
     expect(club.name).toBe("Lantern Club");
     expect(club.ownerName).toBe("Priya Shah");
+    expect(club.ownerIds).toEqual(["{11111111-2222-3333-4444-555555555555}"]);
     expect(club.streak).toBe("L2");
 
     const matchup = league.matchups[0];

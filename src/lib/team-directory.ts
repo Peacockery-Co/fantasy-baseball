@@ -13,6 +13,10 @@ export type DirectoryTeam = {
   seasonPoints: number;
   rankCalculatedFinal: number | null;
   playoffSeed?: number | null;
+  pointsAgainst?: number;
+  gamesBack?: number;
+  streak?: string;
+  valuesByStat?: Record<string, number>;
 };
 
 export type DirectorySeason = {
@@ -32,6 +36,17 @@ export type DirectorySeasonLine = {
   playoffAppearance: boolean;
   regularSeasonTitle: boolean;
   leagueChampionship: boolean;
+  /** Regular-season standings rank, matching the league table. */
+  standing?: number;
+  wins?: number;
+  losses?: number;
+  ties?: number;
+  percentage?: number;
+  pointsFor?: number;
+  pointsAgainst?: number;
+  gamesBack?: number;
+  streak?: string;
+  valuesByStat?: Record<string, number>;
 };
 
 export type DirectoryEntry = {
@@ -132,6 +147,16 @@ export function buildTeamDirectory(seasons: DirectorySeason[]): DirectoryEntry[]
         playoffAppearance,
         regularSeasonTitle,
         leagueChampionship,
+        standing: computedPlace,
+        wins: team.wins,
+        losses: team.losses,
+        ties: team.ties,
+        percentage: team.percentage,
+        pointsFor: team.pointsFor,
+        pointsAgainst: team.pointsAgainst,
+        gamesBack: team.gamesBack,
+        streak: team.streak,
+        valuesByStat: team.valuesByStat,
       };
       const existing = byTeam.get(team.espnTeamId);
       if (!existing) {

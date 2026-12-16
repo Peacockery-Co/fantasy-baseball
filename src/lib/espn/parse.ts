@@ -64,11 +64,24 @@ function memberName(member: Record<string, unknown> | undefined): string | null 
 }
 
 function ownerName(team: Record<string, unknown>, members: Record<string, unknown>[]): string {
-  const owners = Array.isArray(team.owners) ? team.owners.filter((id) => typeof id === "string") : [];
-  const primary = str(team.primaryOwner);
-  const ownerId = primary || (typeof owners[0] === "string" ? owners[0] : "");
+  const ids = ownerIds(team);
+  const ownerId = ids[0] ?? "";
   const member = members.find((entry) => str(entry.id) === ownerId);
   return memberName(member) ?? "Owner";
+}
+
+export function ownerIds(team: Record<string, unknown>): string[] {
+  const ids: string[] = [];
+  const primary = str(team.primaryOwner).trim();
+  if (primary) ids.push(primary);
+  if (Array.isArray(team.owners)) {
+    for (const id of team.owners) {
+      if (typeof id !== "string") continue;
+      const trimmed = id.trim();
+      if (trimmed && !ids.includes(trimmed)) ids.push(trimmed);
+    }
+  }
+  return ids;
 }
 
 function seasonStatLine(player: Record<string, unknown>, season: number): Record<string, number> {
@@ -328,6 +341,7 @@ export function parseLeagueResponse(raw: unknown): ParsedLeague {
       name: teamDisplayName(team),
       abbrev,
       ownerName: ownerName(team, members),
+      ownerIds: ownerIds(team),
       divisionId,
       divisionName: divisionId === null ? null : (divisionNames.get(divisionId) ?? null),
       wins: num(record.wins),

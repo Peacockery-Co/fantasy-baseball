@@ -1,7 +1,7 @@
 import { usesCategoryScores } from "./format";
 import { espnErrorMessage, mergeMatchupScores } from "./parse";
 import type { EspnLeagueCredentials } from "./types";
-import { leagueBoxscoreUrl, leagueHistoryUrl, leagueReadUrl } from "./urls";
+import { leagueBoxscoreUrl, leagueHistoryUrl, leaguePendingTransactionsUrl, leagueReadUrl } from "./urls";
 
 export class EspnApiError extends Error {
   readonly status: number;
@@ -18,6 +18,11 @@ export interface EspnReadClient {
     leagueId: number;
     season: number;
     credentials: EspnLeagueCredentials | null;
+  }): Promise<unknown>;
+  fetchPendingTransactions(input: {
+    leagueId: number;
+    season: number;
+    credentials: EspnLeagueCredentials;
   }): Promise<unknown>;
 }
 
@@ -123,6 +128,13 @@ export function createEspnReadClient(fetchImpl: typeof fetch = fetch): EspnReadC
       } catch {
         return main;
       }
+    },
+    async fetchPendingTransactions({ leagueId, season, credentials }) {
+      return requestJson(
+        fetchImpl,
+        leaguePendingTransactionsUrl(season, leagueId),
+        credentials,
+      );
     },
   };
 }

@@ -52,6 +52,9 @@ export function Scoreboard({
   matchups,
   periods,
   period,
+  title = "Scoreboard",
+  description = "Head-to-head results for each matchup period.",
+  showPeriodSelect = true,
 }: {
   leagueId: string;
   scoringType: string;
@@ -60,6 +63,9 @@ export function Scoreboard({
   matchups: ScoreboardMatchup[];
   periods: number[];
   period: number;
+  title?: string;
+  description?: string;
+  showPeriodSelect?: boolean;
 }) {
   const byId = new Map(teams.map((team) => [team.espnTeamId, team]));
   const visible = matchups.filter((matchup) => matchup.matchupPeriodId === period);
@@ -71,10 +77,10 @@ export function Scoreboard({
     <div className="stack">
       <div className="scoreboard-toolbar">
         <div>
-          <h2>Scoreboard</h2>
-          <p>Head-to-head results for each matchup period.</p>
+          <h2>{title}</h2>
+          <p>{description}</p>
         </div>
-        {periods.length > 0 ? <PeriodSelect periods={periods} value={period} /> : null}
+        {showPeriodSelect && periods.length > 0 ? <PeriodSelect periods={periods} value={period} /> : null}
       </div>
       {visible.length === 0 ? (
         <section className="panel empty-panel">

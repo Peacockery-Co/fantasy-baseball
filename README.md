@@ -66,6 +66,22 @@ Those cookies are a live ESPN session for the whole account, not a token scoped 
 
 Public leagues sync with the league ID and season only.
 
+## Manager sign-in
+
+Managers do not use an ESPN password. A commissioner signs in at `/commissioner` with `COMMISSIONER_PASSWORD`, picks a team from the current season, and creates a one-time link for that manager's email. The link lasts 7 days. Opening it sets a session cookie for about 30 days and opens **My team**.
+
+My team shows the newest stored season: record, category ranks from the last sync, the current matchup, and the roster. Public standings, the scoreboard, and the archive stay available without a session.
+
+Pending trades are optional. On My team, a manager can paste their own `espn_s2` and `SWID`. The SWID must match an owner id stored for that team, which a re-sync writes after this version. Those cookies are encrypted on the manager, separate from the league sync cookies, and are used only to read `mPendingTransactions`. Proposals for other teams are dropped. The app still does not send, accept, or decline trades.
+
+| Variable | Purpose |
+| --- | --- |
+| `COMMISSIONER_PASSWORD` | Unlocks the invite page. |
+| `RESEND_API_KEY` and `INVITE_FROM` | Optional. When both are set, the link is emailed. The commissioner page still shows the link. |
+| `APP_ORIGIN` | Optional public origin used in emailed links. |
+
+`CREDENTIALS_ENCRYPTION_KEY` also signs the commissioner and manager session cookies.
+
 The reader calls `https://lm-api-reads.fantasy.espn.com/apis/v3/games/flb/seasons/{season}/segments/0/leagues/{leagueId}` with views `mSettings`, `mTeam`, `mRoster`, `mStandings`, `mMatchupScore`, and `mBoxscore`. On the public leagues checked for this app, `mBoxscore` is what fills `scoreByStat` for every matchup; `mMatchupScore` alone returns winners and point totals without the category lines. If the combined response has no category lines, the client makes one follow-up `mBoxscore` read and merges it. Points leagues use `totalPoints` and `pointsByScoringPeriod`.
 
 All of that HTTP access lives in `src/lib/espn/`. Parsing is separate from fetching. `src/lib/espn/writes.ts` only describes lineup and trade bodies and refuses to send them.

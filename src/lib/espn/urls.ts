@@ -38,6 +38,12 @@ export function leagueMatchupReadUrl(
   return url.toString();
 }
 
+export function leaguePendingTransactionsUrl(season: number, leagueId: number): string {
+  const url = new URL(leaguePath(season, leagueId), READ_ORIGIN);
+  url.searchParams.set("view", "mPendingTransactions");
+  return url.toString();
+}
+
 export function leagueWriteUrl(season: number, leagueId: number): string {
   return new URL(`${leaguePath(season, leagueId)}/transactions/`, WRITE_ORIGIN).toString();
 }
