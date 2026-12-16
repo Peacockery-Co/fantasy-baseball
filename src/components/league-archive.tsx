@@ -431,7 +431,7 @@ export function LeagueArchive({ query, directory }: { query: ArchiveQuery; direc
               </p>
             ) : (
               <p className="archive-footnote">
-                Standings and category totals in one table. Blue numbers won that season's award, from the{" "}
+                Standings and category totals in one table. Blue numbers won the award for that season, from the{" "}
                 <a href={LEAGUE_AWARD_SOURCE.url}>league awards page</a>.
               </p>
             )}
