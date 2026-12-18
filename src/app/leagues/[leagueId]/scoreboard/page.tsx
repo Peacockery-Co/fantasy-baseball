@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LeagueFrame } from "@/components/league-frame";
 import { Scoreboard } from "@/components/scoreboard";
-import { loadLeague } from "@/lib/league-page";
+import { loadLeague, parseMissedSeasons } from "@/lib/league-page";
 
 export async function generateMetadata({
   params,
@@ -18,11 +18,11 @@ export default async function ScoreboardPage({
   searchParams,
 }: {
   params: Promise<{ leagueId: string }>;
-  searchParams: Promise<{ period?: string }>;
+  searchParams: Promise<{ period?: string; missed?: string }>;
 }) {
   const { leagueId } = await params;
   const query = await searchParams;
-  const { league, scoringItems, hasCredentials } = await loadLeague(leagueId);
+  const { league, scoringItems } = await loadLeague(leagueId);
   const periods = [...new Set(league.matchups.map((matchup) => matchup.matchupPeriodId))].sort(
     (a, b) => a - b,
   );
@@ -34,16 +34,26 @@ export default async function ScoreboardPage({
       : (periods.at(-1) ?? 1);
 
   return (
-    <LeagueFrame league={league} active="scoreboard" hasCredentials={hasCredentials}>
-      <Scoreboard
-        leagueId={league.id}
-        scoringType={league.scoringType}
-        scoringItems={scoringItems}
-        teams={league.teams}
-        matchups={league.matchups}
-        periods={periods}
-        period={period}
-      />
+    <LeagueFrame
+      league={league}
+      active="scoreboard"
+      missedSeasons={parseMissedSeasons(query.missed)}
+    >
+      <div className="archive-card sb-page">
+        <Scoreboard
+          leagueId={league.id}
+          leagueName={league.name}
+          espnLeagueId={league.dataSource === "sample" ? null : league.espnLeagueId}
+          season={league.season}
+          scoringType={league.scoringType}
+          scoringItems={scoringItems}
+          teams={league.teams}
+          matchups={league.matchups}
+          periods={periods}
+          period={period}
+          titleLevel="h1"
+        />
+      </div>
     </LeagueFrame>
   );
 }

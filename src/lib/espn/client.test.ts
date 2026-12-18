@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { createEspnReadClient } from "./client";
 import { parseLeagueResponse } from "./parse";
-import { leagueBoxscoreUrl, leagueHistoryUrl, leagueMatchupReadUrl, leaguePendingTransactionsUrl, leagueReadUrl, leagueWriteUrl } from "./urls";
+import { leagueBoxscoreUrl, leagueDraftUrl, leagueHistoryUrl, leagueMatchupReadUrl, leaguePendingTransactionsUrl, leaguePlayerNamesUrl, leagueReadUrl, leagueTransactionsUrl, leagueWriteUrl } from "./urls";
 
 const fixtureDir = path.join(import.meta.dirname, "fixtures");
 
@@ -68,6 +68,26 @@ describe("ESPN urls", () => {
     expect(url.host).toBe("lm-api-reads.fantasy.espn.com");
     expect(url.searchParams.get("view")).toBe("mPendingTransactions");
     expect(url.host).not.toContain("lm-api-writes");
+  });
+
+  it("reads accepted trades for one scoring period from the read host", () => {
+    const url = new URL(leagueTransactionsUrl(2025, 4242, 100));
+    expect(url.host).toBe("lm-api-reads.fantasy.espn.com");
+    expect(url.searchParams.get("view")).toBe("mTransactions2");
+    expect(url.searchParams.get("scoringPeriodId")).toBe("100");
+    expect(url.host).not.toContain("lm-api-writes");
+  });
+
+  it("reads the draft from the read host", () => {
+    const url = new URL(leagueDraftUrl(2026, 4242));
+    expect(url.host).toBe("lm-api-reads.fantasy.espn.com");
+    expect(url.searchParams.get("view")).toBe("mDraftDetail");
+  });
+
+  it("reads player names from the read host", () => {
+    const url = new URL(leaguePlayerNamesUrl(2026, 4242));
+    expect(url.host).toBe("lm-api-reads.fantasy.espn.com");
+    expect(url.searchParams.get("view")).toBe("kona_player_info");
   });
 });
 
@@ -189,5 +209,29 @@ describe("createEspnReadClient", () => {
     expect(String(url)).not.toContain("lm-api-writes");
     expect(String(init.headers && (init.headers as Record<string, string>).Cookie)).toContain("espn_s2=");
     expect(String(url)).not.toContain("super-secret-s2-value");
+  });
+
+  it("asks ESPN for accepted trades with a fantasy filter and does not put cookies in the url", async () => {
+    const fetchMock = vi.fn(async () => {
+      return new Response(JSON.stringify({ transactions: [] }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    });
+    const client = createEspnReadClient(fetchMock as unknown as typeof fetch);
+    await client.fetchAcceptedTrades({
+      leagueId: 4242,
+      season: 2025,
+      scoringPeriodId: 100,
+      credentials: { espnS2: "super-secret-s2-value", swid: "{SWID-1}" },
+    });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const headers = new Headers(init.headers);
+    expect(String(url)).toContain("view=mTransactions2");
+    expect(String(url)).toContain("scoringPeriodId=100");
+    expect(String(url)).not.toContain("lm-api-writes");
+    expect(String(url)).not.toContain("super-secret-s2-value");
+    expect(headers.get("x-fantasy-filter")).toContain("TRADE_ACCEPT");
+    expect(headers.get("cookie")).toContain("espn_s2=super-secret-s2-value");
   });
 });

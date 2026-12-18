@@ -6,9 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from
 import {
   ARCHIVE_TABS,
   ARCHIVE_TAB_LABEL,
-  CATEGORY_OPTIONS,
-  SHOW_OPTIONS,
-  SPAN_OPTIONS,
+  WINNER_OPTIONS,
   archiveQueryKey,
   archiveTabHref,
   type ArchiveQuery,
@@ -16,7 +14,7 @@ import {
 } from "@/lib/archive-query";
 
 const DEFAULTS: Record<string, string> = {
-  tab: "records",
+  tab: "home",
   span: "all",
   category: "all",
   award: "all",
@@ -179,7 +177,7 @@ function ArchiveTabs({ query }: { query: ArchiveQuery }) {
     <nav
       ref={listRef}
       className="archive-tabs"
-      aria-label="Career and history"
+      aria-label="Managers, career, awards, winners, and trades"
       role="tablist"
       onKeyDown={onKeyDown}
     >
@@ -213,21 +211,16 @@ function ArchiveTabs({ query }: { query: ArchiveQuery }) {
   );
 }
 
-function ViewBy({ name, value }: { name: string; value: string }) {
+function WinnerSwitch({ value }: { value: string }) {
+  const selected = WINNER_OPTIONS.some((option) => option.value === value) ? value : "champions";
   return (
-    <fieldset className="archive-view">
-      <legend className="sr-only">View by</legend>
-      <span className="archive-view-label">View by</span>
+    <fieldset className="archive-view winner-switch">
+      <legend className="sr-only">Results</legend>
       <div className="archive-segment">
-        {(
-          [
-            ["season", "Season"],
-            ["manager", "Manager"],
-          ] as const
-        ).map(([option, label]) => (
-          <label key={option}>
-            <input type="radio" name={name} value={option} defaultChecked={value === option} />
-            <span>{label}</span>
+        {WINNER_OPTIONS.map((option) => (
+          <label key={option.value}>
+            <input type="radio" name="show" value={option.value} defaultChecked={selected === option.value} />
+            <span>{option.label}</span>
           </label>
         ))}
       </div>
@@ -249,7 +242,7 @@ export function ArchiveBar({
   const router = useRouter();
   const seasonOptions = [
     { value: "all", label: "All Seasons" },
-    ...seasons.map((season) => ({ value: String(season), label: String(season) })),
+    ...seasons.map((season) => ({ value: String(season), label: `Season ${season}` })),
   ];
   const managerOptions = [
     { value: "all", label: "All Managers" },
@@ -259,7 +252,8 @@ export function ArchiveBar({
   function apply(form: HTMLFormElement) {
     const defaults: Record<string, string> = {
       ...DEFAULTS,
-      season: query.tab === "history" || currentSeason == null ? "all" : String(currentSeason),
+      season: query.tab === "awards" || query.tab === "winners" || currentSeason == null ? "all" : String(currentSeason),
+      show: query.tab === "winners" ? "champions" : "all",
     };
     const params = new URLSearchParams();
     for (const [key, raw] of new FormData(form).entries()) {
@@ -284,13 +278,20 @@ export function ArchiveBar({
       <input type="hidden" name="tab" value={query.tab} />
       <div className="archive-top">
         <ArchiveTabs query={query} />
-        <ViewBy key={query.group} name="group" value={query.group} />
       </div>
-      <div className="archive-pills" key={archiveQueryKey(query)}>
-        <TabPills tab={query.tab} query={query} />
-        <Pill name="season" label="Season" value={query.season} options={seasonOptions} />
-        <Pill name="manager" label="Manager" value={query.manager} options={managerOptions} />
-      </div>
+      {query.tab === "home" ? null : (
+        <div className="archive-pills" data-layout={query.tab === "winners" ? "split" : undefined} key={archiveQueryKey(query)}>
+          {query.tab === "winners" ? <WinnerSwitch key={query.show} value={query.show} /> : null}
+          <div className="archive-filters">
+            {query.tab === "awards" ? (
+              <input type="hidden" name="season" value={query.season} />
+            ) : (
+              <Pill name="season" label="Season" value={query.season} options={seasonOptions} />
+            )}
+            <Pill name="manager" label="Manager" value={query.manager} options={managerOptions} />
+          </div>
+        </div>
+      )}
       <button type="submit" className="sr-only">
         Apply filters
       </button>
@@ -298,14 +299,3 @@ export function ArchiveBar({
   );
 }
 
-function TabPills({ tab, query }: { tab: ArchiveTab; query: ArchiveQuery }) {
-  if (tab === "history") {
-    return (
-      <>
-        <Pill name="span" label="Record span" value={query.span} options={SPAN_OPTIONS} />
-        <Pill name="category" label="Category" value={query.category} options={CATEGORY_OPTIONS} />
-      </>
-    );
-  }
-  return <Pill name="show" label="Results" value={query.show} options={SHOW_OPTIONS} />;
-}

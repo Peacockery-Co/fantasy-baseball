@@ -9,6 +9,8 @@ import {
   showCareerTotals,
 } from "./archive";
 import {
+  ARCHIVE_TAB_LABEL,
+  ARCHIVE_TABS,
   DEFAULT_ARCHIVE_QUERY,
   archiveTabHref,
   parseArchiveQuery,
@@ -23,6 +25,7 @@ function query(partial: Partial<ArchiveQuery> = {}): ArchiveQuery {
 
 function line(partial: Partial<DirectorySeasonLine> & Pick<DirectorySeasonLine, "season" | "teamName">): DirectorySeasonLine {
   return {
+    abbrev: "TEAM",
     record: "10-4",
     place: "1st",
     leagueId: "league",
@@ -51,36 +54,60 @@ function entry(partial: Partial<DirectoryEntry> & Pick<DirectoryEntry, "id" | "o
 }
 
 describe("archive query", () => {
+  it("opens managers before career", () => {
+    expect(ARCHIVE_TABS.slice(0, 2)).toEqual(["home", "records"]);
+    expect(ARCHIVE_TAB_LABEL.home).toBe("Managers");
+    expect(parseArchiveQuery({}).tab).toBe("home");
+    expect(parseArchiveQuery({ tab: "home" }).tab).toBe("home");
+    expect(archiveTabHref("home", query())).toBe("/records?season=all");
+    expect(archiveTabHref("home", withCurrentSeason(parseArchiveQuery({ tab: "home" }), 2026))).toBe("/records");
+  });
+
   it("falls back when a filter value is unknown", () => {
     expect(parseArchiveQuery({ tab: "drafts", span: "nope", season: " 2019 " })).toMatchObject({
-      tab: "records",
+      tab: "home",
       span: "all",
       season: "2019",
     });
   });
 
   it("keeps shared filters when switching tabs", () => {
-    expect(archiveTabHref("history", query({ season: "2019", manager: "Michael Cook" }))).toBe(
-      "/records?tab=history&season=2019&manager=Michael+Cook",
+    expect(archiveTabHref("awards", query({ season: "2019", manager: "Michael Cook" }))).toBe(
+      "/records?tab=awards&season=2019&manager=Michael+Cook",
     );
-    expect(archiveTabHref("records", query())).toBe("/records?season=all");
+    expect(archiveTabHref("trades", query({ season: "2019" }))).toBe("/records?tab=trades&season=2019");
+    expect(archiveTabHref("records", query())).toBe("/records?tab=records&season=all");
   });
 
-  it("opens career on the current season and history on every season", () => {
+  it("opens career and trades on the current season, and awards on every season", () => {
     expect(parseArchiveQuery({}).season).toBe("current");
     expect(withCurrentSeason(parseArchiveQuery({}), 2026).season).toBe("2026");
-    expect(withCurrentSeason(parseArchiveQuery({ tab: "history" }), 2026).season).toBe("all");
+    expect(withCurrentSeason(parseArchiveQuery({ tab: "awards" }), 2026).season).toBe("all");
+    expect(withCurrentSeason(parseArchiveQuery({ tab: "history" }), 2026)).toMatchObject({
+      tab: "awards",
+      season: "all",
+    });
+    expect(withCurrentSeason(parseArchiveQuery({ tab: "trades" }), 2026).season).toBe("2026");
     expect(withCurrentSeason(parseArchiveQuery({ season: "all" }), 2026).season).toBe("all");
     expect(withCurrentSeason(parseArchiveQuery({ season: "2019" }), 2026).season).toBe("2019");
-    expect(archiveTabHref("history", withCurrentSeason(parseArchiveQuery({}), 2026))).toBe("/records?tab=history");
-    expect(archiveTabHref("records", withCurrentSeason(parseArchiveQuery({ tab: "history" }), 2026))).toBe("/records");
+    expect(archiveTabHref("awards", withCurrentSeason(parseArchiveQuery({}), 2026))).toBe("/records?tab=awards");
+    expect(archiveTabHref("records", withCurrentSeason(parseArchiveQuery({ tab: "awards" }), 2026))).toBe(
+      "/records?tab=records",
+    );
   });
 
-  it("opens the old awards address on career", () => {
-    expect(parseArchiveQuery({ tab: "awards", season: "2019" })).toMatchObject({
-      tab: "records",
-      season: "2019",
+  it("opens winners across every season, and keeps an old results link", () => {
+    expect(withCurrentSeason(parseArchiveQuery({ tab: "winners" }), 2026)).toMatchObject({
+      tab: "winners",
+      season: "all",
+      show: "champions",
     });
+    expect(withCurrentSeason(parseArchiveQuery({ tab: "winners", show: "playoffs", season: "2019" }), 2026)).toMatchObject({
+      season: "2019",
+      show: "playoffs",
+    });
+    expect(parseArchiveQuery({ show: "regular" })).toMatchObject({ tab: "winners", show: "regular" });
+    expect(archiveTabHref("winners", withCurrentSeason(parseArchiveQuery({}), 2026))).toBe("/records?tab=winners");
   });
 });
 
@@ -177,5 +204,13 @@ describe("award and history filters", () => {
       query(),
     );
     expect(rows.map((row) => row.ownerName)).toEqual(["Best record", "Champion"]);
+  });
+
+  it("lists one result type on winners and every result on career", () => {
+    const winners = careerRowsFor([cook, trevor], query({ tab: "winners", show: "champions" }));
+    expect(winners.map((row) => row.ownerName)).toEqual(["Michael Cook"]);
+
+    const career = careerRowsFor([cook, trevor], query({ show: "champions" }));
+    expect(career.map((row) => row.ownerName)).toEqual(["Trevor Ferguson", "Michael Cook"]);
   });
 });

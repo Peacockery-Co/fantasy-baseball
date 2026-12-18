@@ -1,8 +1,3 @@
-export const LEAGUE_AWARD_SOURCE = {
-  name: "Fantasy Baseballers Anonymous",
-  url: "https://fantasybaseballersanonymous.weebly.com/league-awards.html",
-} as const;
-
 export type AwardWinner = {
   season: number;
   team: string;
@@ -20,9 +15,6 @@ export type LeagueAward = {
   note?: string;
   winners: AwardWinner[];
 };
-
-export const LEAGUE_AWARD_INTRO =
-  "These awards are given each season to the team with the best stats in each roto category.";
 
 export const leagueAwards: LeagueAward[] = [
   {

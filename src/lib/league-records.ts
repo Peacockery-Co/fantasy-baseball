@@ -1,8 +1,3 @@
-export const LEAGUE_RECORD_SOURCE = {
-  name: "Fantasy Baseballers Anonymous",
-  url: "https://fantasybaseballersanonymous.weebly.com/league-records.html",
-} as const;
-
 export type LeagueRecord = {
   id: string;
   category: string;

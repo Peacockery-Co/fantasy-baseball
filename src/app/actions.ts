@@ -50,13 +50,20 @@ async function credentialsForLeague(
   return null;
 }
 
-function redirectToNewest(result: SyncHistoryResult): never {
+function redirectToNewest(result: SyncHistoryResult, destination: "scoreboard" | "me"): never {
   const newest = result.saved[0];
   if (!newest) {
     throw new Error("No seasons were saved.");
   }
   const missed = result.missed.map((row) => row.season).join(",");
-  redirect(missed ? `/leagues/${newest.id}?missed=${missed}` : `/leagues/${newest.id}`);
+  if (destination === "me") {
+    redirect(missed ? `/me?missed=${missed}` : "/me");
+  }
+  redirect(
+    missed
+      ? `/leagues/${newest.id}/scoreboard?missed=${missed}`
+      : `/leagues/${newest.id}/scoreboard`,
+  );
 }
 
 export async function syncLeagueAction(
@@ -94,7 +101,7 @@ export async function syncLeagueAction(
     return { error: safeError(error) };
   }
 
-  redirectToNewest(result);
+  redirectToNewest(result, "scoreboard");
 }
 
 export async function resyncLeagueAction(
@@ -135,5 +142,5 @@ export async function resyncLeagueAction(
     return { error: safeError(error) };
   }
 
-  redirectToNewest(result);
+  redirectToNewest(result, "me");
 }

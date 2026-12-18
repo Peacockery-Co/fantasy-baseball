@@ -2,9 +2,10 @@
 
 export function PeriodSelect({ periods, value }: { periods: number[]; value: number }) {
   return (
-    <form method="get" className="period-form">
-      <label htmlFor="matchup-period">Matchup period</label>
+    <form method="get" className="sb-period">
+      <label htmlFor="matchup-period">Matchups</label>
       <select
+        key={value}
         id="matchup-period"
         name="period"
         defaultValue={String(value)}

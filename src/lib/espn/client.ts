@@ -1,7 +1,16 @@
 import { usesCategoryScores } from "./format";
 import { espnErrorMessage, mergeMatchupScores } from "./parse";
 import type { EspnLeagueCredentials } from "./types";
-import { leagueBoxscoreUrl, leagueHistoryUrl, leaguePendingTransactionsUrl, leagueReadUrl } from "./urls";
+import {
+  leagueBoxscoreUrl,
+  leagueHistoryUrl,
+  leaguePendingTransactionsUrl,
+  leagueDraftUrl,
+  leaguePlayerNamesUrl,
+  leagueReadUrl,
+  leagueTradeActivityUrl,
+  leagueTransactionsUrl,
+} from "./urls";
 
 export class EspnApiError extends Error {
   readonly status: number;
@@ -24,6 +33,29 @@ export interface EspnReadClient {
     season: number;
     credentials: EspnLeagueCredentials;
   }): Promise<unknown>;
+  fetchAcceptedTrades(input: {
+    leagueId: number;
+    season: number;
+    scoringPeriodId: number;
+    credentials: EspnLeagueCredentials;
+  }): Promise<unknown>;
+  fetchPlayerNames(input: {
+    leagueId: number;
+    season: number;
+    playerIds: number[];
+    credentials: EspnLeagueCredentials;
+  }): Promise<unknown>;
+  fetchDraftDetail(input: {
+    leagueId: number;
+    season: number;
+    credentials: EspnLeagueCredentials;
+  }): Promise<unknown>;
+  fetchTradeActivity(input: {
+    leagueId: number;
+    season: number;
+    offset: number;
+    credentials: EspnLeagueCredentials;
+  }): Promise<unknown>;
 }
 
 const USER_AGENT =
@@ -37,10 +69,12 @@ async function requestJson(
   fetchImpl: typeof fetch,
   url: string,
   credentials: EspnLeagueCredentials | null,
+  extraHeaders?: Record<string, string>,
 ): Promise<unknown> {
   const headers: Record<string, string> = {
     Accept: "application/json",
     "User-Agent": USER_AGENT,
+    ...extraHeaders,
   };
   if (credentials) {
     headers.Cookie = `espn_s2=${credentials.espnS2}; SWID=${credentials.swid}`;
@@ -135,6 +169,41 @@ export function createEspnReadClient(fetchImpl: typeof fetch = fetch): EspnReadC
         leaguePendingTransactionsUrl(season, leagueId),
         credentials,
       );
+    },
+    async fetchAcceptedTrades({ leagueId, season, scoringPeriodId, credentials }) {
+      return requestJson(
+        fetchImpl,
+        leagueTransactionsUrl(season, leagueId, scoringPeriodId),
+        credentials,
+        {
+          "x-fantasy-filter": JSON.stringify({
+            transactions: { filterType: { value: ["TRADE_ACCEPT"] } },
+          }),
+        },
+      );
+    },
+    async fetchPlayerNames({ leagueId, season, playerIds, credentials }) {
+      return requestJson(fetchImpl, leaguePlayerNamesUrl(season, leagueId), credentials, {
+        "x-fantasy-filter": JSON.stringify({ players: { filterIds: { value: playerIds } } }),
+      });
+    },
+    async fetchDraftDetail({ leagueId, season, credentials }) {
+      return requestJson(fetchImpl, leagueDraftUrl(season, leagueId), credentials);
+    },
+    async fetchTradeActivity({ leagueId, season, offset, credentials }) {
+      return requestJson(fetchImpl, leagueTradeActivityUrl(season, leagueId), credentials, {
+        "x-fantasy-filter": JSON.stringify({
+          topics: {
+            filterType: { value: ["ACTIVITY_TRANSACTIONS"] },
+            limit: 50,
+            limitPerMessageSet: { value: 50 },
+            offset,
+            sortMessageDate: { sortPriority: 1, sortAsc: false },
+            sortFor: { sortPriority: 2, sortAsc: false },
+            filterIncludeMessageTypeIds: { value: [244] },
+          },
+        }),
+      });
     },
   };
 }

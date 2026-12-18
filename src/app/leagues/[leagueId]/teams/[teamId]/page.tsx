@@ -21,13 +21,13 @@ export default async function TeamPage({
   params: Promise<{ leagueId: string; teamId: string }>;
 }) {
   const { leagueId, teamId } = await params;
-  const { league, scoringItems, hasCredentials } = await loadLeague(leagueId);
+  const { league, scoringItems } = await loadLeague(leagueId);
   const team = league.teams.find((entry) => entry.espnTeamId === Number(teamId));
   if (!team) notFound();
 
   return (
-    <LeagueFrame league={league} active="league" hasCredentials={hasCredentials}>
-      <RosterTable leagueId={league.id} team={team} scoringItems={scoringItems} />
+    <LeagueFrame league={league} active="team">
+      <RosterTable team={team} scoringItems={scoringItems} />
     </LeagueFrame>
   );
 }

@@ -1,31 +1,42 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { EmptyDirectory, SectionFrame } from "@/components/section-frame";
-import { loadDirectory } from "@/lib/load-directory";
+import { DraftDay } from "@/components/draft-day";
+import { DraftBoardPanel } from "@/components/draft-panels";
+import { DraftTabs } from "@/components/draft-tabs";
+import { DRAFT_TAB_LABEL, parseDraftQuery, parseDraftSeason } from "@/lib/drafts";
 
-export const metadata: Metadata = {
-  title: "Drafts",
-  description: "Draft results for the league.",
-};
+const DESCRIPTIONS = {
+  day: "Where the league has held the draft, with photos from each draft day.",
+  board: "Season draft board, with keepers and traded picks.",
+} as const;
 
-export default async function DraftsPage() {
-  const directory = await loadDirectory();
-  if (!directory) return <EmptyDirectory title="Drafts" />;
+type Search = Record<string, string | string[] | undefined>;
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }): Promise<Metadata> {
+  const tab = parseDraftQuery(await searchParams);
+  return {
+    title: DRAFT_TAB_LABEL[tab],
+    description: DESCRIPTIONS[tab],
+  };
+}
+
+export default async function DraftsPage({ searchParams }: { searchParams: Promise<Search> }) {
+  const query = await searchParams;
+  const tab = parseDraftQuery(query);
+  const season = parseDraftSeason(query);
 
   return (
-    <SectionFrame
-      title="Drafts"
-      lede="Pick-by-pick draft results for the league."
-      sample={directory.sample}
-      leagueName={directory.name}
-    >
-      <section className="panel">
-        <p className="empty-copy">Draft results are not stored for this league yet.</p>
-        <p className="teams-links section-links">
-          <Link href="/">Team cards</Link>
-          <Link href={`/leagues/${directory.currentId}`}>Standings</Link>
-        </p>
-      </section>
-    </SectionFrame>
+    <main className={tab === "day" ? "page-container drafts-board drafts-day" : "page-container drafts-board"}>
+      <div className="page-container-inner">
+        <h1 className="sr-only">{DRAFT_TAB_LABEL[tab]}</h1>
+        <div className="archive-card">
+          <div className="archive-top">
+            <DraftTabs tab={tab} />
+          </div>
+          <div id="draft-panel" role="tabpanel" aria-labelledby={`draft-tab-${tab}`} className="draft-panel">
+            {tab === "board" ? <DraftBoardPanel season={season} /> : <DraftDay />}
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }

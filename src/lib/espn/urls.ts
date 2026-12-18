@@ -44,6 +44,32 @@ export function leaguePendingTransactionsUrl(season: number, leagueId: number): 
   return url.toString();
 }
 
+/** Completed transactions for one scoring period. The type filter is an `x-fantasy-filter` header. */
+export function leagueTransactionsUrl(season: number, leagueId: number, scoringPeriodId: number): string {
+  const url = new URL(leaguePath(season, leagueId), READ_ORIGIN);
+  url.searchParams.set("view", "mTransactions2");
+  url.searchParams.set("scoringPeriodId", String(scoringPeriodId));
+  return url.toString();
+}
+
+export function leagueDraftUrl(season: number, leagueId: number): string {
+  const url = new URL(leaguePath(season, leagueId), READ_ORIGIN);
+  url.searchParams.set("view", "mDraftDetail");
+  return url.toString();
+}
+
+export function leaguePlayerNamesUrl(season: number, leagueId: number): string {
+  const url = new URL(leaguePath(season, leagueId), READ_ORIGIN);
+  url.searchParams.set("view", "kona_player_info");
+  return url.toString();
+}
+
+export function leagueTradeActivityUrl(season: number, leagueId: number): string {
+  const url = new URL(`${leaguePath(season, leagueId)}/communication/`, READ_ORIGIN);
+  url.searchParams.set("view", "kona_league_communication");
+  return url.toString();
+}
+
 export function leagueWriteUrl(season: number, leagueId: number): string {
   return new URL(`${leaguePath(season, leagueId)}/transactions/`, WRITE_ORIGIN).toString();
 }

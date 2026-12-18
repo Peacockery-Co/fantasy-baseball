@@ -1,44 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TeamDirectory } from "@/components/team-directory";
-import { loadDirectory } from "@/lib/load-directory";
+import { HomeDashboard } from "@/components/home-dashboard";
+import { loadHome } from "@/lib/load-home";
 
-export const metadata: Metadata = {
-  title: "Teams",
-  description: "Owners, career records, and season history for the league.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const home = await loadHome();
+  return {
+    title: home?.name ?? "Home",
+    description: home
+      ? `This week, standings, and career leaders for ${home.name}.`
+      : "League dashboard for standings, scoreboard, and career leaders.",
+  };
+}
 
 export default async function HomePage() {
-  const directory = await loadDirectory();
+  const home = await loadHome();
 
-  if (!directory) {
+  if (!home) {
     return (
-      <main className="teams-home">
-        <div className="teams-home-inner">
-          <h1>Teams</h1>
-          <p className="teams-lede">No teams are stored yet.</p>
-          <p className="teams-links">
-            <Link href="/sync">Sync a league</Link>
-          </p>
+      <main className="home-board">
+        <div className="home-board-inner">
+          <section className="widget dash-empty-home">
+            <h1>Home</h1>
+            <p>No teams are stored yet.</p>
+            <p className="teams-links">
+              <Link href="/sync">Sync a league</Link>
+            </p>
+          </section>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="teams-home">
-      <div className="teams-home-inner">
-        <h1 className="sr-only">Teams</h1>
-        {directory.sample ? (
-          <p className="teams-note">
-            Sample data for {directory.name}. These records are stored in the app.
-          </p>
+    <main className="home-board">
+      <div className="home-board-inner">
+        {home.sample ? (
+          <p className="teams-note">Sample data for {home.name}. These records are stored in the app.</p>
         ) : null}
-        <p className="teams-links">
-          <Link href={`/leagues/${directory.currentId}`}>Standings</Link>
-          <Link href={`/leagues/${directory.currentId}/scoreboard`}>Scoreboard</Link>
-        </p>
-        <TeamDirectory entries={directory.entries} />
+        <HomeDashboard board={home} />
       </div>
     </main>
   );

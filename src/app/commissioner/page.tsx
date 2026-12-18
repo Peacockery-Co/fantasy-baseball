@@ -13,15 +13,17 @@ export const metadata: Metadata = {
 export default async function CommissionerPage() {
   if (!commissionerConfigured()) {
     return (
-      <main className="home">
-        <section className="hero">
-          <p className="kicker">Commissioner</p>
-          <h1>Invite managers</h1>
-          <p className="lede">
-            Commissioner sign-in is not configured. Set <code>COMMISSIONER_PASSWORD</code> in the
-            environment, then reload this page.
-          </p>
-        </section>
+      <main className="page-container">
+        <div className="page-container-inner">
+          <section className="hero">
+            <p className="kicker">Commissioner</p>
+            <h1>Invite managers</h1>
+            <p className="lede">
+              Commissioner sign-in is not configured. Set <code>COMMISSIONER_PASSWORD</code> in the
+              environment, then reload this page.
+            </p>
+          </section>
+        </div>
       </main>
     );
   }
@@ -29,21 +31,23 @@ export default async function CommissionerPage() {
   const signedIn = await readCommissionerSignedIn();
   if (!signedIn) {
     return (
-      <main className="home">
-        <section className="hero">
-          <p className="kicker">Commissioner</p>
-          <h1>Invite managers</h1>
-          <p className="lede">
-            Sign in to send a manager to their team. This password belongs to this site, not to ESPN.
-          </p>
-          {sessionSigningReady() ? null : (
-            <p className="form-error" role="alert">
-              Set <code>CREDENTIALS_ENCRYPTION_KEY</code> before signing in. Sessions are signed with
-              that key.
+      <main className="page-container">
+        <div className="page-container-inner">
+          <section className="hero">
+            <p className="kicker">Commissioner</p>
+            <h1>Invite managers</h1>
+            <p className="lede">
+              Sign in to send a manager to their team. This password belongs to this site, not to ESPN.
             </p>
-          )}
-          <CommissionerSignIn />
-        </section>
+            {sessionSigningReady() ? null : (
+              <p className="form-error" role="alert">
+                Set <code>CREDENTIALS_ENCRYPTION_KEY</code> before signing in. Sessions are signed with
+                that key.
+              </p>
+            )}
+            <CommissionerSignIn />
+          </section>
+        </div>
       </main>
     );
   }
@@ -51,8 +55,9 @@ export default async function CommissionerPage() {
   const league = await loadCurrentEspnLeague();
 
   return (
-    <main className="home">
-      <section className="hero">
+    <main className="page-container">
+      <div className="page-container-inner">
+        <section className="hero">
         <div className="league-heading">
           <div>
             <p className="kicker">Commissioner</p>
@@ -75,6 +80,7 @@ export default async function CommissionerPage() {
           <p className="lede">Sync a league before inviting managers. Sample leagues cannot be invited.</p>
         )}
       </section>
+      </div>
     </main>
   );
 }

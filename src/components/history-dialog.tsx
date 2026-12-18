@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { TeamChip } from "@/components/team-chip";
 
 let scrollLocked = false;
 let lockedScrollY = 0;
@@ -37,6 +37,7 @@ function unlockPageScroll() {
 export type HistorySeason = {
   season: number;
   teamName: string;
+  abbrev: string;
   record: string;
   place: string;
   leagueId: string;
@@ -218,9 +219,11 @@ export function HistoryDialog({
                     </td>
                     <td>{season.season}</td>
                     <td>
-                      <Link className="history-team-link" href={rosterHref(season)}>
-                        {season.teamName}<span className="sr-only">{`, ${season.season} roster`}</span>
-                      </Link>
+                      <TeamChip
+                        name={season.teamName}
+                        teamId={season.espnTeamId}
+                        href={rosterHref(season)}
+                      />
                     </td>
                     <td>{season.record}</td>
                     <td>{season.place}</td>

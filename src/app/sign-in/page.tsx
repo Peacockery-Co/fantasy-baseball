@@ -19,21 +19,23 @@ export default async function SignInPage({
   const error = typeof query.error === "string" && allowed.has(query.error) ? query.error : null;
 
   return (
-    <main className="home">
-      <section className="hero">
-        <p className="kicker">Managers</p>
-        <h1>Sign in</h1>
-        <p className="lede">
-          The commissioner sends a link to the email on your team. This sign-in is for this site.
-          It does not use your ESPN password.
-        </p>
-        {error ? (
-          <p className="form-error" role="alert">
-            {error}
+    <main className="page-container">
+      <div className="page-container-inner">
+        <section className="hero">
+          <p className="kicker">Managers</p>
+          <h1>Sign in</h1>
+          <p className="lede">
+            The commissioner sends a link to the email on your team. This sign-in is for this site.
+            It does not use your ESPN password.
           </p>
-        ) : null}
-        <SignInForm />
-      </section>
+          {error ? (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          ) : null}
+          <SignInForm />
+        </section>
+      </div>
     </main>
   );
 }

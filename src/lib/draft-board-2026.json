@@ -1,0 +1,4180 @@
+{
+  "order": [
+    "Jacob",
+    "Brian",
+    "Richard",
+    "Bill",
+    "Trevor",
+    "Chris",
+    "Coleman",
+    "Tyler",
+    "John",
+    "James",
+    "Michael",
+    "Kasten"
+  ],
+  "picks": [
+    {
+      "pick": 1,
+      "round": 1,
+      "mgr": "Coleman",
+      "player": "Yordan Alvarez",
+      "mlb": "HOU",
+      "keeper": false,
+      "path": [
+        "Jacob",
+        "Coleman"
+      ],
+      "tid": [
+        0
+      ],
+      "pos": "DH"
+    },
+    {
+      "pick": 2,
+      "round": 1,
+      "mgr": "Brian",
+      "player": "Ronald Acuna Jr.",
+      "mlb": "ATL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 3,
+      "round": 1,
+      "mgr": "Richard",
+      "player": "Bryan Woo",
+      "mlb": "SEA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 4,
+      "round": 1,
+      "mgr": "Bill",
+      "player": "Kyle Schwarber",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "DH"
+    },
+    {
+      "pick": 5,
+      "round": 1,
+      "mgr": "Trevor",
+      "player": "Jazz Chisholm",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 6,
+      "round": 1,
+      "mgr": "Chris",
+      "player": "Bryce Harper",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 7,
+      "round": 1,
+      "mgr": "Jacob",
+      "player": "Wyatt Langford",
+      "mlb": "TEX",
+      "keeper": false,
+      "path": [
+        "Coleman",
+        "Jacob"
+      ],
+      "tid": [
+        0
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 8,
+      "round": 1,
+      "mgr": "Tyler",
+      "player": "Ketel Marte",
+      "mlb": "ARI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 9,
+      "round": 1,
+      "mgr": "John",
+      "player": "Francisco Lindor",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 10,
+      "round": 1,
+      "mgr": "James",
+      "player": "Zach Neto",
+      "mlb": "LAA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 11,
+      "round": 1,
+      "mgr": "Michael",
+      "player": "Matt Olson",
+      "mlb": "ATL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 12,
+      "round": 1,
+      "mgr": "Kasten",
+      "player": "Rafael Devers",
+      "mlb": "SF",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 13,
+      "round": 2,
+      "mgr": "Kasten",
+      "player": "Jarren Duran",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 14,
+      "round": 2,
+      "mgr": "Michael",
+      "player": "Yoshinobu Yamamoto",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 15,
+      "round": 2,
+      "mgr": "James",
+      "player": "Chris Sale",
+      "mlb": "ATL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 16,
+      "round": 2,
+      "mgr": "John",
+      "player": "Jhoan Duran",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 17,
+      "round": 2,
+      "mgr": "Tyler",
+      "player": "Manny Machado",
+      "mlb": "SD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 18,
+      "round": 2,
+      "mgr": "Coleman",
+      "player": "Max Fried",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 19,
+      "round": 2,
+      "mgr": "Chris",
+      "player": "Andres Munoz",
+      "mlb": "SEA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 20,
+      "round": 2,
+      "mgr": "Trevor",
+      "player": "Jackson Merrill",
+      "mlb": "SD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 21,
+      "round": 2,
+      "mgr": "Bill",
+      "player": "Logan Webb",
+      "mlb": "SF",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 22,
+      "round": 2,
+      "mgr": "Richard",
+      "player": "Edwin Diaz",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 23,
+      "round": 2,
+      "mgr": "Brian",
+      "player": "Cole Ragans",
+      "mlb": "KC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 24,
+      "round": 2,
+      "mgr": "Jacob",
+      "player": "Freddy Peralta",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 25,
+      "round": 3,
+      "mgr": "Jacob",
+      "player": "Joe Ryan",
+      "mlb": "MIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 26,
+      "round": 3,
+      "mgr": "Brian",
+      "player": "Randy Arozarena",
+      "mlb": "SEA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 27,
+      "round": 3,
+      "mgr": "Trevor",
+      "player": "George Kirby",
+      "mlb": "SEA",
+      "keeper": false,
+      "path": [
+        "Richard",
+        "Trevor"
+      ],
+      "tid": [
+        1
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 28,
+      "round": 3,
+      "mgr": "Bill",
+      "player": "Freddie Freeman",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 29,
+      "round": 3,
+      "mgr": "Trevor",
+      "player": "Cody Bellinger",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 30,
+      "round": 3,
+      "mgr": "Chris",
+      "player": "Jacob Degrom",
+      "mlb": "TEX",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 31,
+      "round": 3,
+      "mgr": "Coleman",
+      "player": "Riley Greene",
+      "mlb": "DET",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 32,
+      "round": 3,
+      "mgr": "Tyler",
+      "player": "Framber Valdez",
+      "mlb": "DET",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 33,
+      "round": 3,
+      "mgr": "John",
+      "player": "Vinnie Pasquantino",
+      "mlb": "KC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 34,
+      "round": 3,
+      "mgr": "James",
+      "player": "Josh Naylor",
+      "mlb": "SEA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 35,
+      "round": 3,
+      "mgr": "Michael",
+      "player": "Corey Seager",
+      "mlb": "TEX",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 36,
+      "round": 3,
+      "mgr": "Bill",
+      "player": "Dylan Cease",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": [
+        "Kasten",
+        "Bill"
+      ],
+      "tid": [
+        2
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 37,
+      "round": 4,
+      "mgr": "Richard",
+      "player": "Cade Smith",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": [
+        "Kasten",
+        "Richard"
+      ],
+      "tid": [
+        1
+      ],
+      "pos": "RP"
+    },
+    {
+      "pick": 38,
+      "round": 4,
+      "mgr": "Michael",
+      "player": "Michael Busch",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 39,
+      "round": 4,
+      "mgr": "James",
+      "player": "Devin Williams",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 40,
+      "round": 4,
+      "mgr": "John",
+      "player": "Nick Pivetta",
+      "mlb": "SD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 41,
+      "round": 4,
+      "mgr": "Tyler",
+      "player": "David Bednar",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 42,
+      "round": 4,
+      "mgr": "Coleman",
+      "player": "Mookie Betts",
+      "mlb": "LAD",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 43,
+      "round": 4,
+      "mgr": "Chris",
+      "player": "Alex Bregman",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 44,
+      "round": 4,
+      "mgr": "Trevor",
+      "player": "Aroldis Chapman",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 45,
+      "round": 4,
+      "mgr": "Bill",
+      "player": "Jackson Chourio",
+      "mlb": "MIL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 46,
+      "round": 4,
+      "mgr": "Trevor",
+      "player": "William Contreras",
+      "mlb": "MIL",
+      "keeper": false,
+      "path": [
+        "Richard",
+        "Trevor"
+      ],
+      "tid": [
+        3
+      ],
+      "pos": "C"
+    },
+    {
+      "pick": 47,
+      "round": 4,
+      "mgr": "Brian",
+      "player": "George Springer",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 48,
+      "round": 4,
+      "mgr": "Tyler",
+      "player": "Jose Altuve",
+      "mlb": "HOU",
+      "keeper": false,
+      "path": [
+        "Jacob",
+        "Tyler"
+      ],
+      "tid": [
+        4
+      ],
+      "pos": "2B"
+    },
+    {
+      "pick": 49,
+      "round": 5,
+      "mgr": "Jacob",
+      "player": "Seiya Suzuki",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 50,
+      "round": 5,
+      "mgr": "Brian",
+      "player": "Bo Bichette",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 51,
+      "round": 5,
+      "mgr": "Tyler",
+      "player": "Tyler Glasnow",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": [
+        "Richard",
+        "Tyler"
+      ],
+      "tid": [
+        5
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 52,
+      "round": 5,
+      "mgr": "Bill",
+      "player": "Kevin Gausman",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 53,
+      "round": 5,
+      "mgr": "Trevor",
+      "player": "Konnor Griffin",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 54,
+      "round": 5,
+      "mgr": "Chris",
+      "player": "Teoscar Hernandez",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 55,
+      "round": 5,
+      "mgr": "Coleman",
+      "player": "Spencer Strider",
+      "mlb": "ATL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 56,
+      "round": 5,
+      "mgr": "Tyler",
+      "player": "Jacob Misiorowski",
+      "mlb": "MIL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 57,
+      "round": 5,
+      "mgr": "John",
+      "player": "Jo Adell",
+      "mlb": "LAA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 58,
+      "round": 5,
+      "mgr": "James",
+      "player": "Eugenio Suarez",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 59,
+      "round": 5,
+      "mgr": "Tyler",
+      "player": "Yandy Diaz",
+      "mlb": "TB",
+      "keeper": false,
+      "path": [
+        "Michael",
+        "Tyler"
+      ],
+      "tid": [
+        6
+      ],
+      "pos": "1B"
+    },
+    {
+      "pick": 60,
+      "round": 5,
+      "mgr": "Trevor",
+      "player": "Pete Crow-Armstrong",
+      "mlb": "CHC",
+      "keeper": true,
+      "path": [
+        "Kasten",
+        "Trevor"
+      ],
+      "tid": [
+        7
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 61,
+      "round": 6,
+      "mgr": "Kasten",
+      "player": "Hunter Brown",
+      "mlb": "HOU",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 62,
+      "round": 6,
+      "mgr": "Michael",
+      "player": "Cam Schlittler",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 63,
+      "round": 6,
+      "mgr": "James",
+      "player": "Ryan Pepiot",
+      "mlb": "TB",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 64,
+      "round": 6,
+      "mgr": "John",
+      "player": "Nick Lodolo",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 65,
+      "round": 6,
+      "mgr": "Tyler",
+      "player": "Sonny Gray",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 66,
+      "round": 6,
+      "mgr": "Coleman",
+      "player": "Spencer Torkelson",
+      "mlb": "DET",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 67,
+      "round": 6,
+      "mgr": "Tyler",
+      "player": "Cal Raleigh",
+      "mlb": "SEA",
+      "keeper": true,
+      "path": [
+        "Chris",
+        "Tyler"
+      ],
+      "tid": [
+        8
+      ],
+      "pos": "C"
+    },
+    {
+      "pick": 68,
+      "round": 6,
+      "mgr": "Trevor",
+      "player": "Emmett Sheehan",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 69,
+      "round": 6,
+      "mgr": "Bill",
+      "player": "Shea Langeliers",
+      "mlb": "ATH",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 70,
+      "round": 6,
+      "mgr": "Richard",
+      "player": "Michael Harris",
+      "mlb": "ATL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 71,
+      "round": 6,
+      "mgr": "Brian",
+      "player": "Jose Ramirez",
+      "mlb": "CLE",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 72,
+      "round": 6,
+      "mgr": "Jacob",
+      "player": "Michael King",
+      "mlb": "SD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 73,
+      "round": 7,
+      "mgr": "Jacob",
+      "player": "Daniel Palencia",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 74,
+      "round": 7,
+      "mgr": "Brian",
+      "player": "Bryan Reynolds",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 75,
+      "round": 7,
+      "mgr": "Richard",
+      "player": "Luis Robert",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 76,
+      "round": 7,
+      "mgr": "Bill",
+      "player": "Willy Adames",
+      "mlb": "SF",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 77,
+      "round": 7,
+      "mgr": "Trevor",
+      "player": "Brandon Nimmo",
+      "mlb": "TEX",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 78,
+      "round": 7,
+      "mgr": "Chris",
+      "player": "Ryan Helsley",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 79,
+      "round": 7,
+      "mgr": "Coleman",
+      "player": "Pete Fairbanks",
+      "mlb": "MIA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 80,
+      "round": 7,
+      "mgr": "Tyler",
+      "player": "Carlos Estevez",
+      "mlb": "KC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 81,
+      "round": 7,
+      "mgr": "John",
+      "player": "Jeff Hoffman",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 82,
+      "round": 7,
+      "mgr": "James",
+      "player": "MacKenzie Gore",
+      "mlb": "TEX",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 83,
+      "round": 7,
+      "mgr": "Bill",
+      "player": "Luke Keaschall",
+      "mlb": "MIN",
+      "keeper": false,
+      "path": [
+        "Michael",
+        "Bill"
+      ],
+      "tid": [
+        9
+      ],
+      "pos": "2B"
+    },
+    {
+      "pick": 84,
+      "round": 7,
+      "mgr": "John",
+      "player": "Corbin Carroll",
+      "mlb": "ARI",
+      "keeper": true,
+      "path": [
+        "Kasten",
+        "John"
+      ],
+      "tid": [
+        10
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 85,
+      "round": 8,
+      "mgr": "Kasten",
+      "player": "Christian Yelich",
+      "mlb": "MIL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 86,
+      "round": 8,
+      "mgr": "Michael",
+      "player": "Juan Soto",
+      "mlb": "NYM",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 87,
+      "round": 8,
+      "mgr": "Tyler",
+      "player": "Andy Pages",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": [
+        "James",
+        "Tyler"
+      ],
+      "tid": [
+        11
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 88,
+      "round": 8,
+      "mgr": "John",
+      "player": "Kuzuma Okamoto",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 89,
+      "round": 8,
+      "mgr": "Tyler",
+      "player": "Brandon Woodruff",
+      "mlb": "MIL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 90,
+      "round": 8,
+      "mgr": "Coleman",
+      "player": "Matt Chapman",
+      "mlb": "SF",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 91,
+      "round": 8,
+      "mgr": "Chris",
+      "player": "Brandon Lowe",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 92,
+      "round": 8,
+      "mgr": "Trevor",
+      "player": "Shota Imanaga",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 93,
+      "round": 8,
+      "mgr": "Bill",
+      "player": "Lawrence Butler",
+      "mlb": "ATH",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 94,
+      "round": 8,
+      "mgr": "John",
+      "player": "Matt McClain",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": [
+        "Richard",
+        "John"
+      ],
+      "tid": [
+        12
+      ],
+      "pos": "2B"
+    },
+    {
+      "pick": 95,
+      "round": 8,
+      "mgr": "Brian",
+      "player": "Alec Burleson",
+      "mlb": "STL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 96,
+      "round": 8,
+      "mgr": "Jacob",
+      "player": "Luis Castillo",
+      "mlb": "SEA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 97,
+      "round": 9,
+      "mgr": "Jacob",
+      "player": "Bobby Witt Jr",
+      "mlb": "KC",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 98,
+      "round": 9,
+      "mgr": "Brian",
+      "player": "Zack Wheeler",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 99,
+      "round": 9,
+      "mgr": "Richard",
+      "player": "Pete Alonso",
+      "mlb": "BAL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 100,
+      "round": 9,
+      "mgr": "Bill",
+      "player": "Jakob Marsee",
+      "mlb": "MIA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 101,
+      "round": 9,
+      "mgr": "Trevor",
+      "player": "Sal Stewart",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 102,
+      "round": 9,
+      "mgr": "Chris",
+      "player": "Nathan Eovaldi",
+      "mlb": "TEX",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 103,
+      "round": 9,
+      "mgr": "Coleman",
+      "player": "Drew Rasmussen",
+      "mlb": "TB",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 104,
+      "round": 9,
+      "mgr": "Tyler",
+      "player": "Xavier Edwards",
+      "mlb": "MIA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 105,
+      "round": 9,
+      "mgr": "Richard",
+      "player": "Logan Gilbert",
+      "mlb": "SEA",
+      "keeper": true,
+      "path": [
+        "John",
+        "Richard"
+      ],
+      "tid": [
+        12
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 106,
+      "round": 9,
+      "mgr": "James",
+      "player": "Gavin Williams",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 107,
+      "round": 9,
+      "mgr": "Michael",
+      "player": "Kyle Tucker",
+      "mlb": "LAD",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 108,
+      "round": 9,
+      "mgr": "Kasten",
+      "player": "Brenton Doyle",
+      "mlb": "COL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 109,
+      "round": 10,
+      "mgr": "Kasten",
+      "player": "Shohei Ohtani",
+      "mlb": "LAD",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "DH"
+    },
+    {
+      "pick": 110,
+      "round": 10,
+      "mgr": "Michael",
+      "player": "Mike Trout",
+      "mlb": "LAA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 111,
+      "round": 10,
+      "mgr": "James",
+      "player": "Brent Rooker",
+      "mlb": "ATH",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "DH"
+    },
+    {
+      "pick": 112,
+      "round": 10,
+      "mgr": "John",
+      "player": "Bubba Chandler",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 113,
+      "round": 10,
+      "mgr": "Tyler",
+      "player": "Ian Happ",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 114,
+      "round": 10,
+      "mgr": "Coleman",
+      "player": "CJ Abrams",
+      "mlb": "WSH",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 115,
+      "round": 10,
+      "mgr": "Chris",
+      "player": "Taylor Ward",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 116,
+      "round": 10,
+      "mgr": "Trevor",
+      "player": "Emilio Pagan",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 117,
+      "round": 10,
+      "mgr": "Bill",
+      "player": "Neolvi Marte",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 118,
+      "round": 10,
+      "mgr": "Richard",
+      "player": "Cedanne Rafaela",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 119,
+      "round": 10,
+      "mgr": "John",
+      "player": "Daulton Varsho",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": [
+        "Brian",
+        "John"
+      ],
+      "tid": [
+        13
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 120,
+      "round": 10,
+      "mgr": "Jacob",
+      "player": "Oneil Cruz",
+      "mlb": "PIT",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 121,
+      "round": 11,
+      "mgr": "Jacob",
+      "player": "Kevin McGonigle",
+      "mlb": "DET",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 122,
+      "round": 11,
+      "mgr": "Brian",
+      "player": "Steven Kwan",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 123,
+      "round": 11,
+      "mgr": "Richard",
+      "player": "Ozzie Albies",
+      "mlb": "ATL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 124,
+      "round": 11,
+      "mgr": "Bill",
+      "player": "Christian Walker",
+      "mlb": "HOU",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 125,
+      "round": 11,
+      "mgr": "Trevor",
+      "player": "Kenley Jansen",
+      "mlb": "DET",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 126,
+      "round": 11,
+      "mgr": "Chris",
+      "player": "Tanner Bibee",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 127,
+      "round": 11,
+      "mgr": "Coleman",
+      "player": "Nico Hoerner",
+      "mlb": "CHC",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 128,
+      "round": 11,
+      "mgr": "Tyler",
+      "player": "Willson Contreras",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 129,
+      "round": 11,
+      "mgr": "John",
+      "player": "Tatsuya Imai",
+      "mlb": "HOU",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 130,
+      "round": 11,
+      "mgr": "James",
+      "player": "Aaron Judge",
+      "mlb": "NYY",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 131,
+      "round": 11,
+      "mgr": "Michael",
+      "player": "Gunnar Henderson",
+      "mlb": "BAL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 132,
+      "round": 11,
+      "mgr": "Kasten",
+      "player": "Robbie Ray",
+      "mlb": "SF",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 133,
+      "round": 12,
+      "mgr": "Kasten",
+      "player": "Aaron Nola",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 134,
+      "round": 12,
+      "mgr": "Michael",
+      "player": "Elly De La Cruz",
+      "mlb": "CIN",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 135,
+      "round": 12,
+      "mgr": "James",
+      "player": "James Wood",
+      "mlb": "WSH",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 136,
+      "round": 12,
+      "mgr": "John",
+      "player": "Tarik Skubal",
+      "mlb": "DET",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 137,
+      "round": 12,
+      "mgr": "Tyler",
+      "player": "Julio Rodriguez",
+      "mlb": "SEA",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 138,
+      "round": 12,
+      "mgr": "Coleman",
+      "player": "Dylan Crews",
+      "mlb": "WSH",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 139,
+      "round": 12,
+      "mgr": "Chris",
+      "player": "Daylen Lile",
+      "mlb": "WSH",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 140,
+      "round": 12,
+      "mgr": "Trevor",
+      "player": "Vlad Guerrero Jr",
+      "mlb": "TOR",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 141,
+      "round": 12,
+      "mgr": "Bill",
+      "player": "Trevor Rogers",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 142,
+      "round": 12,
+      "mgr": "Richard",
+      "player": "Chandler Simpson",
+      "mlb": "TB",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 143,
+      "round": 12,
+      "mgr": "Brian",
+      "player": "Hunter Greene",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 144,
+      "round": 12,
+      "mgr": "Bill",
+      "player": "Isaac Paredes",
+      "mlb": "HOU",
+      "keeper": false,
+      "path": [
+        "Jacob",
+        "Bill"
+      ],
+      "tid": [
+        14
+      ],
+      "pos": "3B"
+    },
+    {
+      "pick": 145,
+      "round": 13,
+      "mgr": "Jacob",
+      "player": "Addison Barger",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 146,
+      "round": 13,
+      "mgr": "Brian",
+      "player": "Nolan McClean",
+      "mlb": "NYM",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 147,
+      "round": 13,
+      "mgr": "Richard",
+      "player": "Will Smith",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 148,
+      "round": 13,
+      "mgr": "Bill",
+      "player": "Raisiel Iglesias",
+      "mlb": "ATL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 149,
+      "round": 13,
+      "mgr": "Trevor",
+      "player": "Geraldo Perdomo",
+      "mlb": "ARI",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 150,
+      "round": 13,
+      "mgr": "Chris",
+      "player": "Trae Turner",
+      "mlb": "PHI",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 151,
+      "round": 13,
+      "mgr": "Coleman",
+      "player": "Wilyer Abreu",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 152,
+      "round": 13,
+      "mgr": "Tyler",
+      "player": "Chase Burns",
+      "mlb": "CIN",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 153,
+      "round": 13,
+      "mgr": "John",
+      "player": "Muretaka Murakami",
+      "mlb": "CWS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 154,
+      "round": 13,
+      "mgr": "John",
+      "player": "Dennis Santana",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": [
+        "James",
+        "John"
+      ],
+      "tid": [
+        15
+      ],
+      "pos": "RP"
+    },
+    {
+      "pick": 155,
+      "round": 13,
+      "mgr": "Michael",
+      "player": "Max Muncy",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 156,
+      "round": 13,
+      "mgr": "Kasten",
+      "player": "Hunter Goodman",
+      "mlb": "COL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 157,
+      "round": 14,
+      "mgr": "Kasten",
+      "player": "Trevor Story",
+      "mlb": "BOS",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 158,
+      "round": 14,
+      "mgr": "Michael",
+      "player": "Gerritt Cole",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 159,
+      "round": 14,
+      "mgr": "James",
+      "player": "Dansby Swanson",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 160,
+      "round": 14,
+      "mgr": "John",
+      "player": "Nick Kurtz",
+      "mlb": "ATH",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 161,
+      "round": 14,
+      "mgr": "Tyler",
+      "player": "Jac Caglionone",
+      "mlb": "KC",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 162,
+      "round": 14,
+      "mgr": "Coleman",
+      "player": "Kris Bubic",
+      "mlb": "KC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 163,
+      "round": 14,
+      "mgr": "Chris",
+      "player": "Andrew Abbott",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 164,
+      "round": 14,
+      "mgr": "Trevor",
+      "player": "Cade Horton",
+      "mlb": "CHC",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 165,
+      "round": 14,
+      "mgr": "Bill",
+      "player": "Kyle Stowers",
+      "mlb": "MIA",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 166,
+      "round": 14,
+      "mgr": "Richard",
+      "player": "Blake Snell",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 167,
+      "round": 14,
+      "mgr": "Brian",
+      "player": "Kyle Bradish",
+      "mlb": "BAL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 168,
+      "round": 14,
+      "mgr": "Jacob",
+      "player": "Carter Jensen",
+      "mlb": "KC",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 169,
+      "round": 15,
+      "mgr": "Jacob",
+      "player": "Austin Riley",
+      "mlb": "ATL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 170,
+      "round": 15,
+      "mgr": "Brian",
+      "player": "JJ Weatherholt",
+      "mlb": "STL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 171,
+      "round": 15,
+      "mgr": "Bill",
+      "player": "Kerry Carpenter",
+      "mlb": "DET",
+      "keeper": false,
+      "path": [
+        "Richard",
+        "Bill"
+      ],
+      "tid": [
+        16
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 172,
+      "round": 15,
+      "mgr": "Bill",
+      "player": "Jack Flaherty",
+      "mlb": "DET",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 173,
+      "round": 15,
+      "mgr": "Trevor",
+      "player": "Shane Baz",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 174,
+      "round": 15,
+      "mgr": "Chris",
+      "player": "TJ Friedl",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 175,
+      "round": 15,
+      "mgr": "Coleman",
+      "player": "Heliot Ramos",
+      "mlb": "SF",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 176,
+      "round": 15,
+      "mgr": "Tyler",
+      "player": "Augustin Ramirez",
+      "mlb": "MIA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 177,
+      "round": 15,
+      "mgr": "John",
+      "player": "Colson Montgomery",
+      "mlb": "CWS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 178,
+      "round": 15,
+      "mgr": "James",
+      "player": "Jorge Polanco",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 179,
+      "round": 15,
+      "mgr": "Michael",
+      "player": "Drake Baldwin",
+      "mlb": "ATL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 180,
+      "round": 15,
+      "mgr": "Kasten",
+      "player": "Spencer Steer",
+      "mlb": "CIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 181,
+      "round": 16,
+      "mgr": "Kasten",
+      "player": "Jordan Beck",
+      "mlb": "COL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 182,
+      "round": 16,
+      "mgr": "Michael",
+      "player": "Gleyber Torres",
+      "mlb": "DET",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 183,
+      "round": 16,
+      "mgr": "John",
+      "player": "Samuel Basallo",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": [
+        "James",
+        "John"
+      ],
+      "tid": [
+        17
+      ],
+      "pos": "C"
+    },
+    {
+      "pick": 184,
+      "round": 16,
+      "mgr": "John",
+      "player": "Zac Gallen",
+      "mlb": "ARI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 185,
+      "round": 16,
+      "mgr": "Tyler",
+      "player": "Connerly Early",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 186,
+      "round": 16,
+      "mgr": "Coleman",
+      "player": "Seranthony Dominguez",
+      "mlb": "CWS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 187,
+      "round": 16,
+      "mgr": "Chris",
+      "player": "Josh Hader",
+      "mlb": "HOU",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 188,
+      "round": 16,
+      "mgr": "Trevor",
+      "player": "Clay Holmes",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 189,
+      "round": 16,
+      "mgr": "Bill",
+      "player": "Matthew Boyd",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 190,
+      "round": 16,
+      "mgr": "Richard",
+      "player": "Bryce Turang",
+      "mlb": "MIL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 191,
+      "round": 16,
+      "mgr": "Brian",
+      "player": "Kyle Teel",
+      "mlb": "CWS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 192,
+      "round": 16,
+      "mgr": "John",
+      "player": "Cody Ponce",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": [
+        "Jacob",
+        "John"
+      ],
+      "tid": [
+        18
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 193,
+      "round": 17,
+      "mgr": "Jacob",
+      "player": "Johnathan Aranda",
+      "mlb": "TB",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 194,
+      "round": 17,
+      "mgr": "John",
+      "player": "Chase Delauter",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": [
+        "Brian",
+        "John"
+      ],
+      "tid": [
+        19
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 195,
+      "round": 17,
+      "mgr": "Richard",
+      "player": "Bryson Stott",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 196,
+      "round": 17,
+      "mgr": "Bill",
+      "player": "Mason Miller",
+      "mlb": "SD",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 197,
+      "round": 17,
+      "mgr": "Trevor",
+      "player": "Carson Benge",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 198,
+      "round": 17,
+      "mgr": "Chris",
+      "player": "Adolis Garcia",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 199,
+      "round": 17,
+      "mgr": "Coleman",
+      "player": "Edward Cabrera",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 200,
+      "round": 17,
+      "mgr": "Tyler",
+      "player": "Andrew Painter",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 201,
+      "round": 17,
+      "mgr": "John",
+      "player": "Kodai Senga",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 202,
+      "round": 17,
+      "mgr": "James",
+      "player": "Jesus Luzardo",
+      "mlb": "PHI",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 203,
+      "round": 17,
+      "mgr": "Michael",
+      "player": "Ryan Walker",
+      "mlb": "SF",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 204,
+      "round": 17,
+      "mgr": "Kasten",
+      "player": "Giancarlo Stanton",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "DH"
+    },
+    {
+      "pick": 205,
+      "round": 18,
+      "mgr": "Kasten",
+      "player": "Jordan Lawler",
+      "mlb": "ARI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 206,
+      "round": 18,
+      "mgr": "Michael",
+      "player": "Trey Yesavage",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 207,
+      "round": 18,
+      "mgr": "James",
+      "player": "Byron Buxton",
+      "mlb": "MIN",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 208,
+      "round": 18,
+      "mgr": "Richard",
+      "player": "Royce Lewis",
+      "mlb": "MIN",
+      "keeper": false,
+      "path": [
+        "John",
+        "Richard"
+      ],
+      "tid": [
+        12
+      ],
+      "pos": "3B"
+    },
+    {
+      "pick": 209,
+      "round": 18,
+      "mgr": "Tyler",
+      "player": "Jackson Holliday",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 210,
+      "round": 18,
+      "mgr": "Coleman",
+      "player": "Sal Frelick",
+      "mlb": "MIL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 211,
+      "round": 18,
+      "mgr": "Chris",
+      "player": "Marcus Semien",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 212,
+      "round": 18,
+      "mgr": "Trevor",
+      "player": "Maikel Garcia",
+      "mlb": "KC",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 213,
+      "round": 18,
+      "mgr": "Bill",
+      "player": "Jordan Westburg",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 214,
+      "round": 18,
+      "mgr": "Richard",
+      "player": "Alec Bohm",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 215,
+      "round": 18,
+      "mgr": "John",
+      "player": "Carlos Rodon",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": [
+        "Brian",
+        "John"
+      ],
+      "tid": [
+        20
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 216,
+      "round": 18,
+      "mgr": "Jacob",
+      "player": "Griffin Jax",
+      "mlb": "TB",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 217,
+      "round": 19,
+      "mgr": "Jacob",
+      "player": "Justin Crawford",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 218,
+      "round": 19,
+      "mgr": "Brian",
+      "player": "Braxton Ashcraft",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 219,
+      "round": 19,
+      "mgr": "Richard",
+      "player": "Abner Uribe",
+      "mlb": "MIL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 220,
+      "round": 19,
+      "mgr": "Bill",
+      "player": "Parker Messick",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 221,
+      "round": 19,
+      "mgr": "Trevor",
+      "player": "Matthew Liberatore",
+      "mlb": "STL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 222,
+      "round": 19,
+      "mgr": "Chris",
+      "player": "Fernando Tatis Jr.",
+      "mlb": "SD",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 223,
+      "round": 19,
+      "mgr": "Coleman",
+      "player": "Junior Caminero",
+      "mlb": "TB",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 224,
+      "round": 19,
+      "mgr": "Tyler",
+      "player": "Shane Smith",
+      "mlb": "CWS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 225,
+      "round": 19,
+      "mgr": "Brian",
+      "player": "Cristopher Sanchez",
+      "mlb": "PHI",
+      "keeper": true,
+      "path": [
+        "John",
+        "Brian"
+      ],
+      "tid": [
+        20
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 226,
+      "round": 19,
+      "mgr": "James",
+      "player": "Ryan Weathers",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 227,
+      "round": 19,
+      "mgr": "Michael",
+      "player": "Trevor Megill",
+      "mlb": "MIL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 228,
+      "round": 19,
+      "mgr": "Kasten",
+      "player": "Shane McClanahan",
+      "mlb": "TB",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 229,
+      "round": 20,
+      "mgr": "Kasten",
+      "player": "Corbin Burnes",
+      "mlb": "ARI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 230,
+      "round": 20,
+      "mgr": "Michael",
+      "player": "Zach Eflin",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 231,
+      "round": 20,
+      "mgr": "James",
+      "player": "Salvador Perez",
+      "mlb": "KC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 232,
+      "round": 20,
+      "mgr": "John",
+      "player": "Roman Anthony",
+      "mlb": "BOS",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 233,
+      "round": 20,
+      "mgr": "Tyler",
+      "player": "Andrew Vaughn",
+      "mlb": "MIL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 234,
+      "round": 20,
+      "mgr": "Coleman",
+      "player": "Sandy Alcantara",
+      "mlb": "MIA",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 235,
+      "round": 20,
+      "mgr": "Chris",
+      "player": "Garrett Crochet",
+      "mlb": "BOS",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 236,
+      "round": 20,
+      "mgr": "Trevor",
+      "player": "Didier Fuentes",
+      "mlb": "ATL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 237,
+      "round": 20,
+      "mgr": "Bill",
+      "player": "Matt Wallner",
+      "mlb": "MIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 238,
+      "round": 20,
+      "mgr": "Richard",
+      "player": "Ezequiel Tovar",
+      "mlb": "COL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 239,
+      "round": 20,
+      "mgr": "Bill",
+      "player": "Josh Smith",
+      "mlb": "TEX",
+      "keeper": false,
+      "path": [
+        "Brian",
+        "Bill"
+      ],
+      "tid": [
+        21
+      ],
+      "pos": "3B"
+    },
+    {
+      "pick": 240,
+      "round": 20,
+      "mgr": "Jacob",
+      "player": "Jack Leiter",
+      "mlb": "TEX",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 241,
+      "round": 21,
+      "mgr": "Jacob",
+      "player": "Kyle Harrison",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 242,
+      "round": 21,
+      "mgr": "Brian",
+      "player": "Ivan Herrera",
+      "mlb": "STL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 243,
+      "round": 21,
+      "mgr": "Richard",
+      "player": "Jeremy Pena",
+      "mlb": "HOU",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 244,
+      "round": 21,
+      "mgr": "Bill",
+      "player": "Robert Suarez",
+      "mlb": "ATL",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 245,
+      "round": 21,
+      "mgr": "Trevor",
+      "player": "Jasson Dominguez",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 246,
+      "round": 21,
+      "mgr": "Chris",
+      "player": "Paul Skenes",
+      "mlb": "PIT",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 247,
+      "round": 21,
+      "mgr": "Coleman",
+      "player": "Alejandro Kirk",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 248,
+      "round": 21,
+      "mgr": "Tyler",
+      "player": "Jacob Wilson",
+      "mlb": "ATH",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 249,
+      "round": 21,
+      "mgr": "Brian",
+      "player": "Kyle Manzardo",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": [
+        "John",
+        "Brian"
+      ],
+      "tid": [
+        19
+      ],
+      "pos": "1B"
+    },
+    {
+      "pick": 250,
+      "round": 21,
+      "mgr": "James",
+      "player": "Michael Burrows",
+      "mlb": "HOU",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 251,
+      "round": 21,
+      "mgr": "Michael",
+      "player": "Jacob Lopez",
+      "mlb": "ATH",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 252,
+      "round": 21,
+      "mgr": "Kasten",
+      "player": "Trent Grisham",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 253,
+      "round": 22,
+      "mgr": "Kasten",
+      "player": "Jose Caballero",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 254,
+      "round": 22,
+      "mgr": "Michael",
+      "player": "Mickey Moniak",
+      "mlb": "COL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 255,
+      "round": 22,
+      "mgr": "James",
+      "player": "Owen Cassie",
+      "mlb": "MIA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 256,
+      "round": 22,
+      "mgr": "James",
+      "player": "Coby Mayo",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": [
+        "John",
+        "James"
+      ],
+      "tid": [
+        17
+      ],
+      "pos": "3B"
+    },
+    {
+      "pick": 257,
+      "round": 22,
+      "mgr": "James",
+      "player": "Tyer O'Neill",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": [
+        "Tyler",
+        "James"
+      ],
+      "tid": [
+        11
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 258,
+      "round": 22,
+      "mgr": "Coleman",
+      "player": "Marcell Ozuna",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "DH"
+    },
+    {
+      "pick": 259,
+      "round": 22,
+      "mgr": "Chris",
+      "player": "Adley Rutschman",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 260,
+      "round": 22,
+      "mgr": "Trevor",
+      "player": "Brendan Donovan",
+      "mlb": "SEA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 261,
+      "round": 22,
+      "mgr": "Brian",
+      "player": "Grayson Rodriguez",
+      "mlb": "LAA",
+      "keeper": false,
+      "path": [
+        "Bill",
+        "Brian"
+      ],
+      "tid": [
+        21
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 262,
+      "round": 22,
+      "mgr": "Michael",
+      "player": "Robert Garcia",
+      "mlb": "TEX",
+      "keeper": false,
+      "path": [
+        "Richard",
+        "Michael"
+      ],
+      "tid": [
+        22
+      ],
+      "pos": "RP"
+    },
+    {
+      "pick": 263,
+      "round": 22,
+      "mgr": "Brian",
+      "player": "Andres Giminez",
+      "mlb": "TOR",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 264,
+      "round": 22,
+      "mgr": "Jacob",
+      "player": "Miguel Vargas",
+      "mlb": "CWS",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 265,
+      "round": 23,
+      "mgr": "Jacob",
+      "player": "Christian Moore",
+      "mlb": "LAA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "2B"
+    },
+    {
+      "pick": 266,
+      "round": 23,
+      "mgr": "Brian",
+      "player": "Kirby Yates",
+      "mlb": "LAA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 267,
+      "round": 23,
+      "mgr": "John",
+      "player": "Ben Rice",
+      "mlb": "NYY",
+      "keeper": true,
+      "path": [
+        "Richard",
+        "John"
+      ],
+      "tid": [
+        12
+      ],
+      "pos": "1B"
+    },
+    {
+      "pick": 268,
+      "round": 23,
+      "mgr": "Richard",
+      "player": "Ranger Suarez",
+      "mlb": "BOS",
+      "keeper": true,
+      "path": [
+        "Bill",
+        "Michael",
+        "Richard"
+      ],
+      "tid": [
+        9,
+        22
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 269,
+      "round": 23,
+      "mgr": "Trevor",
+      "player": "Slade Cecconi",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 270,
+      "round": 23,
+      "mgr": "Chris",
+      "player": "Ryan O'Hearn",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "1B"
+    },
+    {
+      "pick": 271,
+      "round": 23,
+      "mgr": "Coleman",
+      "player": "Noah Cameron",
+      "mlb": "KC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 272,
+      "round": 23,
+      "mgr": "Chris",
+      "player": "Merrill Kelly",
+      "mlb": "ARI",
+      "keeper": false,
+      "path": [
+        "Tyler",
+        "Chris"
+      ],
+      "tid": [
+        8
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 273,
+      "round": 23,
+      "mgr": "Jacob",
+      "player": "Tyler Soderstrom",
+      "mlb": "ATH",
+      "keeper": true,
+      "path": [
+        "John",
+        "Jacob"
+      ],
+      "tid": [
+        18
+      ],
+      "pos": "1B"
+    },
+    {
+      "pick": 274,
+      "round": 23,
+      "mgr": "James",
+      "player": "Clayton Beeter",
+      "mlb": "WSH",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 275,
+      "round": 23,
+      "mgr": "Michael",
+      "player": "Eury Perez",
+      "mlb": "MIA",
+      "keeper": true,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 276,
+      "round": 23,
+      "mgr": "Kasten",
+      "player": "Seth Lugo",
+      "mlb": "KC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 277,
+      "round": 24,
+      "mgr": "Kasten",
+      "player": "Justin Steele",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 278,
+      "round": 24,
+      "mgr": "Michael",
+      "player": "Evan Carter",
+      "mlb": "TEX",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 279,
+      "round": 24,
+      "mgr": "James",
+      "player": "Max Meyer",
+      "mlb": "MIA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 280,
+      "round": 24,
+      "mgr": "Kasten",
+      "player": "Nolan Gorman",
+      "mlb": "STL",
+      "keeper": false,
+      "path": [
+        "John",
+        "Kasten"
+      ],
+      "tid": [
+        10
+      ],
+      "pos": "2B"
+    },
+    {
+      "pick": 281,
+      "round": 24,
+      "mgr": "Richard",
+      "player": "Luiz Arraez",
+      "mlb": "SF",
+      "keeper": false,
+      "path": [
+        "Tyler",
+        "Richard"
+      ],
+      "tid": [
+        5
+      ],
+      "pos": "1B"
+    },
+    {
+      "pick": 282,
+      "round": 24,
+      "mgr": "Coleman",
+      "player": "Riley O'Brien",
+      "mlb": "STL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 283,
+      "round": 24,
+      "mgr": "Chris",
+      "player": "Brandon Marsh",
+      "mlb": "PHI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 284,
+      "round": 24,
+      "mgr": "Kasten",
+      "player": "Joe Musgrove",
+      "mlb": "SD",
+      "keeper": false,
+      "path": [
+        "Trevor",
+        "Kasten"
+      ],
+      "tid": [
+        7
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 285,
+      "round": 24,
+      "mgr": "Jacob",
+      "player": "Ramon Laureano",
+      "mlb": "SD",
+      "keeper": false,
+      "path": [
+        "Bill",
+        "Jacob"
+      ],
+      "tid": [
+        14
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 286,
+      "round": 24,
+      "mgr": "Richard",
+      "player": "Jose Soriano",
+      "mlb": "LAA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 287,
+      "round": 24,
+      "mgr": "Brian",
+      "player": "Francisco Alvarez",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "C"
+    },
+    {
+      "pick": 288,
+      "round": 24,
+      "mgr": "Jacob",
+      "player": "Bryce Miller",
+      "mlb": "SEA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 289,
+      "round": 25,
+      "mgr": "Jacob",
+      "player": "Ryne Nelson",
+      "mlb": "ARI",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 290,
+      "round": 25,
+      "mgr": "Brian",
+      "player": "Bailey Ober",
+      "mlb": "MIN",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 291,
+      "round": 25,
+      "mgr": "Richard",
+      "player": "Colton Cowser",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "OF"
+    },
+    {
+      "pick": 292,
+      "round": 25,
+      "mgr": "Kasten",
+      "player": "Spencer Schwellenbach",
+      "mlb": "ATL",
+      "keeper": false,
+      "path": [
+        "Bill",
+        "Kasten"
+      ],
+      "tid": [
+        2
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 293,
+      "round": 25,
+      "mgr": "Richard",
+      "player": "Walker Jenkins",
+      "mlb": "MIN",
+      "keeper": false,
+      "path": [
+        "Trevor",
+        "Richard"
+      ],
+      "tid": [
+        1
+      ],
+      "pos": "OF"
+    },
+    {
+      "pick": 294,
+      "round": 25,
+      "mgr": "Chris",
+      "player": "Colt Emerson",
+      "mlb": "SEA",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 295,
+      "round": 25,
+      "mgr": "Coleman",
+      "player": "Bryan Abreu",
+      "mlb": "HOU",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "RP"
+    },
+    {
+      "pick": 296,
+      "round": 25,
+      "mgr": "Michael",
+      "player": "Mick Abel",
+      "mlb": "MIN",
+      "keeper": false,
+      "path": [
+        "Tyler",
+        "Michael"
+      ],
+      "tid": [
+        6
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 297,
+      "round": 25,
+      "mgr": "Brian",
+      "player": "David Peterson",
+      "mlb": "NYM",
+      "keeper": false,
+      "path": [
+        "John",
+        "Brian"
+      ],
+      "tid": [
+        13
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 298,
+      "round": 25,
+      "mgr": "James",
+      "player": "Chad Patrick",
+      "mlb": "MIL",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 299,
+      "round": 25,
+      "mgr": "Michael",
+      "player": "Carlos Correa",
+      "mlb": "HOU",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 300,
+      "round": 25,
+      "mgr": "Kasten",
+      "player": "Casey Mize",
+      "mlb": "DET",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 301,
+      "round": 26,
+      "mgr": "Kasten",
+      "player": "Roki Sasaki",
+      "mlb": "LAD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 302,
+      "round": 26,
+      "mgr": "Michael",
+      "player": "Jared Jones",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 303,
+      "round": 26,
+      "mgr": "James",
+      "player": "Matt Shaw",
+      "mlb": "CHC",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "3B"
+    },
+    {
+      "pick": 304,
+      "round": 26,
+      "mgr": "James",
+      "player": "Paul Sewald",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": [
+        "John",
+        "James"
+      ],
+      "tid": [
+        15
+      ],
+      "pos": "RP"
+    },
+    {
+      "pick": 305,
+      "round": 26,
+      "mgr": "Jacob",
+      "player": "Johan Oviedo",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": [
+        "Tyler",
+        "Jacob"
+      ],
+      "tid": [
+        4
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 306,
+      "round": 26,
+      "mgr": "Coleman",
+      "player": "Mitch Keller",
+      "mlb": "PIT",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 307,
+      "round": 26,
+      "mgr": "Chris",
+      "player": "Xander Bogaerts",
+      "mlb": "SD",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SS"
+    },
+    {
+      "pick": 308,
+      "round": 26,
+      "mgr": "Richard",
+      "player": "Will Warren",
+      "mlb": "NYY",
+      "keeper": false,
+      "path": [
+        "Trevor",
+        "Richard"
+      ],
+      "tid": [
+        3
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 309,
+      "round": 26,
+      "mgr": "Richard",
+      "player": "Payton Tolle",
+      "mlb": "BOS",
+      "keeper": false,
+      "path": [
+        "Bill",
+        "Richard"
+      ],
+      "tid": [
+        16
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 310,
+      "round": 26,
+      "mgr": "Kasten",
+      "player": "Chris Bassitt",
+      "mlb": "BAL",
+      "keeper": false,
+      "path": [
+        "Richard",
+        "Kasten"
+      ],
+      "tid": [
+        1
+      ],
+      "pos": "SP"
+    },
+    {
+      "pick": 311,
+      "round": 26,
+      "mgr": "Brian",
+      "player": "Joey Cantillo",
+      "mlb": "CLE",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    },
+    {
+      "pick": 312,
+      "round": 26,
+      "mgr": "Jacob",
+      "player": "Luis Morales",
+      "mlb": "ATH",
+      "keeper": false,
+      "path": null,
+      "tid": [],
+      "pos": "SP"
+    }
+  ],
+  "trades": [
+    {
+      "name": "Soderstrom",
+      "teams": [
+        "Coleman",
+        "Jacob"
+      ],
+      "moves": [
+        {
+          "from": "Jacob",
+          "to": "Coleman",
+          "pick": 1
+        },
+        {
+          "from": "Coleman",
+          "to": "Jacob",
+          "pick": 7
+        }
+      ],
+      "id": 0
+    },
+    {
+      "name": "Devers",
+      "teams": [
+        "Kasten",
+        "Richard",
+        "Trevor"
+      ],
+      "moves": [
+        {
+          "from": "Richard",
+          "to": "Trevor",
+          "pick": 27
+        },
+        {
+          "from": "Kasten",
+          "to": "Richard",
+          "pick": 37
+        },
+        {
+          "from": "Trevor",
+          "to": "Richard",
+          "pick": 293
+        },
+        {
+          "from": "Richard",
+          "to": "Kasten",
+          "pick": 310
+        }
+      ],
+      "id": 1
+    },
+    {
+      "name": "Wheeler",
+      "teams": [
+        "Bill",
+        "Kasten"
+      ],
+      "moves": [
+        {
+          "from": "Kasten",
+          "to": "Bill",
+          "pick": 36
+        },
+        {
+          "from": "Bill",
+          "to": "Kasten",
+          "pick": 292
+        }
+      ],
+      "id": 2
+    },
+    {
+      "name": "Gilbert",
+      "teams": [
+        "Richard",
+        "Trevor"
+      ],
+      "moves": [
+        {
+          "from": "Richard",
+          "to": "Trevor",
+          "pick": 46
+        },
+        {
+          "from": "Trevor",
+          "to": "Richard",
+          "pick": 308
+        }
+      ],
+      "id": 3
+    },
+    {
+      "name": "Naylor",
+      "teams": [
+        "Jacob",
+        "Tyler"
+      ],
+      "moves": [
+        {
+          "from": "Jacob",
+          "to": "Tyler",
+          "pick": 48
+        },
+        {
+          "from": "Tyler",
+          "to": "Jacob",
+          "pick": 305
+        }
+      ],
+      "id": 4
+    },
+    {
+      "name": "Greene",
+      "teams": [
+        "Richard",
+        "Tyler"
+      ],
+      "moves": [
+        {
+          "from": "Richard",
+          "to": "Tyler",
+          "pick": 51
+        },
+        {
+          "from": "Tyler",
+          "to": "Richard",
+          "pick": 281
+        }
+      ],
+      "id": 5
+    },
+    {
+      "name": "Cease",
+      "teams": [
+        "Michael",
+        "Tyler"
+      ],
+      "moves": [
+        {
+          "from": "Michael",
+          "to": "Tyler",
+          "pick": 59
+        },
+        {
+          "from": "Tyler",
+          "to": "Michael",
+          "pick": 296
+        }
+      ],
+      "id": 6
+    },
+    {
+      "name": "Hernandez",
+      "teams": [
+        "Kasten",
+        "Trevor"
+      ],
+      "moves": [
+        {
+          "from": "Kasten",
+          "to": "Trevor",
+          "pick": 60
+        },
+        {
+          "from": "Trevor",
+          "to": "Kasten",
+          "pick": 284
+        }
+      ],
+      "id": 7
+    },
+    {
+      "name": "Suarez",
+      "teams": [
+        "Chris",
+        "Tyler"
+      ],
+      "moves": [
+        {
+          "from": "Chris",
+          "to": "Tyler",
+          "pick": 67
+        },
+        {
+          "from": "Tyler",
+          "to": "Chris",
+          "pick": 272
+        }
+      ],
+      "id": 8
+    },
+    {
+      "name": "Woo",
+      "teams": [
+        "Bill",
+        "Michael"
+      ],
+      "moves": [
+        {
+          "from": "Michael",
+          "to": "Bill",
+          "pick": 83
+        },
+        {
+          "from": "Bill",
+          "to": "Michael",
+          "pick": 268
+        }
+      ],
+      "id": 9
+    },
+    {
+      "name": "Marte",
+      "teams": [
+        "John",
+        "Kasten"
+      ],
+      "moves": [
+        {
+          "from": "Kasten",
+          "to": "John",
+          "pick": 84
+        },
+        {
+          "from": "John",
+          "to": "Kasten",
+          "pick": 280
+        }
+      ],
+      "id": 10
+    },
+    {
+      "name": "Imanaga",
+      "teams": [
+        "James",
+        "Tyler"
+      ],
+      "moves": [
+        {
+          "from": "James",
+          "to": "Tyler",
+          "pick": 87
+        },
+        {
+          "from": "Tyler",
+          "to": "James",
+          "pick": 257
+        }
+      ],
+      "id": 11
+    },
+    {
+      "name": "Predraft",
+      "teams": [
+        "John",
+        "Richard"
+      ],
+      "moves": [
+        {
+          "from": "Richard",
+          "to": "John",
+          "pick": 94
+        },
+        {
+          "from": "John",
+          "to": "Richard",
+          "pick": 105
+        },
+        {
+          "from": "John",
+          "to": "Richard",
+          "pick": 208
+        },
+        {
+          "from": "Richard",
+          "to": "John",
+          "pick": 267
+        }
+      ],
+      "id": 12
+    },
+    {
+      "name": "Ray",
+      "teams": [
+        "Brian",
+        "John"
+      ],
+      "moves": [
+        {
+          "from": "Brian",
+          "to": "John",
+          "pick": 119
+        },
+        {
+          "from": "John",
+          "to": "Brian",
+          "pick": 297
+        }
+      ],
+      "id": 13
+    },
+    {
+      "name": "Suarez",
+      "teams": [
+        "Bill",
+        "Jacob"
+      ],
+      "moves": [
+        {
+          "from": "Jacob",
+          "to": "Bill",
+          "pick": 144
+        },
+        {
+          "from": "Bill",
+          "to": "Jacob",
+          "pick": 285
+        }
+      ],
+      "id": 14
+    },
+    {
+      "name": "Barger",
+      "teams": [
+        "James",
+        "John"
+      ],
+      "moves": [
+        {
+          "from": "James",
+          "to": "John",
+          "pick": 154
+        },
+        {
+          "from": "John",
+          "to": "James",
+          "pick": 304
+        }
+      ],
+      "id": 15
+    },
+    {
+      "name": "Springer",
+      "teams": [
+        "Bill",
+        "Richard"
+      ],
+      "moves": [
+        {
+          "from": "Richard",
+          "to": "Bill",
+          "pick": 171
+        },
+        {
+          "from": "Bill",
+          "to": "Richard",
+          "pick": 309
+        }
+      ],
+      "id": 16
+    },
+    {
+      "name": "Williams",
+      "teams": [
+        "James",
+        "John"
+      ],
+      "moves": [
+        {
+          "from": "James",
+          "to": "John",
+          "pick": 183
+        },
+        {
+          "from": "John",
+          "to": "James",
+          "pick": 256
+        }
+      ],
+      "id": 17
+    },
+    {
+      "name": "Palencia",
+      "teams": [
+        "Jacob",
+        "John"
+      ],
+      "moves": [
+        {
+          "from": "Jacob",
+          "to": "John",
+          "pick": 192
+        },
+        {
+          "from": "John",
+          "to": "Jacob",
+          "pick": 273
+        }
+      ],
+      "id": 18
+    },
+    {
+      "name": "Bradish",
+      "teams": [
+        "Brian",
+        "John"
+      ],
+      "moves": [
+        {
+          "from": "Brian",
+          "to": "John",
+          "pick": 194
+        },
+        {
+          "from": "John",
+          "to": "Brian",
+          "pick": 249
+        }
+      ],
+      "id": 19
+    },
+    {
+      "name": "McLean",
+      "teams": [
+        "Brian",
+        "John"
+      ],
+      "moves": [
+        {
+          "from": "Brian",
+          "to": "John",
+          "pick": 215
+        },
+        {
+          "from": "John",
+          "to": "Brian",
+          "pick": 225
+        }
+      ],
+      "id": 20
+    },
+    {
+      "name": "Vest",
+      "teams": [
+        "Bill",
+        "Brian"
+      ],
+      "moves": [
+        {
+          "from": "Brian",
+          "to": "Bill",
+          "pick": 239
+        },
+        {
+          "from": "Bill",
+          "to": "Brian",
+          "pick": 261
+        }
+      ],
+      "id": 21
+    },
+    {
+      "name": "Pick",
+      "teams": [
+        "Michael",
+        "Richard"
+      ],
+      "moves": [
+        {
+          "from": "Richard",
+          "to": "Michael",
+          "pick": 262
+        },
+        {
+          "from": "Michael",
+          "to": "Richard",
+          "pick": 268
+        }
+      ],
+      "id": 22
+    }
+  ]
+}

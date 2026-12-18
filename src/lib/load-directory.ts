@@ -45,6 +45,7 @@ export async function loadDirectory(): Promise<DirectoryView | null> {
         select: {
           espnTeamId: true,
           name: true,
+          abbrev: true,
           ownerName: true,
           wins: true,
           losses: true,

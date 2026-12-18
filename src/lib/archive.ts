@@ -127,9 +127,15 @@ function standingRank(row: SeasonRow): number {
   return row.standing ?? placeRank(row.place);
 }
 
+/** Career lists every result. Winners keeps one result type, defaulting to champions. */
+function rowsShow(query: ArchiveQuery): ArchiveShow {
+  if (query.tab !== "winners") return "all";
+  return query.show === "all" ? "champions" : query.show;
+}
+
 /** One standings row per team-season, in league-table order. */
 export function careerRowsFor(entries: DirectoryEntry[], query: ArchiveQuery): SeasonRow[] {
-  const rows = historyGroupsFor(entries, query).flatMap((group) => group.rows);
+  const rows = historyGroupsFor(entries, { ...query, show: rowsShow(query) }).flatMap((group) => group.rows);
   if (query.group === "manager") {
     return [...rows].sort(
       (a, b) => a.ownerName.localeCompare(b.ownerName) || b.season - a.season || standingRank(a) - standingRank(b),

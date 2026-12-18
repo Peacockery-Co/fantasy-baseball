@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Manrope } from "next/font/google";
+import { Bebas_Neue, Geist, Roboto } from "next/font/google";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { readManagerId } from "@/lib/session";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
 const display = Bebas_Neue({
   weight: "400",
@@ -11,9 +12,14 @@ const display = Bebas_Neue({
   variable: "--font-display",
 });
 
-const sans = Manrope({
+const sans = Roboto({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+const heading = Geist({
+  subsets: ["latin"],
+  variable: "--font-heading",
 });
 
 export const metadata: Metadata = {
@@ -32,7 +38,7 @@ export const maxDuration = 300;
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const managerSignedIn = (await readManagerId()) !== null;
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={cn(display.variable, sans.variable, heading.variable, "font-sans")}>
       <body>
         <a className="skip-link" href="#content">
           Skip to content
@@ -46,10 +52,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           </div>
         </header>
         <div id="content">{children}</div>
-        <footer className="site-footer">
-          Peacockery reads public league data, or a private league you connect, from ESPN&apos;s
-          unofficial fantasy API. It is not affiliated with ESPN and does not use ESPN logos.
-        </footer>
       </body>
     </html>
   );

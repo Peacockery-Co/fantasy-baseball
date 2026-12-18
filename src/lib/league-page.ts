@@ -2,6 +2,18 @@ import { notFound } from "next/navigation";
 import { prisma } from "./db";
 import { leagueHasStoredCredentials, readScoringItems } from "./league-store";
 
+export function parseMissedSeasons(value: string | undefined): number[] {
+  if (!value) return [];
+  const years = value.split(",").map((year) => Number(year));
+  if (
+    years.length === 0 ||
+    years.some((year) => !Number.isInteger(year) || year < 2001 || year > 2100)
+  ) {
+    return [];
+  }
+  return years;
+}
+
 export async function loadLeague(id: string) {
   const league = await prisma.league.findUnique({
     where: { id },

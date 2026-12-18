@@ -29,6 +29,7 @@ describe("buildTeamDirectory", () => {
           {
             espnTeamId: 1,
             name: "Old Name",
+            abbrev: "OLD",
             ownerName: "Casey Holt",
             wins: 10,
             losses: 2,
@@ -41,6 +42,7 @@ describe("buildTeamDirectory", () => {
           {
             espnTeamId: 2,
             name: "Other",
+            abbrev: "OTH",
             ownerName: "Priya Shah",
             wins: 4,
             losses: 8,
@@ -60,6 +62,7 @@ describe("buildTeamDirectory", () => {
           {
             espnTeamId: 1,
             name: "Harbor Pilots",
+            abbrev: "HBR",
             ownerName: "Casey Holt",
             wins: 8,
             losses: 4,
@@ -72,6 +75,7 @@ describe("buildTeamDirectory", () => {
           {
             espnTeamId: 2,
             name: "Lantern Club",
+            abbrev: "LNT",
             ownerName: "Priya Shah",
             wins: 12,
             losses: 0,
@@ -113,6 +117,7 @@ describe("buildTeamDirectory", () => {
     const team = (espnTeamId: number, ownerName: string, seed: number, finish: number) => ({
       espnTeamId,
       name: ownerName,
+      abbrev: ownerName.slice(0, 4).toUpperCase(),
       ownerName,
       wins: 10 - finish,
       losses: finish,

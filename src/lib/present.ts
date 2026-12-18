@@ -80,7 +80,40 @@ export function categoryColumns(items: ScoringItem[]): ScoringItem[] {
   return items.filter((item) => Number.isFinite(item.statId));
 }
 
-const BADGE_COLORS = ["#1d4e89", "#0f6e56", "#8a4b08", "#6d28d9", "#9f1239", "#0f4c5c", "#3f6212", "#9a3412"];
+const SMALL_WORDS = new Set(["a", "an", "the", "of", "for", "and", "in", "on", "to", "at", "my"]);
+
+/** Short label from an ESPN team name, such as "Top Gunnar: Moniak" → "TGM". */
+export function teamNameAbbrev(name: string): string {
+  const words = name
+    .replace(/['’]/g, "")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/([A-Za-z])(\d)/g, "$1 $2")
+    .replace(/(\d)([A-Za-z])/g, "$1 $2")
+    .replace(/[^A-Za-z0-9$]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const kept = words.filter((word) => !SMALL_WORDS.has(word.toLowerCase()));
+  const source = kept.length > 0 ? kept : words;
+  if (source.length === 0) return "—";
+  if (source.length === 1) {
+    const word = source[0];
+    return (word.length <= 4 ? word : word.slice(0, 4)).toUpperCase();
+  }
+  const parts = source.map((word) => (/^[^A-Za-z]/.test(word) || /^\d+$/.test(word) ? word : word[0]));
+  return parts.join("").slice(0, 4).toUpperCase();
+}
+
+const BADGE_COLORS = [
+  "var(--badge-1)",
+  "var(--badge-2)",
+  "var(--badge-3)",
+  "var(--badge-4)",
+  "var(--badge-5)",
+  "var(--badge-6)",
+  "var(--badge-7)",
+  "var(--badge-8)",
+];
 
 export function badgeColor(teamId: number): string {
   return BADGE_COLORS[Math.abs(teamId) % BADGE_COLORS.length];

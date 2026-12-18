@@ -3,8 +3,8 @@ import Link from "next/link";
 
 export function EmptyDirectory({ title }: { title: string }) {
   return (
-    <main className="teams-home">
-      <div className="teams-home-inner">
+    <main className="page-container">
+      <div className="page-container-inner">
         <header className="section-heading">
           <h1>{title}</h1>
           <p className="teams-lede">No teams are stored yet.</p>
@@ -31,8 +31,8 @@ export function SectionFrame({
   children: ReactNode;
 }) {
   return (
-    <main className="teams-home">
-      <div className="teams-home-inner">
+    <main className="page-container">
+      <div className="page-container-inner">
         <header className="section-heading">
           <h1>{title}</h1>
           <p className="teams-lede">{lede}</p>

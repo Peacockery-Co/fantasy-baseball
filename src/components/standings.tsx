@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { TeamChip } from "@/components/team-chip";
 import { formatStatValue, rankTeams, scoringTypeLabel, standingPoints, statLabel } from "@/lib/espn/format";
 import type { ScoringItem } from "@/lib/espn/types";
-import { badgeColor, formatGamesBack, formatPercentage, numericMap } from "@/lib/present";
+import { badgeColor, formatGamesBack, formatPercentage, numericMap, teamNameAbbrev } from "@/lib/present";
 
 export interface StandingTeam {
   espnTeamId: number;
@@ -85,7 +86,7 @@ export function Standings({
                     <td>
                       <Link href={`/leagues/${leagueId}/teams/${team.espnTeamId}`} className="team-cell">
                         <span className="badge" style={{ background: badgeColor(team.espnTeamId) }}>
-                          {team.abbrev}
+                          {teamNameAbbrev(team.name)}
                         </span>
                         <span>
                           <strong>{team.name}</strong>
@@ -138,7 +139,11 @@ export function Standings({
                   return (
                     <tr key={team.espnTeamId}>
                       <td>
-                        <Link href={`/leagues/${leagueId}/teams/${team.espnTeamId}`}>{team.abbrev}</Link>
+                        <TeamChip
+                          name={team.name}
+                          teamId={team.espnTeamId}
+                          href={`/leagues/${leagueId}/teams/${team.espnTeamId}`}
+                        />
                       </td>
                       {scoringItems.map((item) => (
                         <td key={item.statId} className="num">

@@ -1,12 +1,15 @@
 import { leagueAwards, type LeagueAwardId } from "./league-awards";
 
-export const ARCHIVE_TABS = ["records", "history"] as const;
+export const ARCHIVE_TABS = ["home", "records", "awards", "winners", "trades"] as const;
 
 export type ArchiveTab = (typeof ARCHIVE_TABS)[number];
 
 export const ARCHIVE_TAB_LABEL: Record<ArchiveTab, string> = {
+  home: "Managers",
   records: "Career",
-  history: "History",
+  awards: "Awards",
+  winners: "Winners",
+  trades: "Trades",
 };
 
 const SPANS = ["all", "season", "weekly", "career"] as const;
@@ -39,7 +42,7 @@ export type ArchiveQuery = {
 };
 
 export const DEFAULT_ARCHIVE_QUERY: ArchiveQuery = {
-  tab: "records",
+  tab: "home",
   span: "all",
   category: "all",
   award: "all",
@@ -82,11 +85,10 @@ export const GROUP_OPTIONS = [
   { value: "manager", label: "By manager" },
 ] as const;
 
-export const SHOW_OPTIONS = [
-  { value: "all", label: "All Results" },
+export const WINNER_OPTIONS = [
   { value: "champions", label: "Champions" },
   { value: "playoffs", label: "Playoff teams" },
-  { value: "regular", label: "Regular-season winners" },
+  { value: "regular", label: "Regular season winners" },
 ] as const;
 
 type SearchValue = string | string[] | undefined;
@@ -102,14 +104,22 @@ function pick<T extends string>(value: string, allowed: readonly T[], fallback: 
 
 export function parseArchiveQuery(raw: Record<string, SearchValue>): ArchiveQuery {
   const season = first(raw.season);
+  const requestedTab = first(raw.tab);
+  const show = pick(first(raw.show), SHOWS, "all");
+  // Old Career links used the results filter without a tab. That filter now lives on Winners.
+  const tab = pick(
+    requestedTab === "history" ? "awards" : requestedTab || (show !== "all" ? "winners" : ""),
+    ARCHIVE_TABS,
+    "home",
+  );
   return {
-    tab: first(raw.tab) === "awards" ? "records" : pick(first(raw.tab), ARCHIVE_TABS, "records"),
+    tab,
     span: pick(first(raw.span), SPANS, "all"),
     category: pick(first(raw.category), CATEGORIES, "all"),
     award: pick(first(raw.award), AWARDS, "all"),
     order: pick(first(raw.order), ORDERS, "season"),
     group: pick(first(raw.group), GROUPS, "season"),
-    show: pick(first(raw.show), SHOWS, "all"),
+    show,
     season: season || "current",
     seasonDefault: !season,
     manager: first(raw.manager) || "all",
@@ -118,19 +128,26 @@ export function parseArchiveQuery(raw: Record<string, SearchValue>): ArchiveQuer
 }
 
 /**
- * A missing season follows the tab: Career uses the newest stored season,
- * and History uses every season. An explicit `all` or year is left alone.
+ * A missing season follows the tab: Career and Trades use the newest stored season,
+ * and Awards and Winners use every season. An explicit `all` or year is left alone.
+ * Winners always shows one of the three result types.
  */
 export function withCurrentSeason(query: ArchiveQuery, currentSeason: number | null): ArchiveQuery {
-  if (query.season !== "current") return query;
-  if (query.tab === "history" || currentSeason == null) return { ...query, season: "all" };
-  return { ...query, season: String(currentSeason) };
+  const season =
+    query.season !== "current"
+      ? query.season
+      : query.tab === "awards" || query.tab === "winners" || currentSeason == null
+        ? "all"
+        : String(currentSeason);
+  const show = query.tab === "winners" && query.show === "all" ? "champions" : query.show;
+  if (season === query.season && show === query.show) return query;
+  return { ...query, season, show };
 }
 
 /** Tab links keep the shared season, manager, and team filters. */
 export function archiveTabHref(tab: ArchiveTab, query: ArchiveQuery): string {
   const params = new URLSearchParams();
-  if (tab !== "records") params.set("tab", tab);
+  if (tab !== "home") params.set("tab", tab);
   if (!query.seasonDefault) {
     if (query.season === "all") params.set("season", "all");
     else if (query.season !== "current") params.set("season", query.season);

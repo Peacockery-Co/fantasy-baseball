@@ -4,6 +4,7 @@ import { formatRecord } from "./present";
 export type DirectoryTeam = {
   espnTeamId: number;
   name: string;
+  abbrev: string;
   ownerName: string;
   wins: number;
   losses: number;
@@ -29,6 +30,7 @@ export type DirectorySeason = {
 export type DirectorySeasonLine = {
   season: number;
   teamName: string;
+  abbrev: string;
   record: string;
   place: string;
   leagueId: string;
@@ -140,6 +142,7 @@ export function buildTeamDirectory(seasons: DirectorySeason[]): DirectoryEntry[]
       const line: DirectorySeasonLine = {
         season: season.season,
         teamName: team.name,
+        abbrev: team.abbrev.trim() || team.name.slice(0, 4).toUpperCase(),
         record: formatRecord(team.wins, team.losses, team.ties),
         place: finish != null ? ordinal(finish) : team.rankCalculatedFinal === 0 ? "—" : ordinal(computedPlace),
         leagueId: season.leagueId,

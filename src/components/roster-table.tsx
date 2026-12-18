@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatStatValue, statLabel } from "@/lib/espn/format";
 import type { ScoringItem } from "@/lib/espn/types";
-import { badgeColor, formatRecord, injuryPresentation, numericMap } from "@/lib/present";
+import { badgeColor, formatRecord, injuryPresentation, numericMap, teamNameAbbrev } from "@/lib/present";
 
 export interface RosterPlayerRow {
   espnPlayerId: number;
@@ -14,12 +14,10 @@ export interface RosterPlayerRow {
 }
 
 export function RosterTable({
-  leagueId,
   team,
   scoringItems,
   showHero = true,
 }: {
-  leagueId: string;
   team: {
     espnTeamId: number;
     name: string;
@@ -40,17 +38,17 @@ export function RosterTable({
       {showHero ? (
       <section className="panel team-hero">
         <span className="badge badge-lg" style={{ background: badgeColor(team.espnTeamId) }}>
-          {team.abbrev}
+          {teamNameAbbrev(team.name)}
         </span>
         <div>
           <p className="kicker">{team.divisionName ?? "Roster"}</p>
-          <h2>{team.name}</h2>
+          <h1>{team.name}</h1>
           <p>
             {team.ownerName} · {formatRecord(team.wins, team.losses, team.ties)} · Streak {team.streak}
           </p>
         </div>
-        <Link className="text-link" href={`/leagues/${leagueId}`}>
-          Back to standings
+        <Link className="text-link" href="/records?tab=records">
+          Career
         </Link>
       </section>
       ) : null}
