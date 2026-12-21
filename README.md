@@ -72,7 +72,7 @@ Managers do not use an ESPN password. A commissioner signs in at `/commissioner`
 
 My team shows the newest stored season: record, category ranks from the last sync, the current matchup, and the roster. Public standings, the scoreboard, and the archive stay available without a session.
 
-Pending trades are optional. On My team, a manager can paste their own `espn_s2` and `SWID`. The SWID must match an owner id stored for that team, which a re-sync writes after this version. Those cookies are encrypted on the manager, separate from the league sync cookies, and are used only to read `mPendingTransactions`. Proposals for other teams are dropped. The app still does not send, accept, or decline trades.
+Managers trade from My team through the FBA Trades Chrome extension in `espn-extension/`, which uses their own ESPN login. The site never asks them for cookies. Every trade is approved in the extension before it is sent. `NEXT_PUBLIC_FBA_EXTENSION_ID` and `NEXT_PUBLIC_FBA_EXTENSION_URL` point at the Chrome Web Store copy. The extension only accepts messages from fbanon.com, so it does not work from localhost.
 
 | Variable | Purpose |
 | --- | --- |

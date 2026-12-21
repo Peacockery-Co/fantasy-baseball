@@ -4,16 +4,12 @@ import { redirect } from "next/navigation";
 import { appOrigin } from "@/lib/app-origin";
 import { loadCurrentEspnLeague } from "@/lib/current-league";
 import { prisma } from "@/lib/db";
-import { swidMatchesOwners, readOwnerIds } from "@/lib/espn/owners";
-import { parseEspnCookiePair } from "@/lib/espn/sync-input";
 import { invitePath, issueInvite, normalizeEmail } from "@/lib/invites";
-import { clearManagerCredentials, saveManagerCredentials } from "@/lib/manager-store";
 import { inviteEmailConfigured, sendMagicLink } from "@/lib/send-magic-link";
 import {
   clearCommissionerSession,
   clearManagerSession,
   readCommissionerSignedIn,
-  readManagerId,
   setCommissionerSession,
 } from "@/lib/session";
 import { commissionerConfigured, commissionerPasswordMatches } from "@/lib/session-token";
@@ -27,11 +23,6 @@ export type InviteState = {
 };
 
 export type SignInRequestState = {
-  error: string | null;
-  notice: string | null;
-};
-
-export type CookieState = {
   error: string | null;
   notice: string | null;
 };
@@ -147,64 +138,4 @@ export async function requestSignInLinkAction(
 export async function managerSignOutAction(): Promise<void> {
   await clearManagerSession();
   redirect("/sign-in");
-}
-
-export async function saveManagerCookiesAction(
-  _previous: CookieState,
-  formData: FormData,
-): Promise<CookieState> {
-  const managerId = await readManagerId();
-  if (!managerId) redirect("/sign-in");
-
-  if (String(formData.get("intent") ?? "") === "clear") {
-    await clearManagerCredentials(managerId);
-    return { error: null, notice: "ESPN cookies removed. Pending trades stay hidden." };
-  }
-
-  const parsed = parseEspnCookiePair(
-    String(formData.get("espnS2") ?? ""),
-    String(formData.get("swid") ?? ""),
-  );
-  if (!parsed.ok) return { error: parsed.error, notice: null };
-
-  const manager = await prisma.manager.findUnique({
-    where: { id: managerId },
-    select: { espnLeagueId: true, espnTeamId: true },
-  });
-  if (!manager) redirect("/sign-in");
-
-  const league = await prisma.league.findFirst({
-    where: { espnLeagueId: manager.espnLeagueId, dataSource: "espn" },
-    orderBy: { season: "desc" },
-    select: {
-      teams: {
-        where: { espnTeamId: manager.espnTeamId },
-        select: { ownerIds: true },
-      },
-    },
-  });
-  const team = league?.teams[0];
-  if (!team) {
-    return { error: "Your team is not in the latest sync.", notice: null };
-  }
-  const ownerIds = readOwnerIds(team.ownerIds);
-  if (ownerIds.length === 0) {
-    return {
-      error: "Re-sync the league so owner ids are saved, then connect ESPN.",
-      notice: null,
-    };
-  }
-  if (!swidMatchesOwners(parsed.credentials.swid, ownerIds)) {
-    return { error: "Those ESPN cookies do not belong to this team.", notice: null };
-  }
-
-  try {
-    await saveManagerCredentials(managerId, parsed.credentials);
-  } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "ESPN cookies could not be saved.",
-      notice: null,
-    };
-  }
-  return { error: null, notice: "ESPN cookies saved. Pending trades load below." };
 }

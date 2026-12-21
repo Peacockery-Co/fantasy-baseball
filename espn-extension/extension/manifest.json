@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "FBA Trades",
+  "version": "1.0.0",
+  "description": "Sends trades you approve on fbanon.com to ESPN Fantasy, using your own ESPN login.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvlU2oJkGWp0FLFI2gbdSm6fALYIuk2tfk45pE3t5PxMyf9uTVHkuwFZ4P4qvv1FRDensqz21tFgo3Zv+nT4aLSnsutAzKIRQykduVeUw4QNoomy+KAyho7Y9kaEYrkiI8joedROKMnzLHx5ocFvyRbhjQQvbUYa5WdzVLpuMaOQTF3mltSUBNdItvDRoXX7jrf1QrzryIXxX6BKbtTYYkIOgQmzG1uBJJx7IHaqrC0hvkY3pOSfez6z/lyR8pHF+6gdzBrpu4drt8S3Hv8snd2jCm5GRidKllqJR2QGV0o6fsuNqG+rmyyUHWAYl32gIqIDOeMLodvR9Me9Rx+KKpQIDAQAB",
+  "minimum_chrome_version": "116",
+  "incognito": "split",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FBA Trades"
+  },
+  "permissions": [
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://fantasy.espn.com/*",
+    "https://lm-api-reads.fantasy.espn.com/*",
+    "https://lm-api-writes.fantasy.espn.com/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "https://fbanon.com/*",
+      "https://www.fbanon.com/*"
+    ]
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

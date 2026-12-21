@@ -4033,3 +4033,13 @@ table.board-list td .board-dot { margin-right: 6px; }
     @apply font-sans;
   }
 }
+.trade-desk { display: grid; gap: 12px; }
+.trade-picker { border: 0; margin: 0; padding: 0; min-width: 0; max-height: 320px; overflow-y: auto; }
+.trade-picker legend { font-size: 13px; font-weight: 650; margin-bottom: 6px; }
+.sync-form .trade-picker label { display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 4px 0; font-weight: 400; }
+.sync-form .trade-picker input { width: auto; min-height: 0; }
+
+.privacy { max-width: 720px; margin-inline: auto; padding: 20px; }
+.privacy h2 { font-size: 18px; margin: 20px 0 8px; }
+.privacy ul { padding-left: 20px; list-style: disc; }
+.privacy li + li { margin-top: 6px; }

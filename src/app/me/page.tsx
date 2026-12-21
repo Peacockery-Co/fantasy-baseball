@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { managerSignOutAction } from "@/app/manager-actions";
-import { EspnCookieForm } from "@/components/espn-cookie-form";
 import {
   LastMatchup,
   LineupBar,
@@ -10,12 +9,12 @@ import {
   TeamEligibility,
   TeamSchedule,
 } from "@/components/my-team-board";
-import { PendingTradeList } from "@/components/pending-trade-list";
 import { ResyncButton } from "@/components/resync-button";
 import { TeamTabs } from "@/components/team-tabs";
+import { TradeDesk } from "@/components/trade-desk";
 import { scoringTypeLabel } from "@/lib/espn/format";
 import { parseMissedSeasons } from "@/lib/league-page";
-import { loadManagerSeason, loadPendingTrades } from "@/lib/my-team";
+import { loadManagerSeason } from "@/lib/my-team";
 import {
   espnTeamUrl,
   groupRoster,
@@ -57,7 +56,7 @@ export default async function MyTeamPage({
   if (!season) redirect("/sign-in");
   const query = await searchParams;
   const missedSeasons = parseMissedSeasons(query.missed);
-  const { manager, league, team, hasCredentials } = season;
+  const { league, team } = season;
 
   if (!league || !team) {
     return (
@@ -115,15 +114,9 @@ export default async function MyTeamPage({
     scoringType: league.scoringType,
     teams: namedTeams,
   });
-  const trades = await loadPendingTrades({
-    managerId: manager.id,
-    espnLeagueId: league.espnLeagueId,
-    season: league.season,
-    espnTeamId: team.espnTeamId,
-    hasCredentials,
-  });
-  const playerNames = league.teams.flatMap((entry) => entry.rosterEntries);
   const sample = league.dataSource === "sample";
+  // Development only: point the trade screen at the extension's test league.
+  const testLeagueId = Number(process.env.FBA_TRADE_TEST_LEAGUE_ID) || null;
 
   return (
     <main className="page-container">
@@ -157,6 +150,19 @@ export default async function MyTeamPage({
         schedule={<TeamSchedule rows={schedule} />}
         eligibility={<TeamEligibility players={[...groups.batters, ...groups.pitchers]} />}
       />
+      {sample ? null : (
+        <section className="panel" id="trades" aria-labelledby="mt-trades-title">
+          <header className="panel-header">
+            <h2 id="mt-trades-title">Trades</h2>
+          </header>
+          <div className="mt-settings-body">
+            <TradeDesk
+              leagueId={testLeagueId ?? league.espnLeagueId}
+              expectedTeamId={testLeagueId === null ? team.espnTeamId : null}
+            />
+          </div>
+        </section>
+      )}
       <section className="panel" id="team-settings" aria-labelledby="mt-settings-title">
         <header className="panel-header">
           <h2 id="mt-settings-title">Team settings</h2>
@@ -170,27 +176,6 @@ export default async function MyTeamPage({
           ) : (
             <ResyncButton leagueId={league.id} />
           )}
-          <div>
-            <h3>Pending trades</h3>
-            <p className="league-meta">Live proposals that involve your team. Nothing here is sent to ESPN.</p>
-            {trades.state === "ready" ? (
-              <PendingTradeList
-                trades={trades.trades}
-                teamId={team.espnTeamId}
-                teamNames={league.teams}
-                playerNames={playerNames}
-              />
-            ) : null}
-            {trades.state === "error" ? (
-              <p className="form-error" role="alert">
-                {trades.message}
-              </p>
-            ) : null}
-            {trades.state === "absent" ? (
-              <p className="empty-copy">Save your ESPN cookies to load pending trades.</p>
-            ) : null}
-            <EspnCookieForm connected={hasCredentials} />
-          </div>
           <form action={managerSignOutAction}>
             <button className="button-quiet" type="submit">
               Sign out
