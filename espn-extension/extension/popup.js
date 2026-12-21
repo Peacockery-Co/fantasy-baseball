@@ -3,7 +3,7 @@ import { TradeError, getStatus } from './espn.js';
 
 const el = document.getElementById('status');
 try {
-  const { teamName } = await getStatus(LEAGUES[0].leagueId);
+  const { teamName } = await getStatus(LEAGUES.at(-1).leagueId);
   el.textContent = `Connected to ESPN as ${teamName}.`;
   el.className = 'good';
 } catch (err) {

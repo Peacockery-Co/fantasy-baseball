@@ -21,15 +21,8 @@ const LINKS: {
   { href: "/drafts", label: "Drafts", paths: ["/drafts"] },
 ];
 
-export function SiteNav({ managerSignedIn = false }: { managerSignedIn?: boolean }) {
+export function SiteNav() {
   const pathname = usePathname();
-  const account = managerSignedIn
-    ? { href: "/me#team-settings", label: "Account", paths: [] as string[] }
-    : { href: "/sign-in", label: "Sign in", paths: ["/sign-in"] };
-  const accountCurrent = account.paths.some(
-    (path) => pathname === path || pathname.startsWith(`${path}/`),
-  );
-
   return (
     <nav className="site-nav" aria-label="Site">
       {LINKS.map((link) => {
@@ -42,17 +35,6 @@ export function SiteNav({ managerSignedIn = false }: { managerSignedIn?: boolean
           </Link>
         );
       })}
-      <Link
-        className="nav-account"
-        href={account.href}
-        aria-label={account.label}
-        aria-current={accountCurrent ? "page" : undefined}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="3.25" />
-          <path d="M5.5 19.25c1.15-3.05 3.45-4.5 6.5-4.5s5.35 1.45 6.5 4.5" />
-        </svg>
-      </Link>
     </nav>
   );
 }

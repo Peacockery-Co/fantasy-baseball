@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { commissionerSignInAction, type FormState } from "@/app/manager-actions";
+import { commissionerSignInAction, type FormState } from "@/app/commissioner-actions";
 
 const initialState: FormState = { error: null };
 

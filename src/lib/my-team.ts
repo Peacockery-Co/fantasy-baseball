@@ -1,16 +1,9 @@
 import { prisma } from "./db";
-import { readOwnerIds } from "./espn/owners";
 import { readScoringItems } from "./league-store";
 
-export async function loadManagerSeason(managerId: string) {
-  const manager = await prisma.manager.findUnique({
-    where: { id: managerId },
-    select: { id: true, email: true, espnLeagueId: true, espnTeamId: true },
-  });
-  if (!manager) return null;
-
+export async function loadTeamSeason(espnLeagueId: number, espnTeamId: number | null) {
   const league = await prisma.league.findFirst({
-    where: { espnLeagueId: manager.espnLeagueId, dataSource: "espn" },
+    where: { espnLeagueId, dataSource: "espn" },
     orderBy: { season: "desc" },
     include: {
       teams: {
@@ -21,15 +14,10 @@ export async function loadManagerSeason(managerId: string) {
     },
   });
 
-  const team = league?.teams.find((entry) => entry.espnTeamId === manager.espnTeamId) ?? null;
+  const team = league?.teams.find((entry) => entry.espnTeamId === espnTeamId) ?? null;
   return {
-    manager,
     league,
     team,
     scoringItems: readScoringItems(league?.scoringItems),
   };
-}
-
-export function ownerIdsForTeam(ownerIds: unknown): string[] {
-  return readOwnerIds(ownerIds);
 }

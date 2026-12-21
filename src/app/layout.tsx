@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Bebas_Neue, Geist, Roboto } from "next/font/google";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-import { readManagerId } from "@/lib/session";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +35,6 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const managerSignedIn = (await readManagerId()) !== null;
   return (
     <html lang="en" className={cn(display.variable, sans.variable, heading.variable, "font-sans")}>
       <body>
@@ -48,7 +46,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <Link className="logo-link" href="/" aria-label="FBA">
               <img src="/fba-logo.png" alt="" width={299} height={93} />
             </Link>
-            <SiteNav managerSignedIn={managerSignedIn} />
+            <SiteNav />
           </div>
         </header>
         <div id="content">{children}</div>

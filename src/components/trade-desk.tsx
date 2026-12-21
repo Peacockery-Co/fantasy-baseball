@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
   getTradeLeague,
@@ -9,6 +10,7 @@ import {
   type TradeLeague,
   type TradeRequest,
 } from "@/lib/fba-trades";
+import { rememberTeam } from "@/lib/team-choice";
 
 const INSTALL_URL = process.env.NEXT_PUBLIC_FBA_EXTENSION_URL;
 
@@ -37,6 +39,7 @@ export function TradeDesk({ leagueId, expectedTeamId }: { leagueId: number; expe
   const [load, setLoad] = useState<Load>({ state: "loading" });
   const [notice, setNotice] = useState<Notice | null>(null);
   const [busy, setBusy] = useState(false);
+  const router = useRouter();
 
   const refresh = useCallback(async () => {
     const result = await getTradeLeague(leagueId);
@@ -90,14 +93,27 @@ export function TradeDesk({ leagueId, expectedTeamId }: { leagueId: number; expe
   }
 
   const { league } = load;
+  if (!league.trading) return <p className="empty-copy">Trading from this site is not turned on for this league yet.</p>;
   if (expectedTeamId !== null && league.teamId !== expectedTeamId) {
     const other = league.teams.find((team) => team.id === league.teamId)?.name ?? "another team";
     return (
       <div className="trade-desk">
-        <p className="form-error" role="alert">
-          This browser is signed in to ESPN as the owner of {other}. Sign in to ESPN with your own account to trade.
+        <p className="empty-copy">
+          Your ESPN login owns {other}. Trades are available on your own team’s page.
         </p>
-        <div className="button-row">{retry}</div>
+        <div className="button-row">
+          <button
+            className="sync-button"
+            type="button"
+            onClick={() => {
+              rememberTeam(league.teamId);
+              router.refresh();
+            }}
+          >
+            Show my team
+          </button>
+          {retry}
+        </div>
       </div>
     );
   }

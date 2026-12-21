@@ -41,9 +41,9 @@ function MyTeam({ board }: { board: HomeBoard }) {
       </div>
       {team.state === "guest" ? (
         <div className="dash-my-copy">
-          <p>Sign in to pin your team, record, and roster here.</p>
-          <Link className="history-link" href="/sign-in">
-            Sign in →
+          <p>Connect to ESPN to pin your record and roster here.</p>
+          <Link className="history-link" href="/me">
+            Connect →
           </Link>
         </div>
       ) : team.state === "missing" ? (

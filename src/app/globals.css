@@ -176,27 +176,7 @@ a:hover { text-decoration: underline; }
   text-decoration: none;
 }
 
-.site-nav a.nav-account {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  color: var(--foreground);
-  line-height: 0;
-}
 
-.site-nav a.nav-account svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 .site-nav a:hover { color: var(--brand); text-decoration: none; }
 
@@ -4043,3 +4023,7 @@ table.board-list td .board-dot { margin-right: 6px; }
 .privacy h2 { font-size: 18px; margin: 20px 0 8px; }
 .privacy ul { padding-left: 20px; list-style: disc; }
 .privacy li + li { margin-top: 6px; }
+
+.connect-panel { max-width: 640px; margin-inline: auto; padding: 24px; }
+.connect-steps { margin: 16px 0; padding-left: 20px; list-style: decimal; }
+.connect-steps li + li { margin-top: 8px; }

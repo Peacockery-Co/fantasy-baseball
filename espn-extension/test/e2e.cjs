@@ -39,6 +39,8 @@ https.createServer({key:fs.readFileSync('k.pem'),cert:fs.readFileSync('c.pem')},
  [r]=await trade(prop,g=>{moved=true;return go(g)});ok('roster change caught',r.code==='ROSTER_CHANGED',r);moved=false;
  r=await ask({type:'trade',trade:{...prop,leagueId:1}});ok('other league blocked',r.code==='LEAGUE_NOT_ALLOWED',r);
  r=await ask({type:'trade',trade:{...prop,leagueId:L,send:['x']}});ok('bad input blocked',r.code==='BAD_REQUEST',r);
+ r=await ask({type:'trade',trade:{...prop,leagueId:18245}});ok('trading is off for the FBA league',r.code==='TRADING_OFF',r);
+ r=await ask({type:'status',leagueId:18245});ok('FBA league can sign in',r.teamId===1,r);
  ok('none of those reached ESPN',writes.length===n,writes.length-n);
  reject=true;[r]=await trade(prop,go);ok('ESPN rejection shown',r.code==='ESPN_REJECTED'&&/deadline/.test(r.message),r);reject=false;
  [r]=await trade(prop,async g=>{await g.waitForTimeout(40000);await go(g)});ok('still works after 40s wait',r.ok,r);

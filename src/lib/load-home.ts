@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { cache } from "react";
 import { prisma } from "./db";
 import { scoringTypeLabel } from "./espn/format";
@@ -14,7 +15,7 @@ import {
 } from "./home-board";
 import { loadDirectory } from "./load-directory";
 import { formatSynced } from "./present";
-import { readManagerId } from "./session";
+import { TEAM_COOKIE, parseTeamChoice } from "./team-choice";
 
 export const loadHome = cache(async (): Promise<HomeBoard | null> => {
   const directory = await loadDirectory();
@@ -67,13 +68,7 @@ export const loadHome = cache(async (): Promise<HomeBoard | null> => {
     },
   });
 
-  const managerId = await readManagerId();
-  const manager = managerId
-    ? await prisma.manager.findUnique({
-        where: { id: managerId },
-        select: { espnLeagueId: true, espnTeamId: true },
-      })
-    : null;
+  const choice = parseTeamChoice((await cookies()).get(TEAM_COOKIE)?.value);
 
   const standings = currentStandings(league.teams, league.scoringType, league.id);
 
@@ -88,11 +83,7 @@ export const loadHome = cache(async (): Promise<HomeBoard | null> => {
     visibility: league.isPublic ? "Public" : "Private",
     syncedLabel: formatSynced(league.syncedAt),
     weekLabel: weekTitle(league.currentMatchupPeriod, matchups),
-    myTeam: myTeamCard({
-      manager,
-      leagueEspnId: league.espnLeagueId,
-      teams: standings,
-    }),
+    myTeam: myTeamCard({ espnTeamId: choice, teams: standings }),
     matchups: weekMatchups(matchups, league.teams, league.scoringType, league.id),
     standings,
     standingsKind: standingsKind(league.scoringType),

@@ -13,6 +13,7 @@ export type OpenTrade = {
 };
 export type TradeLeague = {
   ok: true;
+  trading: boolean;
   leagueName: string;
   teamId: number;
   teams: { id: number; name: string; players: TradePlayer[] }[];

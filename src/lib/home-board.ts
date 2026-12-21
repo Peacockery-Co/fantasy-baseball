@@ -317,14 +317,9 @@ export function careerLeaders(entries: DirectoryEntry[], season: number): Leader
   };
 }
 
-export function myTeamCard(input: {
-  manager: { espnLeagueId: number; espnTeamId: number } | null;
-  leagueEspnId: number;
-  teams: BoardTeam[];
-}): MyTeamCard {
-  if (!input.manager) return { state: "guest" };
-  if (input.manager.espnLeagueId !== input.leagueEspnId) return { state: "missing" };
-  const team = input.teams.find((entry) => entry.espnTeamId === input.manager?.espnTeamId);
+export function myTeamCard(input: { espnTeamId: number | null; teams: BoardTeam[] }): MyTeamCard {
+  if (input.espnTeamId === null) return { state: "guest" };
+  const team = input.teams.find((entry) => entry.espnTeamId === input.espnTeamId);
   if (!team) return { state: "missing" };
   return {
     state: "ready",

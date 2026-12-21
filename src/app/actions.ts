@@ -7,6 +7,7 @@ import { parseSyncInput } from "@/lib/espn/sync-input";
 import type { EspnLeagueCredentials } from "@/lib/espn/types";
 import { prisma } from "@/lib/db";
 import { persistParsedLeague, readStoredCredentials } from "@/lib/league-store";
+import { readCommissionerSignedIn } from "@/lib/session";
 import { syncLeagueHistory, type SyncHistoryResult } from "@/lib/sync-league-history";
 
 export type ActionState = { error: string | null };
@@ -50,14 +51,14 @@ async function credentialsForLeague(
   return null;
 }
 
-function redirectToNewest(result: SyncHistoryResult, destination: "scoreboard" | "me"): never {
+function redirectToNewest(result: SyncHistoryResult, destination: "scoreboard" | "commissioner"): never {
   const newest = result.saved[0];
   if (!newest) {
     throw new Error("No seasons were saved.");
   }
   const missed = result.missed.map((row) => row.season).join(",");
-  if (destination === "me") {
-    redirect(missed ? `/me?missed=${missed}` : "/me");
+  if (destination === "commissioner") {
+    redirect(missed ? `/commissioner?missed=${missed}` : "/commissioner");
   }
   redirect(
     missed
@@ -108,6 +109,8 @@ export async function resyncLeagueAction(
   _previous: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
+  // It uses the stored ESPN cookies, so only the commissioner may run it.
+  if (!(await readCommissionerSignedIn())) redirect("/commissioner");
   const id = String(formData.get("leagueId") ?? "");
   const league = await prisma.league.findUnique({
     where: { id },
@@ -142,5 +145,5 @@ export async function resyncLeagueAction(
     return { error: safeError(error) };
   }
 
-  redirectToNewest(result, "me");
+  redirectToNewest(result, "commissioner");
 }

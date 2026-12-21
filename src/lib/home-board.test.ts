@@ -231,12 +231,12 @@ describe("careerLeaders", () => {
 describe("myTeamCard", () => {
   const teams = currentStandings([team({ espnTeamId: 7, name: "Clan", wins: 9, ownerName: "Richard" })], "H2H_CATEGORY", "lg");
 
-  it("asks a guest to sign in", () => {
-    expect(myTeamCard({ manager: null, leagueEspnId: 42, teams })).toEqual({ state: "guest" });
+  it("asks for a team when none is chosen", () => {
+    expect(myTeamCard({ espnTeamId: null, teams })).toEqual({ state: "guest" });
   });
 
-  it("uses the signed-in team in this league", () => {
-    expect(myTeamCard({ manager: { espnLeagueId: 42, espnTeamId: 7 }, leagueEspnId: 42, teams })).toMatchObject({
+  it("uses the chosen team", () => {
+    expect(myTeamCard({ espnTeamId: 7, teams })).toMatchObject({
       state: "ready",
       name: "Clan",
       ownerName: "Richard",
@@ -245,6 +245,6 @@ describe("myTeamCard", () => {
   });
 
   it("reports a team that is not in the latest sync", () => {
-    expect(myTeamCard({ manager: { espnLeagueId: 42, espnTeamId: 8 }, leagueEspnId: 42, teams }).state).toBe("missing");
+    expect(myTeamCard({ espnTeamId: 8, teams }).state).toBe("missing");
   });
 });

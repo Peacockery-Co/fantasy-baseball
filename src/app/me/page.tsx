@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { managerSignOutAction } from "@/app/manager-actions";
+import { cookies } from "next/headers";
+import { EspnConnect } from "@/components/espn-connect";
 import {
   LastMatchup,
   LineupBar,
@@ -9,12 +9,11 @@ import {
   TeamEligibility,
   TeamSchedule,
 } from "@/components/my-team-board";
-import { ResyncButton } from "@/components/resync-button";
 import { TeamTabs } from "@/components/team-tabs";
 import { TradeDesk } from "@/components/trade-desk";
+import { loadCurrentEspnLeague } from "@/lib/current-league";
 import { scoringTypeLabel } from "@/lib/espn/format";
-import { parseMissedSeasons } from "@/lib/league-page";
-import { loadManagerSeason } from "@/lib/my-team";
+import { loadTeamSeason } from "@/lib/my-team";
 import {
   espnTeamUrl,
   groupRoster,
@@ -28,52 +27,42 @@ import {
   type RosterPlayer,
 } from "@/lib/my-team-view";
 import { formatRecord, formatSynced, numericMap, teamNameAbbrev } from "@/lib/present";
-import { readManagerId } from "@/lib/session";
+import { TEAM_COOKIE, parseTeamChoice } from "@/lib/team-choice";
 import { ordinal } from "@/lib/team-directory";
 
 export const metadata: Metadata = {
   title: "My Team",
 };
 
-function MissedNotice({ seasons }: { seasons: number[] }) {
-  if (seasons.length === 0) return null;
-  return (
-    <p className="sample-banner" role="status">
-      ESPN did not return {seasons.join(", ")}. Seasons already saved were kept.
-    </p>
-  );
-}
+export default async function MyTeamPage() {
+  const current = await loadCurrentEspnLeague();
+  if (!current) {
+    return (
+      <main className="page-container">
+        <div className="page-container-inner">
+          <section className="panel">
+            <h1>My Team</h1>
+            <p className="lede">No league has been synced from ESPN yet.</p>
+          </section>
+        </div>
+      </main>
+    );
+  }
 
-export default async function MyTeamPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ missed?: string }>;
-}) {
-  const managerId = await readManagerId();
-  if (!managerId) redirect("/sign-in");
-
-  const season = await loadManagerSeason(managerId);
-  if (!season) redirect("/sign-in");
-  const query = await searchParams;
-  const missedSeasons = parseMissedSeasons(query.missed);
-  const { league, team } = season;
+  const choice = parseTeamChoice((await cookies()).get(TEAM_COOKIE)?.value);
+  // Development only: point the trade screen at the extension's test league.
+  const testLeagueId = Number(process.env.FBA_TRADE_TEST_LEAGUE_ID) || null;
+  const season = choice === null ? null : await loadTeamSeason(current.espnLeagueId, choice);
+  const league = season?.league;
+  const team = season?.team;
 
   if (!league || !team) {
     return (
       <main className="page-container">
         <div className="page-container-inner">
-          <MissedNotice seasons={missedSeasons} />
-          <section className="panel">
-          <h1>My Team</h1>
-          <p className="lede">
-            Your team is not in the latest sync. Ask the commissioner to re-sync the league, or to
-            send a new invite if you changed teams.
-          </p>
-          <form action={managerSignOutAction}>
-            <button className="button-quiet" type="submit">
-              Sign out
-            </button>
-          </form>
+          <section className="panel connect-panel">
+            <h1>Connect to ESPN</h1>
+            <EspnConnect leagueId={testLeagueId ?? current.espnLeagueId} />
           </section>
         </div>
       </main>
@@ -114,14 +103,10 @@ export default async function MyTeamPage({
     scoringType: league.scoringType,
     teams: namedTeams,
   });
-  const sample = league.dataSource === "sample";
-  // Development only: point the trade screen at the extension's test league.
-  const testLeagueId = Number(process.env.FBA_TRADE_TEST_LEAGUE_ID) || null;
 
   return (
     <main className="page-container">
       <div className="page-container-inner">
-        <MissedNotice seasons={missedSeasons} />
       <div className="mt-shell">
         <MyTeamHeader
           teamId={team.espnTeamId}
@@ -150,37 +135,19 @@ export default async function MyTeamPage({
         schedule={<TeamSchedule rows={schedule} />}
         eligibility={<TeamEligibility players={[...groups.batters, ...groups.pitchers]} />}
       />
-      {sample ? null : (
-        <section className="panel" id="trades" aria-labelledby="mt-trades-title">
-          <header className="panel-header">
-            <h2 id="mt-trades-title">Trades</h2>
-          </header>
-          <div className="mt-settings-body">
-            <TradeDesk
-              leagueId={testLeagueId ?? league.espnLeagueId}
-              expectedTeamId={testLeagueId === null ? team.espnTeamId : null}
-            />
-          </div>
-        </section>
-      )}
-      <section className="panel" id="team-settings" aria-labelledby="mt-settings-title">
+      <section className="panel" id="trades" aria-labelledby="mt-trades-title">
         <header className="panel-header">
-          <h2 id="mt-settings-title">Team settings</h2>
+          <h2 id="mt-trades-title">Trades</h2>
           <p>
             {league.season} · {scoringTypeLabel(league.scoringType)} · Synced {formatSynced(league.syncedAt)}
           </p>
         </header>
         <div className="mt-settings-body">
-          {sample ? (
-            <p className="sample-note">Sample leagues are not fetched from ESPN.</p>
-          ) : (
-            <ResyncButton leagueId={league.id} />
-          )}
-          <form action={managerSignOutAction}>
-            <button className="button-quiet" type="submit">
-              Sign out
-            </button>
-          </form>
+          <TradeDesk
+            key={team.espnTeamId}
+            leagueId={testLeagueId ?? league.espnLeagueId}
+            expectedTeamId={testLeagueId === null ? team.espnTeamId : null}
+          />
         </div>
       </section>
       </div>

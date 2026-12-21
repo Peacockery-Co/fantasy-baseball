@@ -58,8 +58,8 @@ export function MyTeamHeader({
         </p>
         {waiver ? <p className="mt-links">{waiver}</p> : null}
       </div>
-      <a className="mt-settings" href="#team-settings">
-        Team settings
+      <a className="mt-settings" href="#trades">
+        Trades
       </a>
     </header>
   );

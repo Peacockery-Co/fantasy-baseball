@@ -2,9 +2,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { decodeEncryptionKey } from "./espn/credentials";
 
 export const COMMISSIONER_COOKIE = "fba_commissioner";
-export const MANAGER_COOKIE = "fba_manager";
 export const COMMISSIONER_MAX_AGE = 60 * 60 * 12;
-export const MANAGER_MAX_AGE = 60 * 60 * 24 * 30;
 
 export function commissionerConfigured(): boolean {
   return Boolean(process.env.COMMISSIONER_PASSWORD?.trim());
@@ -60,11 +58,6 @@ export function commissionerSessionToken(now = Date.now()): string {
   return sign(`c.${exp}`);
 }
 
-export function managerSessionToken(managerId: string, now = Date.now()): string {
-  const exp = now + MANAGER_MAX_AGE * 1000;
-  return sign(`m.${managerId}.${exp}`);
-}
-
 export function readCommissionerSession(token: string | undefined, now = Date.now()): boolean {
   if (!token) return false;
   const payload = verify(token);
@@ -73,21 +66,6 @@ export function readCommissionerSession(token: string | undefined, now = Date.no
   if (kind !== "c") return false;
   const exp = Number(expRaw);
   return Number.isFinite(exp) && exp >= now;
-}
-
-export function readManagerSession(token: string | undefined, now = Date.now()): string | null {
-  if (!token) return null;
-  return readManagerPayload(token, now);
-}
-
-function readManagerPayload(token: string, now: number): string | null {
-  const payload = verify(token);
-  if (!payload) return null;
-  const [kind, id, expRaw] = payload.split(".");
-  if (kind !== "m" || !id) return null;
-  const exp = Number(expRaw);
-  if (!Number.isFinite(exp) || exp < now) return null;
-  return id;
 }
 
 export function sessionCookieOptions(maxAge: number) {

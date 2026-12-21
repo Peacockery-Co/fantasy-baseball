@@ -23,7 +23,7 @@ export function parseRequest(raw) {
   const bad = (msg) => { throw new TradeError('BAD_REQUEST', msg); };
   if (!raw || typeof raw !== 'object') bad('Missing request.');
   const { action, leagueId } = raw;
-  findLeague(leagueId);
+  if (!findLeague(leagueId).trading) throw new TradeError('TRADING_OFF', "Trading isn't turned on for this league yet.");
   if (action === 'propose') {
     const { withTeamId, send, receive, comment = '', expiresInDays = 2 } = raw;
     const list = (v) => Array.isArray(v) && v.length > 0 && v.length <= 15 && v.every(isId) && new Set(v).size === v.length;
@@ -178,7 +178,7 @@ export async function getStatus(leagueId) {
 // Offers are private to the two teams, so they are read with the member's own login.
 // Never includes the SWID or owner IDs.
 export async function getLeague(leagueId) {
-  const { data, myTeam } = await loadLeague(leagueId);
+  const { config, data, myTeam } = await loadLeague(leagueId);
   const teams = data.teams.map((t) => ({
     id: t.id,
     name: t.name,
@@ -199,5 +199,5 @@ export async function getLeague(leagueId) {
       expirationDate: t.expirationDate ?? null,
       items: items.map((i) => ({ playerId: i.playerId, fromTeamId: i.fromTeamId, toTeamId: i.toTeamId })),
     }));
-  return { leagueName: data.settings?.name || 'ESPN league', teamId: myTeam.id, teams, trades };
+  return { trading: config.trading, leagueName: data.settings?.name || 'ESPN league', teamId: myTeam.id, teams, trades };
 }

@@ -44,7 +44,7 @@ export default function PrivacyPage() {
               League history read from ESPN: team and owner names, ESPN owner IDs, rosters, scores, standings, drafts
               and trades.
             </li>
-            <li>Your email address, if the commissioner invites you to sign in.</li>
+            <li>Your email address, if you were invited to sign in before invites were removed.</li>
             <li>
               The ESPN cookies the commissioner provides to sync the league. They are stored encrypted and used to read
               league data.
@@ -54,15 +54,15 @@ export default function PrivacyPage() {
               longer used. You can ask for it to be deleted.
             </li>
             <li>
-              A sign-in cookie that lasts up to 30 days (12 hours for the commissioner). Draft board display choices are
-              saved in your browser.
+              A cookie that remembers which team your ESPN login owns, for up to a year. The commissioner also gets a sign-in
+              cookie for 12 hours. Draft board display choices are saved in your browser.
             </li>
           </ul>
 
           <h2>Sharing</h2>
           <p>
             We do not sell your information or use it for advertising or credit decisions. It is handled by the services
-            that run the site (hosting, database and sign-in email) and by ESPN when you use ESPN features. League
+            that run the site (hosting and database) and by ESPN when you use ESPN features. League
             information such as team names, owner names and results is shown on the site.
           </p>
           <p>

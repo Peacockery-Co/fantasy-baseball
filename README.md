@@ -66,21 +66,19 @@ Those cookies are a live ESPN session for the whole account, not a token scoped 
 
 Public leagues sync with the league ID and season only.
 
-## Manager sign-in
+## My team and the commissioner
 
-Managers do not use an ESPN password. A commissioner signs in at `/commissioner` with `COMMISSIONER_PASSWORD`, picks a team from the current season, and creates a one-time link for that manager's email. The link lasts 7 days. Opening it sets a session cookie for about 30 days and opens **My team**.
+There are no manager accounts. **My team** asks people to add the FBA Trades extension and sign in to ESPN; the browser then remembers their team. That only controls what is shown. ESPN decides who can trade.
 
-My team shows the newest stored season: record, category ranks from the last sync, the current matchup, and the roster. Public standings, the scoreboard, and the archive stay available without a session.
+The commissioner signs in at `/commissioner` with `COMMISSIONER_PASSWORD` to re-sync the league and set up the draft.
 
 Managers trade from My team through the FBA Trades Chrome extension in `espn-extension/`, which uses their own ESPN login. The site never asks them for cookies. Every trade is approved in the extension before it is sent. `NEXT_PUBLIC_FBA_EXTENSION_ID` and `NEXT_PUBLIC_FBA_EXTENSION_URL` point at the Chrome Web Store copy. The extension only accepts messages from fbanon.com, so it does not work from localhost.
 
 | Variable | Purpose |
 | --- | --- |
-| `COMMISSIONER_PASSWORD` | Unlocks the invite page. |
-| `RESEND_API_KEY` and `INVITE_FROM` | Optional. When both are set, the link is emailed. The commissioner page still shows the link. |
-| `APP_ORIGIN` | Optional public origin used in emailed links. |
+| `COMMISSIONER_PASSWORD` | Unlocks the commissioner page. |
 
-`CREDENTIALS_ENCRYPTION_KEY` also signs the commissioner and manager session cookies.
+`CREDENTIALS_ENCRYPTION_KEY` also signs the commissioner session cookie.
 
 The reader calls `https://lm-api-reads.fantasy.espn.com/apis/v3/games/flb/seasons/{season}/segments/0/leagues/{leagueId}` with views `mSettings`, `mTeam`, `mRoster`, `mStandings`, `mMatchupScore`, and `mBoxscore`. On the public leagues checked for this app, `mBoxscore` is what fills `scoreByStat` for every matchup; `mMatchupScore` alone returns winners and point totals without the category lines. If the combined response has no category lines, the client makes one follow-up `mBoxscore` read and merges it. Points leagues use `totalPoints` and `pointsByScoringPeriod`.
 

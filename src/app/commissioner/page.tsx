@@ -1,24 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommissionerSignIn } from "@/components/commissioner-sign-in";
-import { InviteForm } from "@/components/invite-form";
-import { commissionerSignOutAction } from "@/app/manager-actions";
+import { ResyncButton } from "@/components/resync-button";
+import { commissionerSignOutAction } from "@/app/commissioner-actions";
 import { loadCurrentEspnLeague } from "@/lib/current-league";
 import { readCommissionerSignedIn } from "@/lib/session";
+import { parseMissedSeasons } from "@/lib/league-page";
 import { commissionerConfigured, sessionSigningReady } from "@/lib/session-token";
 
 export const metadata: Metadata = {
-  title: "Invite managers",
+  title: "Commissioner",
 };
 
-export default async function CommissionerPage() {
+export default async function CommissionerPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ missed?: string }>;
+}) {
   if (!commissionerConfigured()) {
     return (
       <main className="page-container">
         <div className="page-container-inner">
           <section className="hero">
-            <p className="kicker">Commissioner</p>
-            <h1>Invite managers</h1>
+                        <h1>Commissioner</h1>
             <p className="lede">
               Commissioner sign-in is not configured. Set <code>COMMISSIONER_PASSWORD</code> in the
               environment, then reload this page.
@@ -35,10 +39,9 @@ export default async function CommissionerPage() {
       <main className="page-container">
         <div className="page-container-inner">
           <section className="hero">
-            <p className="kicker">Commissioner</p>
-            <h1>Invite managers</h1>
+                        <h1>Commissioner</h1>
             <p className="lede">
-              Sign in to send a manager to their team. This password belongs to this site, not to ESPN.
+              Sign in to manage the league. This password belongs to this site, not to ESPN.
             </p>
             {sessionSigningReady() ? null : (
               <p className="form-error" role="alert">
@@ -54,6 +57,7 @@ export default async function CommissionerPage() {
   }
 
   const league = await loadCurrentEspnLeague();
+  const missed = parseMissedSeasons((await searchParams).missed);
 
   return (
     <main className="page-container">
@@ -61,8 +65,7 @@ export default async function CommissionerPage() {
         <section className="hero">
         <div className="league-heading">
           <div>
-            <p className="kicker">Commissioner</p>
-            <h1>Invite managers</h1>
+                        <h1>Commissioner</h1>
           </div>
           <form action={commissionerSignOutAction}>
             <button className="button-quiet" type="submit">
@@ -70,18 +73,23 @@ export default async function CommissionerPage() {
             </button>
           </form>
         </div>
+        {missed.length > 0 ? (
+          <p className="sample-banner" role="status">
+            ESPN did not return {missed.join(", ")}. Seasons already saved were kept.
+          </p>
+        ) : null}
         {league ? (
           <>
             <p className="lede">
-              {league.name}, {league.season}. The manager lands on this season&apos;s team.
+              {league.name}, {league.season}.
             </p>
             <p className="teams-links">
               <Link href="/drafts/2027/setup">2027 draft setup</Link>
             </p>
-            <InviteForm teams={league.teams} />
+            <ResyncButton leagueId={league.id} />
           </>
         ) : (
-          <p className="lede">Sync a league before inviting managers. Sample leagues cannot be invited.</p>
+          <p className="lede">No league has been synced from ESPN yet.</p>
         )}
       </section>
       </div>
