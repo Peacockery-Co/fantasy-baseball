@@ -1808,6 +1808,30 @@ table.career-grid td.cat-start { box-shadow: inset 1px 0 0 var(--border); }
 table.grid { display: table; width: 100%; border-collapse: collapse; font-size: 13px; }
 table.grid th, table.grid td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
 table.grid td.wrap, table.grid th.wrap { white-space: normal; }
+table.record-grid {
+  table-layout: fixed;
+  min-width: 52rem;
+}
+
+table.record-grid.has-player { min-width: 68rem; }
+
+table.record-grid col.col-record { width: 22%; }
+table.record-grid col.col-mark { width: 12%; }
+table.record-grid col.col-season { width: 12%; }
+table.record-grid col.col-manager { width: 20%; }
+
+table.record-grid.has-player col.col-record { width: 18%; }
+table.record-grid.has-player col.col-mark { width: 9%; }
+table.record-grid.has-player col.col-player { width: 24%; }
+table.record-grid.has-player col.col-season { width: 9%; }
+table.record-grid.has-player col.col-manager { width: 15%; }
+
+table.record-grid.has-when col.col-record { width: 20%; }
+table.record-grid.has-when col.col-mark { width: 10%; }
+table.record-grid.has-when col.col-season { width: 10%; }
+table.record-grid.has-when col.col-when { width: 12%; }
+table.record-grid.has-when col.col-manager { width: 18%; }
+
 table.record-grid tbody td, table.record-grid tbody th { vertical-align: top; }
 table.record-grid .num { font-variant-numeric: tabular-nums; }
 table.archive-grid .team-cell { white-space: normal; }
@@ -3890,6 +3914,35 @@ table.board-list td .board-dot { margin-right: 6px; }
   --medal-neutral: oklch(0.4 0.01 260);
   --board-foam: #241e1a;
   --board-marker: #e07a5f;
+}
+
+.setup-stack { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.setup-order, .setup-checks, .setup-keepers { list-style: none; margin: 0; padding: 0; }
+.setup-order { display: flex; flex-direction: column; gap: 8px; }
+.setup-order li, .setup-keeper, .setup-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+.setup-order li span:first-child { min-width: 8rem; font-weight: 650; }
+.setup-checks li { padding: 4px 0; }
+.setup-checks li[data-ready="true"] { color: var(--success); }
+.setup-checks li[data-ready="false"] { color: var(--warning); }
+.setup-player form, .setup-inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.setup-player select, .setup-player input { width: auto; }
+.setup-table { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.setup-stack textarea {
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  padding: 9px 10px;
+  font: inherit;
+  background: var(--card);
+  color: var(--ink);
 }
 
 @theme inline {

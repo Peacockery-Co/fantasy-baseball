@@ -8,14 +8,14 @@ datasource db {
 }
 
 model League {
-  id                   String     @id @default(cuid())
+  id                   String    @id @default(cuid())
   espnLeagueId         Int
   season               Int
   name                 String
   scoringType          String
   isPublic             Boolean
   size                 Int
-  dataSource           String     @default("espn")
+  dataSource           String    @default("espn")
   currentMatchupPeriod Int
   latestScoringPeriod  Int
   scoringPeriodId      Int
@@ -23,9 +23,9 @@ model League {
   scoringItems         Json
   divisions            Json
   credentialPayload    String?
-  syncedAt             DateTime   @default(now())
-  createdAt            DateTime   @default(now())
-  updatedAt            DateTime   @updatedAt
+  syncedAt             DateTime  @default(now())
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
   teams                Team[]
   matchups             Matchup[]
 
@@ -111,13 +111,15 @@ model Matchup {
 }
 
 model Manager {
-  id                String   @id @default(cuid())
-  email             String   @unique
+  id                String         @id @default(cuid())
+  email             String         @unique
   espnLeagueId      Int
   espnTeamId        Int
   credentialPayload String?
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  draftManagers     DraftManager[]
+  draftRoles        DraftRole[]
 }
 
 model ManagerInvite {
@@ -131,4 +133,147 @@ model ManagerInvite {
   createdAt    DateTime  @default(now())
 
   @@index([email])
+}
+
+/// Board identity for a league manager. Distinct from a signed-in Manager account.
+model DraftManager {
+  id            String          @id @default(cuid())
+  name          String          @unique
+  espnTeamId    Int?
+  managerId     String?
+  manager       Manager?        @relation(fields: [managerId], references: [id], onDelete: SetNull)
+  orderSlots    DraftOrder[]
+  originalSlots DraftSlot[]     @relation("OriginalSlotOwner")
+  currentSlots  DraftSlot[]     @relation("CurrentSlotOwner")
+  movesFrom     PickTradeMove[] @relation("TradeMoveFrom")
+  movesTo       PickTradeMove[] @relation("TradeMoveTo")
+}
+
+model Draft {
+  id         String       @id @default(cuid())
+  season     Int          @unique
+  status     String
+  rounds     Int          @default(26)
+  teams      Int          @default(12)
+  version    Int          @default(0)
+  updatedAt  DateTime     @updatedAt
+  order      DraftOrder[]
+  slots      DraftSlot[]
+  selections Selection[]
+  trades     PickTrade[]
+  roles      DraftRole[]
+  events     DraftEvent[]
+}
+
+model DraftOrder {
+  draftId   String
+  position  Int
+  managerId String
+  draft     Draft        @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  manager   DraftManager @relation(fields: [managerId], references: [id], onDelete: Restrict)
+
+  @@id([draftId, position])
+}
+
+model DraftSlot {
+  id                String          @id @default(cuid())
+  draftId           String
+  round             Int
+  pickInRound       Int
+  overall           Int
+  originalManagerId String
+  currentManagerId  String
+  skippedAt         DateTime?
+  draft             Draft           @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  originalManager   DraftManager    @relation("OriginalSlotOwner", fields: [originalManagerId], references: [id], onDelete: Restrict)
+  currentManager    DraftManager    @relation("CurrentSlotOwner", fields: [currentManagerId], references: [id], onDelete: Restrict)
+  selection         Selection?
+  moves             PickTradeMove[]
+
+  @@unique([draftId, overall])
+  @@index([draftId])
+}
+
+model Player {
+  id         String      @id @default(cuid())
+  mlbId      Int?        @unique
+  firstName  String
+  lastName   String
+  fullName   String
+  position   String
+  mlbTeam    String?
+  active     Boolean     @default(true)
+  manualEdit Boolean     @default(false)
+  selections Selection[]
+
+  @@index([fullName])
+}
+
+model Selection {
+  id              String    @id @default(cuid())
+  draftId         String
+  slotId          String    @unique
+  playerId        String
+  isKeeper        Boolean   @default(false)
+  position        String?
+  mlbTeam         String?
+  enteredByUserId String?
+  enteredAt       DateTime  @default(now())
+  clientId        String?   @unique
+  draft           Draft     @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  slot            DraftSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  player          Player    @relation(fields: [playerId], references: [id], onDelete: Restrict)
+
+  @@unique([draftId, playerId])
+}
+
+model PickTrade {
+  id        String          @id @default(cuid())
+  draftId   String
+  boardId   Int
+  name      String
+  teams     Json
+  createdAt DateTime        @default(now())
+  draft     Draft           @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  moves     PickTradeMove[]
+
+  @@unique([draftId, boardId])
+}
+
+model PickTradeMove {
+  id            String       @id @default(cuid())
+  tradeId       String
+  slotId        String
+  sortOrder     Int
+  fromManagerId String
+  toManagerId   String
+  trade         PickTrade    @relation(fields: [tradeId], references: [id], onDelete: Cascade)
+  slot          DraftSlot    @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  fromManager   DraftManager @relation("TradeMoveFrom", fields: [fromManagerId], references: [id], onDelete: Restrict)
+  toManager     DraftManager @relation("TradeMoveTo", fields: [toManagerId], references: [id], onDelete: Restrict)
+
+  @@index([slotId])
+}
+
+model DraftRole {
+  draftId   String
+  managerId String
+  role      String
+  draft     Draft   @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  manager   Manager @relation(fields: [managerId], references: [id], onDelete: Cascade)
+
+  @@id([draftId, managerId])
+}
+
+model DraftEvent {
+  id        String   @id @default(cuid())
+  draftId   String
+  type      String
+  payload   Json
+  userId    String?
+  actor     String?
+  createdAt DateTime @default(now())
+  draft     Draft    @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+  @@index([draftId, createdAt])
 }

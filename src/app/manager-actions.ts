@@ -53,6 +53,10 @@ export async function commissionerSignInAction(
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Could not start a session." };
   }
+  const next = String(formData.get("next") ?? "");
+  if (next.startsWith("/drafts/") && !next.includes("://") && !next.includes("\\")) {
+    redirect(next);
+  }
   redirect("/commissioner");
 }
 

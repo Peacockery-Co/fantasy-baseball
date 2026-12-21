@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CommissionerSignIn } from "@/components/commissioner-sign-in";
 import { InviteForm } from "@/components/invite-form";
 import { commissionerSignOutAction } from "@/app/manager-actions";
@@ -73,6 +74,9 @@ export default async function CommissionerPage() {
           <>
             <p className="lede">
               {league.name}, {league.season}. The manager lands on this season&apos;s team.
+            </p>
+            <p className="teams-links">
+              <Link href="/drafts/2027/setup">2027 draft setup</Link>
             </p>
             <InviteForm teams={league.teams} />
           </>

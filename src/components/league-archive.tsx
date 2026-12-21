@@ -171,8 +171,17 @@ function RecordTable({
 
   return (
     <div className="table-scroll">
-      <table className="archive-grid record-grid">
+      <table className={["archive-grid record-grid", player && "has-player", when && "has-when"].filter(Boolean).join(" ")}>
         <caption className="sr-only">{title}</caption>
+        <colgroup>
+          <col className="col-record" />
+          <col className="col-mark" />
+          {player ? <col className="col-player" /> : null}
+          <col className="col-season" />
+          {when ? <col className="col-when" /> : null}
+          <col className="col-team" />
+          <col className="col-manager" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">Record</th>

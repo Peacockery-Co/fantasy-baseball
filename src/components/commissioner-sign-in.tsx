@@ -5,11 +5,12 @@ import { commissionerSignInAction, type FormState } from "@/app/manager-actions"
 
 const initialState: FormState = { error: null };
 
-export function CommissionerSignIn() {
+export function CommissionerSignIn({ next }: { next?: string }) {
   const [state, action, pending] = useActionState(commissionerSignInAction, initialState);
 
   return (
     <form action={action} className="sync-form">
+      {next ? <input type="hidden" name="next" value={next} /> : null}
       <label>
         Commissioner password
         <input name="password" type="password" autoComplete="current-password" required />

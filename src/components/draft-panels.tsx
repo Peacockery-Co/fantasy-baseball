@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import type { FormEvent, ReactNode } from "react";
 import { DraftBoardExplorer } from "@/components/draft-board-explorer";
-import { draftExplorerFor } from "@/lib/draft-board";
+import type { DraftExplorer } from "@/lib/draft-board-view";
 import { draftBoardHref, draftBoards, latestDraftSeason, type DraftBoard } from "@/lib/drafts";
 
 const seasons = [...draftBoards].map((board) => board.season).sort((a, b) => b - a);
@@ -89,11 +89,10 @@ function PublishedBoard({ board }: { board: DraftBoard }) {
   );
 }
 
-export function DraftBoardPanel({ season }: { season: number }) {
+export function DraftBoardPanel({ season, explorer }: { season: number; explorer?: DraftExplorer }) {
   const router = useRouter();
   const latest = latestDraftSeason();
   const selected = seasons.includes(season) ? season : latest;
-  const explorer = draftExplorerFor(selected);
   const published = draftBoards.find((board) => board.season === selected);
   const place = published ? boardPlace(published.caption) : "";
 

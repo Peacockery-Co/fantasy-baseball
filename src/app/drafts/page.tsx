@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DraftDay } from "@/components/draft-day";
 import { DraftBoardPanel } from "@/components/draft-panels";
 import { DraftTabs } from "@/components/draft-tabs";
+import { loadBoardExplorer } from "@/lib/draft-store";
 import { DRAFT_TAB_LABEL, parseDraftQuery, parseDraftSeason } from "@/lib/drafts";
 
 const DESCRIPTIONS = {
@@ -23,6 +24,7 @@ export default async function DraftsPage({ searchParams }: { searchParams: Promi
   const query = await searchParams;
   const tab = parseDraftQuery(query);
   const season = parseDraftSeason(query);
+  const explorer = tab === "board" ? await loadBoardExplorer(season) : undefined;
 
   return (
     <main className={tab === "day" ? "page-container drafts-board drafts-day" : "page-container drafts-board"}>
@@ -33,7 +35,7 @@ export default async function DraftsPage({ searchParams }: { searchParams: Promi
             <DraftTabs tab={tab} />
           </div>
           <div id="draft-panel" role="tabpanel" aria-labelledby={`draft-tab-${tab}`} className="draft-panel">
-            {tab === "board" ? <DraftBoardPanel season={season} /> : <DraftDay />}
+            {tab === "board" ? <DraftBoardPanel season={season} explorer={explorer} /> : <DraftDay />}
           </div>
         </div>
       </div>
