@@ -3,9 +3,11 @@
 export function PeriodSelect({
   periods,
   value,
+  onPeriodChange,
 }: {
   periods: { id: number; label: string }[];
   value: number;
+  onPeriodChange: (period: number) => void;
 }) {
   return (
     <form method="get" className="sb-period">
@@ -13,11 +15,10 @@ export function PeriodSelect({
         Matchup
       </label>
       <select
-        key={value}
         id="matchup-period"
         name="period"
-        defaultValue={String(value)}
-        onChange={(event) => event.currentTarget.form?.requestSubmit()}
+        value={value}
+        onChange={(event) => onPeriodChange(Number(event.currentTarget.value))}
       >
         {periods.map((period) => (
           <option key={period.id} value={period.id}>

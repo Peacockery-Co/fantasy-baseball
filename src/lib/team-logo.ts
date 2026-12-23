@@ -58,6 +58,26 @@ export function defaultEspnTeamLogoUrl(teamId: number): string {
   return `https://g.espncdn.com/lm-static/flb/images/default_logos/${index}.svg`;
 }
 
-export function teamLogoSrc(leagueId: string, espnTeamId: number): string {
-  return `/api/leagues/${encodeURIComponent(leagueId)}/teams/${espnTeamId}/logo`;
+function logoVersion(logoUrl: string | null | undefined, teamId: number): string {
+  const source = logoUrl?.trim() || defaultEspnTeamLogoUrl(teamId);
+  let hash = 2166136261;
+  for (let index = 0; index < source.length; index += 1) {
+    hash ^= source.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+export function teamLogoSrc(
+  leagueId: string,
+  espnTeamId: number,
+  logoUrl?: string | null,
+): string {
+  const version = logoVersion(logoUrl, espnTeamId);
+  return `/api/leagues/${encodeURIComponent(leagueId)}/teams/${espnTeamId}/logo?v=${version}`;
+}
+
+export function teamLogoCacheControl(version: string | null): string {
+  if (version) return "public, max-age=31536000, immutable";
+  return "public, max-age=3600, stale-while-revalidate=86400";
 }

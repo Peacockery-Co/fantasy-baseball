@@ -49,8 +49,40 @@ export default async function ScoreboardPage({
           season={league.season}
           scoringType={league.scoringType}
           scoringItems={scoringItems}
-          teams={league.teams}
-          matchups={league.matchups}
+          teams={league.teams.map((team) => ({
+            espnTeamId: team.espnTeamId,
+            name: team.name,
+            abbrev: team.abbrev,
+            ownerName: team.ownerName,
+            logoUrl: team.logoUrl,
+            wins: team.wins,
+            losses: team.losses,
+            ties: team.ties,
+            percentage: team.percentage,
+            pointsFor: team.pointsFor,
+            seasonPoints: team.seasonPoints,
+            rankCalculatedFinal: team.rankCalculatedFinal,
+          }))}
+          matchups={league.matchups.map((matchup) => ({
+            espnMatchupId: matchup.espnMatchupId,
+            matchupPeriodId: matchup.matchupPeriodId,
+            winner: matchup.winner,
+            playoffTierType: matchup.playoffTierType,
+            homeTeamEspnId: matchup.homeTeamEspnId,
+            awayTeamEspnId: matchup.awayTeamEspnId,
+            homeTotalPoints: matchup.homeTotalPoints,
+            awayTotalPoints: matchup.awayTotalPoints,
+            homeCategoryWins: matchup.homeCategoryWins,
+            homeCategoryLosses: matchup.homeCategoryLosses,
+            homeCategoryTies: matchup.homeCategoryTies,
+            awayCategoryWins: matchup.awayCategoryWins,
+            awayCategoryLosses: matchup.awayCategoryLosses,
+            awayCategoryTies: matchup.awayCategoryTies,
+            homeScoreByStat: matchup.homeScoreByStat,
+            awayScoreByStat: matchup.awayScoreByStat,
+            homePointsByPeriod: matchup.homePointsByPeriod,
+            awayPointsByPeriod: matchup.awayPointsByPeriod,
+          }))}
           periods={periods}
           period={period}
           scoringPeriodDates={league.scoringPeriodDates}

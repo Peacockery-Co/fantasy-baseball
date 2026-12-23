@@ -20,7 +20,13 @@ export async function fetchTeamLogo(
   }
 
   try {
-    const response = await fetch(safeUrl, { headers, cache: "no-store", redirect: "follow" });
+    const needsCredentials = Boolean(credentials && espnLogoNeedsCredentials(safeUrl));
+    const response = await fetch(safeUrl, {
+      headers,
+      cache: needsCredentials ? "no-store" : "force-cache",
+      ...(needsCredentials ? {} : { next: { revalidate: 86400 } }),
+      redirect: "follow",
+    });
     if (!response.ok) return null;
     if (!sanitizeTeamLogoUrl(response.url)) return null;
     const contentType = response.headers.get("content-type") ?? "";

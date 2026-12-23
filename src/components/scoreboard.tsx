@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { formatStatValue, statLabel, usesCategoryScores } from "@/lib/espn/format";
 import {
   formatMatchupPeriodLabel,
@@ -158,8 +161,29 @@ export function Scoreboard({
   titleLevel?: "h1" | "h2";
 }) {
   const Title = titleLevel;
+  const [selectedPeriod, setSelectedPeriod] = useState(period);
   const byId = new Map(teams.map((team) => [team.espnTeamId, team]));
-  const visible = matchups.filter((matchup) => matchup.matchupPeriodId === period);
+  const visible = matchups.filter((matchup) => matchup.matchupPeriodId === selectedPeriod);
+
+  useEffect(() => {
+    setSelectedPeriod(period);
+  }, [period]);
+
+  useEffect(() => {
+    function onPopState() {
+      const requested = Number(new URLSearchParams(window.location.search).get("period"));
+      if (periods.includes(requested)) setSelectedPeriod(requested);
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [periods]);
+
+  function changePeriod(next: number) {
+    setSelectedPeriod(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("period", String(next));
+    window.history.pushState({ period: next }, "", url);
+  }
   const categories = usesCategoryScores(scoringType);
   const groups = statGroups(scoringItems);
   const dates = readScoringPeriodDates(scoringPeriodDates);
@@ -175,7 +199,7 @@ export function Scoreboard({
   }));
   const periodScore = scoreCategoryPeriod(
     matchups
-      .filter((matchup) => matchup.matchupPeriodId === period)
+      .filter((matchup) => matchup.matchupPeriodId === selectedPeriod)
       .flatMap((matchup) => {
         const lines: CategoryLine[] = [
           { teamId: matchup.homeTeamEspnId, scores: scoreMap(matchup.homeScoreByStat) },
@@ -199,7 +223,7 @@ export function Scoreboard({
             <p className="sb-league">{leagueName}</p>
           </div>
           {showPeriodSelect && periodOptions.length > 0 ? (
-            <PeriodSelect periods={periodOptions} value={period} />
+            <PeriodSelect periods={periodOptions} value={selectedPeriod} onPeriodChange={changePeriod} />
           ) : null}
         </div>
         {categories && scoringItems.length > 0 ? (
@@ -353,7 +377,7 @@ function TeamSide({
   return (
     <div className={`sb-side${tone}`}>
       <TeamLogo
-        src={teamLogoSrc(leagueId, team.espnTeamId)}
+        src={teamLogoSrc(leagueId, team.espnTeamId, team.logoUrl)}
         fallback={abbrev.slice(0, 4)}
         longFallback={abbrev.length > 3}
       />

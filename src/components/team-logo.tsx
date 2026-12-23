@@ -28,7 +28,6 @@ export function TeamLogo({
       alt=""
       width={32}
       height={32}
-      loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
