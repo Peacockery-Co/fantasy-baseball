@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatStatValue, statLabel } from "@/lib/espn/format";
 import type { ScoringItem } from "@/lib/espn/types";
+import { PlayerName } from "@/components/player-headshot";
 import { badgeColor, formatRecord, injuryPresentation, numericMap, teamNameAbbrev } from "@/lib/present";
 
 export interface RosterPlayerRow {
@@ -85,7 +86,7 @@ export function RosterTable({
                         <span className="slot">{player.slotLabel}</span>
                       </td>
                       <td>
-                        <strong>{player.fullName}</strong>
+                        <PlayerName playerId={player.espnPlayerId} name={player.fullName} />
                       </td>
                       <td>{player.positionLabel}</td>
                       <td>{player.proTeamAbbrev}</td>

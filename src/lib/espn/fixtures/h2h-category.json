@@ -51,6 +51,8 @@
       "id": 1,
       "name": "Harbor Pilots",
       "abbrev": "HBR",
+      "logo": "https://g.espncdn.com/lm-static/flb/images/default_logos/1.svg",
+      "logoType": "VECTOR",
       "divisionId": 0,
       "primaryOwner": "{AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}",
       "owners": ["{AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}"],

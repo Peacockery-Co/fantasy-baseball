@@ -29,6 +29,7 @@ describe("parseLeagueResponse", () => {
     expect(pilots.name).toBe("Harbor Pilots");
     expect(pilots.ownerName).toBe("Casey Holt");
     expect(pilots.ownerIds).toEqual(["{AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}"]);
+    expect(pilots.logoUrl).toBe("https://g.espncdn.com/lm-static/flb/images/default_logos/1.svg");
     expect(pilots.divisionName).toBe("North Wharf");
     expect(pilots.wins).toBe(8);
     expect(pilots.losses).toBe(3);

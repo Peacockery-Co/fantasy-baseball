@@ -34,6 +34,7 @@ export async function persistParsedLeague(
         matchupPeriodCount: parsed.matchupPeriodCount,
         scoringItems: json(parsed.scoringItems),
         divisions: json(parsed.divisions),
+        scoringPeriodDates: json(parsed.scoringPeriodDates),
         syncedAt: new Date(),
       };
 
@@ -68,6 +69,7 @@ export async function persistParsedLeague(
             name: team.name,
             abbrev: team.abbrev,
             ownerName: team.ownerName,
+            logoUrl: team.logoUrl,
             divisionId: team.divisionId,
             divisionName: team.divisionName,
             wins: team.wins,

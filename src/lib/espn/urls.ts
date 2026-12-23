@@ -73,3 +73,16 @@ export function leagueTradeActivityUrl(season: number, leagueId: number): string
 export function leagueWriteUrl(season: number, leagueId: number): string {
   return new URL(`${leaguePath(season, leagueId)}/transactions/`, WRITE_ORIGIN).toString();
 }
+
+export function leagueTeamUrl(season: number, leagueId: number): string {
+  const url = new URL(leaguePath(season, leagueId), READ_ORIGIN);
+  url.searchParams.set("view", "mTeam");
+  return url.toString();
+}
+
+/** Pro schedule used to label each scoring period with its calendar date. */
+export function seasonScheduleUrl(season: number): string {
+  const url = new URL(`/apis/v3/games/flb/seasons/${season}`, READ_ORIGIN);
+  url.searchParams.set("view", "proTeamSchedules_wl");
+  return url.toString();
+}

@@ -32,6 +32,7 @@ export async function loadLeague(id: string) {
       matchupPeriodCount: true,
       scoringItems: true,
       divisions: true,
+      scoringPeriodDates: true,
       syncedAt: true,
       teams: {
         orderBy: { espnTeamId: "asc" },

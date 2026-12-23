@@ -44,6 +44,10 @@ export default function PrivacyPage() {
               League history read from ESPN: team and owner names, ESPN owner IDs, rosters, scores, standings, drafts
               and trades.
             </li>
+            <li>
+              Player photos load in your browser from ESPN’s image CDN, using the player IDs already stored with the
+              roster.
+            </li>
             <li>Your email address, if you were invited to sign in before invites were removed.</li>
             <li>
               The ESPN cookies the commissioner provides to sync the league. They are stored encrypted and used to read

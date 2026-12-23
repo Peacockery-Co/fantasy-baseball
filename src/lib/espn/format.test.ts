@@ -7,6 +7,7 @@ function team(partial: Partial<ParsedTeam> & Pick<ParsedTeam, "espnTeamId" | "na
     abbrev: "T",
     ownerName: "Owner",
     ownerIds: [],
+    logoUrl: null,
     divisionId: null,
     divisionName: null,
     wins: 0,

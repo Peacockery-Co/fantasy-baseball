@@ -1,9 +1,17 @@
 "use client";
 
-export function PeriodSelect({ periods, value }: { periods: number[]; value: number }) {
+export function PeriodSelect({
+  periods,
+  value,
+}: {
+  periods: { id: number; label: string }[];
+  value: number;
+}) {
   return (
     <form method="get" className="sb-period">
-      <label htmlFor="matchup-period">Matchups</label>
+      <label className="sr-only" htmlFor="matchup-period">
+        Matchup
+      </label>
       <select
         key={value}
         id="matchup-period"
@@ -12,8 +20,8 @@ export function PeriodSelect({ periods, value }: { periods: number[]; value: num
         onChange={(event) => event.currentTarget.form?.requestSubmit()}
       >
         {periods.map((period) => (
-          <option key={period} value={period}>
-            Matchup {period}
+          <option key={period.id} value={period.id}>
+            {period.label}
           </option>
         ))}
       </select>

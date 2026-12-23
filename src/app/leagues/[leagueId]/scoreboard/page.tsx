@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LeagueFrame } from "@/components/league-frame";
 import { Scoreboard } from "@/components/scoreboard";
 import { loadLeague, parseMissedSeasons } from "@/lib/league-page";
+import { ensureScoreboardMedia } from "@/lib/scoreboard-media";
 
 export async function generateMetadata({
   params,
@@ -22,6 +23,7 @@ export default async function ScoreboardPage({
 }) {
   const { leagueId } = await params;
   const query = await searchParams;
+  await ensureScoreboardMedia(leagueId);
   const { league, scoringItems } = await loadLeague(leagueId);
   const periods = [...new Set(league.matchups.map((matchup) => matchup.matchupPeriodId))].sort(
     (a, b) => a - b,
@@ -39,7 +41,7 @@ export default async function ScoreboardPage({
       active="scoreboard"
       missedSeasons={parseMissedSeasons(query.missed)}
     >
-      <div className="archive-card sb-page">
+      <div className="sb-page">
         <Scoreboard
           leagueId={league.id}
           leagueName={league.name}
@@ -51,6 +53,7 @@ export default async function ScoreboardPage({
           matchups={league.matchups}
           periods={periods}
           period={period}
+          scoringPeriodDates={league.scoringPeriodDates}
           titleLevel="h1"
         />
       </div>

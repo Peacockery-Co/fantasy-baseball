@@ -10,6 +10,7 @@ import {
   type TradeLeague,
   type TradeRequest,
 } from "@/lib/fba-trades";
+import { PlayerName } from "@/components/player-headshot";
 import { rememberTeam } from "@/lib/team-choice";
 
 const INSTALL_URL = process.env.NEXT_PUBLIC_FBA_EXTENSION_URL;
@@ -233,7 +234,12 @@ function TradeCard({ trade, league, leagueId, busy, run }: ActionProps & { trade
             <h4>{side.label}</h4>
             <ul>
               {side.items.map((item) => (
-                <li key={item.playerId}>{players.get(item.playerId) ?? `Player ${item.playerId}`}</li>
+                <li key={item.playerId}>
+                  <PlayerName
+                    playerId={item.playerId}
+                    name={players.get(item.playerId) ?? `Player ${item.playerId}`}
+                  />
+                </li>
               ))}
             </ul>
           </div>
@@ -366,7 +372,7 @@ function PlayerPicker({
       {players.map((player) => (
         <label key={player.id}>
           <input type="checkbox" checked={chosen.includes(player.id)} onChange={() => onToggle(player.id)} />
-          {player.name}
+          <PlayerName playerId={player.id} name={player.name} />
         </label>
       ))}
     </fieldset>

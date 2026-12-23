@@ -1,4 +1,5 @@
 import type { ArchiveQuery } from "@/lib/archive-query";
+import { PlayerName } from "@/components/player-headshot";
 import { TeamChip } from "@/components/team-chip";
 import { loadLeagueTrades, type TradeSideView } from "@/lib/load-trades";
 import { isShadedRow } from "@/lib/row-band";
@@ -59,7 +60,9 @@ export async function LeagueTrades({
                   key={trade.id}
                   className={isShadedRow(index, trade.season, seasonCount) ? "shade" : undefined}
                 >
-                  <td>{trade.player}</td>
+                  <td>
+                    <PlayerName playerId={trade.playerId} name={trade.player} />
+                  </td>
                   <td>{trade.when}</td>
                   <td>
                     <Side side={trade.from} />

@@ -22,6 +22,7 @@ model League {
   matchupPeriodCount   Int
   scoringItems         Json
   divisions            Json
+  scoringPeriodDates   Json      @default("{}")
   credentialPayload    String?
   syncedAt             DateTime  @default(now())
   createdAt            DateTime  @default(now())
@@ -39,6 +40,7 @@ model Team {
   name                String
   abbrev              String
   ownerName           String
+  logoUrl             String?
   divisionId          Int?
   divisionName        String?
   wins                Int

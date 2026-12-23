@@ -1,5 +1,6 @@
 import { positionLabel, proTeamAbbrev, slotLabel, slotSortRank } from "./espn/constants";
 import type { CategoryStatScore, ParsedLeague, ParsedRosterPlayer, ScoringItem } from "./espn/types";
+import { defaultEspnTeamLogoUrl } from "./team-logo";
 
 /**
  * SAMPLE DATA. Not an ESPN response and not a real league.
@@ -215,6 +216,7 @@ export function buildSampleLeague(): ParsedLeague {
       abbrev: team.abbrev,
       ownerName: team.owner,
       ownerIds: [],
+      logoUrl: defaultEspnTeamLogoUrl(team.id),
       divisionId: team.divisionId,
       divisionName: team.divisionId === 0 ? "North Wharf" : "South Pier",
       wins: team.wins,
@@ -250,6 +252,7 @@ export function buildSampleLeague(): ParsedLeague {
       { id: 0, name: "North Wharf", size: 3 },
       { id: 1, name: "South Pier", size: 3 },
     ],
+    scoringPeriodDates: {},
     teams,
     matchups: PAIRINGS.map((pairing, index) => {
       const scores = matchupScores(pairing.homeWins, pairing.period + pairing.home);
@@ -289,6 +292,7 @@ export function buildPointsSampleLeague(): ParsedLeague {
     abbrev: team.abbrev,
     ownerName: team.owner,
     ownerIds: [],
+    logoUrl: defaultEspnTeamLogoUrl(team.id),
     divisionId: null,
     divisionName: null,
     wins: team.wins,
@@ -344,6 +348,7 @@ export function buildPointsSampleLeague(): ParsedLeague {
       { statId: 20, points: 1, isReverseItem: false },
     ],
     divisions: [],
+    scoringPeriodDates: {},
     teams,
     matchups: games.map((game) => ({
       espnMatchupId: game.id,

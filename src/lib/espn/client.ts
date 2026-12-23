@@ -8,9 +8,12 @@ import {
   leagueDraftUrl,
   leaguePlayerNamesUrl,
   leagueReadUrl,
+  leagueTeamUrl,
   leagueTradeActivityUrl,
   leagueTransactionsUrl,
+  seasonScheduleUrl,
 } from "./urls";
+import { scoringPeriodDatesFromSchedule } from "./scoring-period-dates";
 
 export class EspnApiError extends Error {
   readonly status: number;
@@ -28,6 +31,12 @@ export interface EspnReadClient {
     season: number;
     credentials: EspnLeagueCredentials | null;
   }): Promise<unknown>;
+  fetchTeams(input: {
+    leagueId: number;
+    season: number;
+    credentials: EspnLeagueCredentials | null;
+  }): Promise<unknown>;
+  fetchSeasonSchedule(input: { season: number; credentials: EspnLeagueCredentials | null }): Promise<unknown>;
   fetchPendingTransactions(input: {
     leagueId: number;
     season: number;
@@ -147,21 +156,44 @@ async function readLeague(
   }
 }
 
+async function withScoringPeriodDates(
+  fetchImpl: typeof fetch,
+  raw: unknown,
+  season: number,
+  credentials: EspnLeagueCredentials | null,
+): Promise<unknown> {
+  if (!isRecord(raw)) return raw;
+  try {
+    const schedule = await requestJson(fetchImpl, seasonScheduleUrl(season), credentials);
+    return { ...raw, scoringPeriodDates: scoringPeriodDatesFromSchedule(schedule) };
+  } catch {
+    return raw;
+  }
+}
+
 export function createEspnReadClient(fetchImpl: typeof fetch = fetch): EspnReadClient {
   return {
     async fetchLeague({ leagueId, season, credentials }) {
       const main = await readLeague(fetchImpl, leagueId, season, credentials);
-      if (!usesCategoryScores(scoringTypeOf(main)) || hasCategoryLines(main)) return main;
+      const scored =
+        !usesCategoryScores(scoringTypeOf(main)) || hasCategoryLines(main)
+          ? main
+          : await requestJson(fetchImpl, leagueBoxscoreUrl(season, leagueId), credentials)
+              .then((boxscore) => mergeMatchupScores(main, [boxscore]))
+              .catch(() => main);
+      return withScoringPeriodDates(fetchImpl, scored, season, credentials);
+    },
+    async fetchTeams({ leagueId, season, credentials }) {
       try {
-        const boxscore = await requestJson(
-          fetchImpl,
-          leagueBoxscoreUrl(season, leagueId),
-          credentials,
-        );
-        return mergeMatchupScores(main, [boxscore]);
-      } catch {
-        return main;
+        return await requestJson(fetchImpl, leagueTeamUrl(season, leagueId), credentials);
+      } catch (error) {
+        if (!(error instanceof EspnApiError) || error.status !== 404) throw error;
+        const history = await requestJson(fetchImpl, leagueHistoryUrl(season, leagueId), credentials);
+        return unwrapHistory(history);
       }
+    },
+    async fetchSeasonSchedule({ season, credentials }) {
+      return requestJson(fetchImpl, seasonScheduleUrl(season), credentials);
     },
     async fetchPendingTransactions({ leagueId, season, credentials }) {
       return requestJson(

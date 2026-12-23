@@ -1,16 +1,23 @@
 import Link from "next/link";
-import { DiagramFlowHorizontal } from "lucide-react";
 import { formatStatValue, statLabel, usesCategoryScores } from "@/lib/espn/format";
+import {
+  formatMatchupPeriodLabel,
+  readScoringPeriodDates,
+  scoringPeriodIdsFromMatchup,
+} from "@/lib/espn/scoring-period-dates";
 import type { ScoringItem } from "@/lib/espn/types";
 import { standingPlace, type StandingTeam } from "@/lib/my-team-view";
-import { badgeColor, formatRecord, scoreMap } from "@/lib/present";
+import { formatRecord, scoreMap } from "@/lib/present";
 import { scoreCategoryPeriod, type CategoryLine } from "@/lib/scoreboard-scoring";
+import { teamLogoSrc } from "@/lib/team-logo";
 import { PeriodSelect } from "./period-select";
+import { TeamLogo } from "./team-logo";
 
 interface ScoreboardTeam extends StandingTeam {
   name: string;
   abbrev: string;
   ownerName: string;
+  logoUrl?: string | null;
   losses: number;
   ties: number;
 }
@@ -101,13 +108,6 @@ function tierLabel(value: string | null): string | null {
   return words.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 }
 
-function finalPlayoffPeriod(matchups: ScoreboardMatchup[]): number | null {
-  const periods = matchups
-    .filter((matchup) => matchup.playoffTierType && matchup.playoffTierType !== "NONE")
-    .map((matchup) => matchup.matchupPeriodId);
-  return periods.length > 0 ? Math.max(...periods) : null;
-}
-
 function espnBoxScoreUrl(leagueId: number, season: number, teamId: number, period: number): string {
   const url = new URL("https://fantasy.espn.com/baseball/boxscore");
   url.searchParams.set("leagueId", String(leagueId));
@@ -137,6 +137,7 @@ export function Scoreboard({
   matchups,
   periods,
   period,
+  scoringPeriodDates = {},
   title = "Scoreboard",
   showPeriodSelect = true,
   titleLevel = "h2",
@@ -151,6 +152,7 @@ export function Scoreboard({
   matchups: ScoreboardMatchup[];
   periods: number[];
   period: number;
+  scoringPeriodDates?: unknown;
   title?: string;
   showPeriodSelect?: boolean;
   titleLevel?: "h1" | "h2";
@@ -160,7 +162,17 @@ export function Scoreboard({
   const visible = matchups.filter((matchup) => matchup.matchupPeriodId === period);
   const categories = usesCategoryScores(scoringType);
   const groups = statGroups(scoringItems);
-  const playoffPeriod = finalPlayoffPeriod(matchups);
+  const dates = readScoringPeriodDates(scoringPeriodDates);
+  const periodOptions = periods.map((id) => ({
+    id,
+    label: formatMatchupPeriodLabel(
+      id,
+      matchups
+        .filter((matchup) => matchup.matchupPeriodId === id)
+        .flatMap((matchup) => scoringPeriodIdsFromMatchup(matchup)),
+      dates,
+    ),
+  }));
   const periodScore = scoreCategoryPeriod(
     matchups
       .filter((matchup) => matchup.matchupPeriodId === period)
@@ -179,31 +191,26 @@ export function Scoreboard({
 
   return (
     <div className="sb">
+      <div className="sb-bar" aria-hidden="true" />
       <header className="sb-head">
-        <div className="sb-title">
-          <Title>{title}</Title>
-          <p className="sb-league">{leagueName}</p>
-          {categories && scoringItems.length > 0 ? (
-            <p className="sb-key">
-              There are {periodScore.possible} possible points per matchup.{" "}
-              <span className="sb-h2h-win">Bold numbers</span> beat your opponent,{" "}
-              <span className="sb-h2h-loss">muted numbers</span> lost the matchup, and{" "}
-              <span className="sb-key-chip sb-overall-win">blue cells</span> finished in the top four.
-            </p>
+        <div className="sb-title-row">
+          <div className="sb-title">
+            <Title>{title}</Title>
+            <p className="sb-league">{leagueName}</p>
+          </div>
+          {showPeriodSelect && periodOptions.length > 0 ? (
+            <PeriodSelect periods={periodOptions} value={period} />
           ) : null}
         </div>
-        {playoffPeriod != null ? (
-          <Link
-            className="sb-playoff"
-            href={`?period=${playoffPeriod}`}
-            aria-current={period === playoffPeriod ? "page" : undefined}
-          >
-            <DiagramFlowHorizontal aria-hidden="true" />
-            Final Playoff Results
-          </Link>
+        {categories && scoringItems.length > 0 ? (
+          <p className="sb-key">
+            {periodScore.possible} possible points per matchup.{" "}
+            <span className="sb-h2h-win">Bold numbers</span> beat your head-to-head opponent,{" "}
+            <span className="sb-h2h-loss">muted numbers</span> lost the matchup, and{" "}
+            <span className="sb-overall-label">blue cells</span> finished in the top four overall.
+          </p>
         ) : null}
       </header>
-      {showPeriodSelect && periods.length > 0 ? <PeriodSelect periods={periods} value={period} /> : null}
       {visible.length === 0 ? (
         <section className="panel empty-panel">
           <p>ESPN did not return matchups for this period.</p>
@@ -243,6 +250,7 @@ export function Scoreboard({
                           : pointsText(matchup.awayTotalPoints)
                       }
                       won={awayWon}
+                      lost={homeWon}
                       bye={!away}
                     />
                     <TeamSide
@@ -256,6 +264,7 @@ export function Scoreboard({
                           : pointsText(matchup.homeTotalPoints)
                       }
                       won={homeWon}
+                      lost={awayWon}
                     />
                   </div>
                   {categories && groups.length > 0 ? (
@@ -310,6 +319,7 @@ function TeamSide({
   scoringType,
   score,
   won,
+  lost = false,
   bye = false,
 }: {
   leagueId: string;
@@ -318,6 +328,7 @@ function TeamSide({
   scoringType: string;
   score: string;
   won: boolean;
+  lost?: boolean;
   bye?: boolean;
 }) {
   if (!team || bye) {
@@ -329,35 +340,42 @@ function TeamSide({
         <span className="sb-id">
           <span className="sb-team-name">Bye</span>
         </span>
-      </div>
-    );
-  }
+        <span className="sb-score" />
+        <span className="sb-caret is-empty" aria-hidden="true" />
+    </div>
+  );
+}
   const place = standingPlace(teams, team.espnTeamId, scoringType);
   const record = formatRecord(team.wins, team.losses, team.ties);
   const meta = place ? `(${record}, ${ordinal(place)})` : `(${record})`;
   const abbrev = team.abbrev.trim() || team.name.slice(0, 3).toUpperCase();
+  const tone = won ? " is-winner" : lost ? " is-loser" : "";
   return (
-    <div className="sb-side">
-      <span
-        className={abbrev.length > 3 ? "sb-avatar is-long" : "sb-avatar"}
-        style={{ background: badgeColor(team.espnTeamId) }}
-        aria-hidden="true"
-      >
-        {abbrev.slice(0, 4)}
-      </span>
+    <div className={`sb-side${tone}`}>
+      <TeamLogo
+        src={teamLogoSrc(leagueId, team.espnTeamId)}
+        fallback={abbrev.slice(0, 4)}
+        longFallback={abbrev.length > 3}
+      />
       <span className="sb-id">
         <Link className="sb-team-name" href={`/leagues/${leagueId}/teams/${team.espnTeamId}`} title={team.name}>
           {team.name}
         </Link>
         <span className="sb-team-meta">{meta}</span>
       </span>
-      <span className={won ? "sb-score is-winner" : "sb-score"}>
+      <span className={won ? "sb-score is-winner" : lost ? "sb-score is-loser" : "sb-score"}>
         <b>
           {score}
           {won ? <span className="sr-only">, won</span> : null}
         </b>
-        {won ? <span className="sb-caret" aria-hidden="true" /> : <span className="sb-caret is-empty" aria-hidden="true" />}
       </span>
+      {won ? (
+        // The Figma caret is a 7×15 SVG; next/image is unnecessary for this static mark.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="sb-caret" src="/icons/scoreboard-caret.svg" alt="" width={7} height={15} />
+      ) : (
+        <span className="sb-caret is-empty" aria-hidden="true" />
+      )}
     </div>
   );
 }
@@ -387,21 +405,39 @@ function CategoryTable({
         <caption className="sr-only">{caption} category results</caption>
         <thead>
           <tr>
-            <th className="sb-team-col" rowSpan={2}>
-              <span className="sr-only">Team</span>
-            </th>
+            <th className="sb-team-col sb-group" aria-hidden="true" />
             {groups.map((group, index) => (
-              <th key={group.id} className={index > 0 ? "sb-group sb-split" : "sb-group"} colSpan={group.items.length}>
+              <th
+                key={group.id}
+                className={[
+                  "sb-group",
+                  index > 0 ? "sb-split" : "",
+                  index < groups.length - 1 ? "sb-split-end" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                colSpan={group.items.length}
+              >
                 {group.label}
               </th>
             ))}
           </tr>
           <tr>
+            <th className="sb-team-col" scope="col">
+              <span className="sr-only">Team</span>
+            </th>
             {groups.map((group, groupIndex) =>
               group.items.map((item, itemIndex) => (
                 <th
                   key={item.statId}
-                  className={groupIndex > 0 && itemIndex === 0 ? "sb-split" : undefined}
+                  className={
+                    [
+                      groupIndex > 0 && itemIndex === 0 ? "sb-split" : "",
+                      groupIndex < groups.length - 1 && itemIndex === group.items.length - 1 ? "sb-split-end" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ") || undefined
+                  }
                   scope="col"
                 >
                   {statLabel(item.statId)}
@@ -429,17 +465,30 @@ function CategoryTable({
                         key={item.statId}
                         className={
                           [
-                            h2hWin ? "sb-h2h-win" : "",
-                            h2hLoss ? "sb-h2h-loss" : "",
-                            topFour ? "sb-overall-win" : "",
                             groupIndex > 0 && itemIndex === 0 ? "sb-split" : "",
+                            groupIndex < groups.length - 1 && itemIndex === group.items.length - 1
+                              ? "sb-split-end"
+                              : "",
                             ineligible ? "sb-ineligible" : "",
                           ]
                             .filter(Boolean)
                             .join(" ") || undefined
                         }
                       >
-                        {stat ? scoreboardStat(item.statId, stat.score) : "—"}
+                        <span
+                          className={
+                            [
+                              "sb-cell",
+                              h2hWin ? "sb-h2h-win" : "",
+                              h2hLoss ? "sb-h2h-loss" : "",
+                              topFour ? "sb-overall-win" : "",
+                            ]
+                              .filter(Boolean)
+                              .join(" ")
+                          }
+                        >
+                          {stat ? scoreboardStat(item.statId, stat.score) : "—"}
+                        </span>
                         {h2hWin ? <span className="sr-only">, won head-to-head</span> : null}
                         {h2hLoss ? <span className="sr-only">, lost head-to-head</span> : null}
                         {stat?.result === "TIE" && !ineligible ? <span className="sr-only">, tied head-to-head</span> : null}

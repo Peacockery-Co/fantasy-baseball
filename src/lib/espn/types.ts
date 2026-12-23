@@ -42,6 +42,7 @@ export interface ParsedTeam {
   abbrev: string;
   ownerName: string;
   ownerIds: string[];
+  logoUrl: string | null;
   divisionId: number | null;
   divisionName: string | null;
   wins: number;
@@ -94,6 +95,7 @@ export interface ParsedLeague {
   matchupPeriodCount: number;
   scoringItems: ScoringItem[];
   divisions: DivisionInfo[];
+  scoringPeriodDates: Record<string, string>;
   teams: ParsedTeam[];
   matchups: ParsedMatchup[];
 }

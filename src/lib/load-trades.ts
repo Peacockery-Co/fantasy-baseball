@@ -28,6 +28,7 @@ export type TradeRowView = {
   from: TradeSideView;
   to: TradeSideView;
   player: string;
+  playerId: number;
   /** Draft slot for this season, such as 4.09. Null when the player was not drafted that year. */
   pick: string | null;
 };
@@ -112,6 +113,7 @@ function toRows(
         from,
         to,
         player: names.get(playerId) ?? `Player ${playerId}`,
+        playerId,
         pick: picks.get(`${trade.season}:${playerId}`) ?? null,
       }));
     });

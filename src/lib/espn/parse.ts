@@ -1,3 +1,5 @@
+import { sanitizeTeamLogoUrl } from "../team-logo";
+import { readScoringPeriodDates } from "./scoring-period-dates";
 import { positionLabel, proTeamAbbrev, slotLabel, slotSortRank } from "./constants";
 import type {
   CategoryStatScore,
@@ -342,6 +344,7 @@ export function parseLeagueResponse(raw: unknown): ParsedLeague {
       abbrev,
       ownerName: ownerName(team, members),
       ownerIds: ownerIds(team),
+      logoUrl: sanitizeTeamLogoUrl(team.logo),
       divisionId,
       divisionName: divisionId === null ? null : (divisionNames.get(divisionId) ?? null),
       wins: num(record.wins),
@@ -378,6 +381,7 @@ export function parseLeagueResponse(raw: unknown): ParsedLeague {
     matchupPeriodCount: num(scheduleSettings.matchupPeriodCount),
     scoringItems,
     divisions,
+    scoringPeriodDates: readScoringPeriodDates(raw.scoringPeriodDates),
     teams,
     matchups: parseMatchups(raw.schedule),
   };

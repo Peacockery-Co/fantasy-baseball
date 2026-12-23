@@ -144,8 +144,9 @@ describe("createEspnReadClient", () => {
     });
     const league = parseLeagueResponse(raw);
 
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(String(fetchMock.mock.calls[1][0])).toContain("view=mBoxscore");
+    expect(String(fetchMock.mock.calls[2][0])).toContain("view=proTeamSchedules_wl");
     expect(league.matchups[0].homeScoreByStat["20"].score).toBe(32);
   });
 
@@ -164,9 +165,10 @@ describe("createEspnReadClient", () => {
     const raw = await client.fetchLeague({ leagueId: 4242, season: 2015, credentials: null });
     const parsed = parseLeagueResponse(raw);
 
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(String(fetchMock.mock.calls[0][0])).toContain("/seasons/2015/");
     expect(String(fetchMock.mock.calls[1][0])).toContain("/leagueHistory/4242");
+    expect(String(fetchMock.mock.calls[2][0])).toContain("view=proTeamSchedules_wl");
     expect(parsed.teams.length).toBeGreaterThan(0);
   });
 
@@ -179,7 +181,8 @@ describe("createEspnReadClient", () => {
 
   it("does not fan out period requests for points leagues", async () => {
     const points = load("h2h-points.json");
-    const fetchMock = vi.fn(async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      void url;
       return new Response(JSON.stringify(points), {
         status: 200,
         headers: { "content-type": "application/json" },
@@ -187,7 +190,10 @@ describe("createEspnReadClient", () => {
     });
     const client = createEspnReadClient(fetchMock as unknown as typeof fetch);
     await client.fetchLeague({ leagueId: 777, season: 2026, credentials: null });
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls.some((call) => String(call[0]).includes("view=proTeamSchedules_wl"))).toBe(
+      true,
+    );
   });
 
   it("reads pending trades with the manager cookies and does not call the write host", async () => {

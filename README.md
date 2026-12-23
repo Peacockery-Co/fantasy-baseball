@@ -4,7 +4,7 @@ A small Next.js app for the first slice of a fantasy baseball site: sync a leagu
 
 This version **only reads** from ESPN. Lineup changes and trade proposals are not sent. The ESPN client keeps that write path separate so it can be added later.
 
-Peacockery is not affiliated with ESPN and does not use ESPN logos or other trademarked assets.
+Peacockery is not affiliated with ESPN and does not use ESPN logos. Roster tables show player photos loaded from ESPN’s image CDN.
 
 ## Stack
 

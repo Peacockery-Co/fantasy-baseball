@@ -9,6 +9,7 @@ import {
   type RosterPlayer,
   type ScheduleRow,
 } from "@/lib/my-team-view";
+import { PlayerName } from "@/components/player-headshot";
 import { badgeColor } from "@/lib/present";
 
 function Badge({ teamId, abbrev }: { teamId: number; abbrev: string }) {
@@ -161,10 +162,7 @@ function StatTable({
                 <span className="slot">{player.slotLabel}</span>
               </td>
               <th scope="row">
-                <span className="mt-player">
-                  <strong>{player.fullName}</strong>
-                  <span>{playerMeta(player)}</span>
-                </span>
+                <PlayerName playerId={player.espnPlayerId} name={player.fullName} detail={playerMeta(player)} />
               </th>
               {cells(player.seasonStats).map((value, index) => (
                 <td key={columns[index].key} className="num">
@@ -263,7 +261,9 @@ export function TeamEligibility({ players }: { players: RosterPlayer[] }) {
               <td>
                 <span className="slot">{player.slotLabel}</span>
               </td>
-              <th scope="row">{player.fullName}</th>
+              <th scope="row">
+                <PlayerName playerId={player.espnPlayerId} name={player.fullName} />
+              </th>
               <td>{playerMeta(player)}</td>
             </tr>
           ))}
